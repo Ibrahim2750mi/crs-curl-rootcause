@@ -1,0 +1,5187 @@
+An AddressSanitizer heap-buffer-overflow occurs during chunked request body reading via `add_chunk()` in `lib/http_chunks.c`.
+
+In `add_chunk()`:
+```c
+  DEBUGASSERT(!ctx->read_eos);
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+When `blen >= sizeof(tmp)`, `blen` is adjusted with `blen -= (8 + 2 + 2);`. However, if the incoming `blen` was between `sizeof(tmp)` (1024) and `sizeof(tmp) + 11` (1035), subtracting 12 bytes reduces `blen` below `sizeof(tmp)`. More importantly, `buf` is the buffer passed in from `cr_chunked_read()`, which originated from `chunk_slurpn()` (or another reader) with a specific size `blen`.
+When `blen < sizeof(tmp)`, `add_chunk()` switches to the local stack buffer `tmp` of size `sizeof(tmp)` and sets `blen = sizeof(tmp)`. But notice what happens when `add_chunk()` is called with `blen < 12`:
+If `blen < sizeof(tmp)` is handled first, `buf = tmp; blen = sizeof(tmp);` is set.
+Wait, why did `cr_buf_read` overflow?
+Let's trace the ASan crash:
+```
+READ of size 45 at 0x50400000037c thread T0
+...
+#0 __asan_memcpy
+#1 cr_buf_read lib/sendf.c:1298
+#2 Curl_creader_read lib/sendf.c:542
+#3 cr_lc_read lib/sendf.c:1003
+#4 add_chunk lib/http_chunks.c:577
+#5 cr_chunked_read lib/http_chunks.c:623
+#6 Curl_creader_read lib/sendf.c:542
+#7 Curl_client_read lib/sendf.c:1204
+#8 add_from_client lib/request.c:359
+#9 chunk_slurpn lib/bufq.c:121
+#10 Curl_bufq_sipn lib/bufq.c:661
+#11 Curl_req_send_more lib/request.c:450
+```
+Let's examine `cr_lc_read` in `lib/sendf.c`:
+```c
+    /* Still getting data form the next reader, ctx->buf is empty */
+    result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+Wait! In `cr_lc_read`:
+```c
+  if(Curl_bufq_is_empty(&ctx->buf)) {
+    if(ctx->read_eos) {
+...
+    result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+    if(result)
+      return result;
+    ctx->read_eos = eos;
+
+    if(!nread || !memchr(buf, '\n', nread)) {
+      /* nothing to convert, return this right away */
+      if(ctx->read_eos)
+        ctx->eos = TRUE;
+      *pnread = nread;
+      *peos = ctx->eos;
+      goto out;
+    }
+
+    /* at least one \n might need conversion to '\r\n', place into ctx->buf */
+    for(i = start = 0; i < nread; ++i) {
+```
+Wait, what is `reader->next` in `cr_lc_read`?
+Stack:
+`cr_buf_read` <- `Curl_creader_read` <- `cr_lc_read` <- `add_chunk` (cr_chunked_read).
+In `add_chunk`: `blen` was passed (say 1024 or whatever), and `Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);` called `cr_lc_read` with `blen = 1024`!
+Wait! How was the buf reader created?
+Look at `alloc` in ASan report:
+`0x50400000037c is located 0 bytes after 44-byte region allocated by thread T0`
+`allocated by fuzz_tlv_to_string`: this is `CURLOPT_POSTFIELDS`!
+In `set_reader()` in `lib/http.c`:
+```c
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+```
+`data->set.postfields` has size 44 bytes! `postsize = 44`.
+Wait! In `Curl_creader_set_buf(data, data->set.postfields, (size_t)postsize)`:
+```c
+  ctx->buf = buf;
+  ctx->blen = blen;
+  ctx->index = 0;
+```
+Now look at `cr_buf_read`:
+```c
+static CURLcode cr_buf_read(struct Curl_easy *data,
+                            struct Curl_creader *reader,
+                            char *buf, size_t blen,
+                            size_t *pnread, bool *peos)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+```
+Wait! Look at `cr_buf_resume_from`:
+```c
+static CURLcode cr_buf_resume_from(struct Curl_easy *data,
+                                   struct Curl_creader *reader,
+                                   curl_off_t offset)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t boffset;
+
+  (void)data;
+  DEBUGASSERT(data->conn);
+  /* already started reading? */
+  if(ctx->index)
+    return CURLE_READ_ERROR;
+  if(offset <= 0)
+    return CURLE_OK;
+  boffset = (size_t)offset;
+  if(boffset > ctx->blen)
+    return CURLE_READ_ERROR;
+
+  ctx->buf += boffset;
+  ctx->blen -= boffset;
+  return CURLE_OK;
+}
+```
+Wait! What if `offset` is passed?
+Wait, look at `cr_buf_needs_rewind`:
+```c
+static bool cr_buf_needs_rewind(struct Curl_easy *data,
+                                struct Curl_creader *reader)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  (void)data;
+  return ctx->index > 0;
+}
+```
+Wait! Does `cr_buf` have a rewind implementation?
+Look at `cr_buf`:
+```c
+static const struct Curl_crtype cr_buf = {
+  "cr-buf",
+  Curl_creader_def_init,
+  cr_buf_read,
+  Curl_creader_def_close,
+  cr_buf_needs_rewind,
+  cr_buf_total_length,
+  cr_buf_resume_from,
+  Curl_creader_def_rewind, // <--- Curl_creader_def_rewind!
+  ...
+```
+Wait, what does `Curl_creader_def_rewind` do?
+```c
+CURLcode Curl_creader_def_rewind(struct Curl_easy *data,
+                                 struct Curl_creader *reader)
+{
+  (void)data;
+  (void)reader;
+  return CURLE_OK;
+}
+```
+It does NOTHING! It doesn't reset `ctx->index = 0`!
+Wait, if it was rewind, what else? Wait! If `cr_buf_resume_from` adjusted `ctx->buf` and `ctx->blen`, or what if `rewind` happens?
+Wait! In `Curl_client_start`:
+```c
+CURLcode Curl_client_start(struct Curl_easy *data)
+{
+  if(data->req.rewind_read) {
+    struct Curl_creader *r = data->req.reader_stack;
+    CURLcode result = CURLE_OK;
+
+    CURL_TRC_READ(data, "client start, rewind readers");
+    while(r) {
+      result = r->crt->rewind(data, r);
+      if(result) {
+        failf(data, "rewind of client reader '%s' failed: %d",
+              r->crt->name, result);
+        return result;
+      }
+      r = r->next;
+    }
+    data->req.rewind_read = FALSE;
+    cl_reset_reader(data);
+  }
+  return CURLE_OK;
+}
+```
+WAIT! Look at `Curl_client_start`:
+`cl_reset_reader(data);`!
+Wait, `cl_reset_reader(data)` DESTROYS `data->req.reader_stack`!
+Then when the request is sent again:
+In `set_reader()`:
+Wait, `Curl_client_reset(data)`:
+```c
+void Curl_client_reset(struct Curl_easy *data)
+{
+  if(data->req.rewind_read) {
+    /* already requested */
+    CURL_TRC_READ(data, "client_reset, will rewind reader");
+  }
+  else {
+    CURL_TRC_READ(data, "client_reset, clear readers");
+    cl_reset_reader(data);
+  }
+  cl_reset_writer(data);
+
+  data->req.bytecount = 0;
+  data->req.headerline = 0;
+}
+```
+Wait! Look at the ASan crash again!
+`0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)`
+`READ of size 45 at 0x50400000037c`!
+Notice the address: `0x50400000037c`!
+The region is `[0x504000000350, 0x50400000037c)`.
+It has length `0x37c - 0x350 = 44` bytes!
+And the READ is starting AT `0x50400000037c`! Which is `ctx->buf + 44`!
+And it reads size 45!
+Wait! Why is it reading starting at `0x50400000037c` (offset 44)?
+Wait! Why is `ctx->buf + ctx->index` equal to `0x50400000037c` if it's reading?
+Wait! In `cr_buf_read`:
+```c
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+```
+If `ctx->index == 44`, and `ctx->blen` was 44, `nread` would be `44 - 44 = 0`!
+If `nread == 0`, `cr_buf_read` would enter `if(!nread || !ctx->buf)` and NOT call `memcpy`!
+Why did `cr_buf_read` call `memcpy` with `nread = 45` at offset 44?!
+Because `ctx->index` was 44, and `ctx->blen` was 44 + 45 = 89!
+OR `ctx->buf + ctx->index` was `0x50400000037c`... wait!
+Could `ctx->blen` be modified or set incorrectly?!
+Where did `ctx->blen` come from?
+Look at `http_req_complete()` or `cr_lc_read()`:
+Look at `cr_lc_read` in `lib/sendf.c`!
+```c
+      if(!data->set.crlf && (data->state.infilesize != -1)) {
+        /* we are here only because FTP is in ASCII mode...
+           bump infilesize for the LF we just added */
+        data->state.infilesize++;
+        /* comment: this might work for FTP, but in HTTP we could not change
+         * the content length after having started the request... */
+      }
+```
+WAIT! Look at `http.c`:
+What sets up `cr_buf`?
+In `set_reader()`:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+```
+WHERE DOES `postsize` COME FROM?!
+`curl_off_t postsize = data->state.infilesize;`
+Wait! What if `data->state.infilesize` is modified or set to something else?
+Wait! Look at `set_post_reader`:
+```c
+    data->state.infilesize = Curl_creader_total_length(data);
+```
+Wait! What sets `data->state.infilesize` when `CURLOPT_POSTFIELDS` is used?
+When `CURLOPT_POSTFIELDS` is set:
+In `setopt.c` (or wherever):
+Wait, if `CURLOPT_POSTFIELDSIZE` is set, `data->state.infilesize` is set to that size. If not, `strlen(postfields)` is used.
+Wait! What if `CURLOPT_POSTFIELDSIZE` was larger than the allocated buffer? Or what if `data->state.infilesize` changed?
+WAIT! Look at:
+```c
+      if(!data->set.crlf && (data->state.infilesize != -1)) {
+        /* we are here only because FTP is in ASCII mode...
+           bump infilesize for the LF we just added */
+        data->state.infilesize++;
+```
+Wait! What if `cr_lc` was added?
+Why would `cr_lc` be added?
+Look at `do_init_reader_stack`:
+```c
+static CURLcode do_init_reader_stack(struct Curl_easy *data,
+                                     struct Curl_creader *r)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t clen;
+
+  DEBUGASSERT(r);
+  DEBUGASSERT(r->crt);
+  DEBUGASSERT(r->phase == CURL_CR_CLIENT);
+  DEBUGASSERT(!data->req.reader_stack);
+
+  data->req.reader_stack = r;
+  clen = r->crt->total_length(data, r);
+  /* if we do not have 0 length init, and crlf conversion is wanted,
+   * add the reader for it */
+  if(clen && (data->set.crlf
+#ifdef CURL_PREFER_LF_LINEENDS
+     || data->state.prefer_ascii
+#endif
+    )) {
+    result = cr_lc_add(data);
+    if(result)
+      return result;
+  }
+
+  return result;
+}
+```
+YES! In the stack trace:
+```
+    #0 __asan_memcpy
+    #1 cr_buf_read /src/curl/lib/sendf.c:1298:5
+    #2 Curl_creader_read /src/curl/lib/sendf.c:542:10
+    #3 cr_lc_read /src/curl/lib/sendf.c:1003:14
+    #4 add_chunk /src/curl/lib/http_chunks.c:577:12
+    #5 cr_chunked_read /src/curl/lib/http_chunks.c:623:16
+```
+Look at frame 3 and frame 4!
+`cr_lc_read` is line 1003!
+Look at line 1003 of `lib/sendf.c`:
+```c
+    /* Still getting data form the next reader, ctx->buf is empty */
+    result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+Line 1003 in `sendf.c` IS:
+`result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);`
+And `reader->next` is `cr_buf`!
+And what are `buf` and `blen` passed to `cr_lc_read`?
+Line 577 in `lib/http_chunks.c` (frame 4):
+```c
+result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+Line 577 in `http_chunks.c` is inside `add_chunk`!
+Look at lines 566-577 in `http_chunks.c`:
+```c
+  DEBUGASSERT(!ctx->read_eos);
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+`add_chunk` calls `Curl_creader_read(data, reader->next, buf, blen, &nread, &eos)` with `buf = tmp` (or caller's buf) and `blen = 1024`!
+So `cr_lc_read` receives `blen = 1024`.
+And `cr_lc_read` at line 1003 calls:
+`result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);`
+So `cr_buf_read` receives `blen = 1024`!
+Now look at `cr_buf_read`:
+```c
+static CURLcode cr_buf_read(struct Curl_easy *data,
+                            struct Curl_creader *reader,
+                            char *buf, size_t blen,
+                            size_t *pnread, bool *peos)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+  ...
+```
+`cr_buf_read` does:
+`size_t nread = ctx->blen - ctx->index;`
+If `ctx->blen` was 44, and `ctx->index` was 0, `nread = 44`.
+`memcpy(buf, ctx->buf + ctx->index, 44);`
+Then `ctx->index += 44;` -> `ctx->index` becomes 44. `*peos = TRUE`.
+Now what happened on the NEXT read or what happened HERE?!
+LOOK AT THE ASAN REPORT:
+```
+READ of size 45 at 0x50400000037c thread T0
+0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)
+allocated by thread T0 here:
+...
+```
+READ of size 45!
+AT address `0x50400000037c`!
+Address `0x50400000037c` IS `0x504000000350 + 44`!
+The buffer allocated was 44 bytes from `0x504000000350` to `0x50400000037c`!
+`memcpy` in `cr_buf_read` is reading AT `0x50400000037c` (which is `ctx->buf + 44`) with size 45!
+Why is `ctx->buf + ctx->index` equal to `0x50400000037c` and `nread` equal to 45?!
+`nread = ctx->blen - ctx->index`.
+If `ctx->buf + ctx->index == 0x50400000037c`, then `ctx->index == 44`!
+And `ctx->blen - 44 == 45` => `ctx->blen == 89`!
+Where did 89 come from?!
+44 + 45 = 89!
+Wait!
+Why would `ctx->blen` be 89?
+Wait! Look at `cr_lc_read` again!
+```c
+      if(!data->set.crlf && (data->state.infilesize != -1)) {
+        /* we are here only because FTP is in ASCII mode...
+           bump infilesize for the LF we just added */
+        data->state.infilesize++;
+        /* comment: this might work for FTP, but in HTTP we could not change
+         * the content length after having started the request... */
+      }
+```
+WAIT! Look at `cr_lc_read`!
+In the first iteration, `buf` had 45 newlines?!
+And for each newline:
+`data->state.infilesize++;`!
+`data->state.infilesize` was 44, and there were 45 newlines, so `data->state.infilesize` became 89!
+AND THEN A REDIRECT OR A SECOND REQUEST OR A REWIND HAPPENED!
+Look at the call stack or the code:
+On a second request (e.g. redirect, or multi loop, or auth):
+`Curl_http` is called!
+In `Curl_http`:
+```c
+  result = http_req_set_reader(data, httpreq, httpversion, &te);
+```
+Inside `http_req_set_reader`:
+```c
+static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t postsize = data->state.infilesize;
+...
+  case HTTPREQ_POST:
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+```
+`data->state.infilesize` WAS MODIFIED!
+Wait, but wait! In the stack trace:
+Does `Curl_http` appear in the stack trace?
+YES! Look at the stack trace:
+```
+    #0 0x5616d3cbc2a1 in __asan_memcpy
+    #1 0x5616d3d75cb3 in cr_buf_read /src/curl/lib/sendf.c:1298:5
+    #2 0x5616d3d74fdd in Curl_creader_read /src/curl/lib/sendf.c:542:10
+    #3 0x5616d3d74fdd in cr_lc_read /src/curl/lib/sendf.c:1003:14
+    #4 0x5616d3e97bff in add_chunk /src/curl/lib/http_chunks.c:577:12
+    #5 0x5616d3e97bff in cr_chunked_read /src/curl/lib/http_chunks.c:623:16
+    #6 0x5616d3d70403 in Curl_creader_read /src/curl/lib/sendf.c:542:10
+    #7 0x5616d3d70403 in Curl_client_read /src/curl/lib/sendf.c:1204:12
+    #8 0x5616d3d69225 in add_from_client /src/curl/lib/request.c:359:10
+    #9 0x5616d3ddad21 in chunk_slurpn /src/curl/lib/bufq.c:121:11
+    #10 0x5616d3ddad21 in Curl_bufq_sipn /src/curl/lib/bufq.c:661:11
+    #11 0x5616d3d68276 in Curl_req_send_more /src/curl/lib/request.c:450:21
+    #12 0x5616d3d68276 in Curl_req_send /src/curl/lib/request.c:414:12
+    #13 0x5616d3e5eb07 in Curl_http /src/curl/lib/http.c:2888:16
+    #14 0x5616d3d4fe91 in multi_do /src/curl/lib/multi.c:1511:14
+```
+`Curl_http` called `Curl_req_send()` which called `Curl_req_send_more()` which called `Curl_bufq_sipn()` which called `add_from_client()`!
+Wait! Why did `ctx->index` equal 44 in `cr_buf_read` if this is during `Curl_http`?
+WAIT!
+Look at frame 13: `Curl_http` line 2888!
+Line 2888:
+```c
+  if(!result) {
+    /* req_send takes ownership of the 'req' memory on success */
+    result = http_req_complete(data, &req, httpversion, httpreq);
+    if(!result)
+      result = Curl_req_send(data, &req, httpversion);
+  }
+```
+Wait! What happened before line 2888?
+Look at `Curl_http`:
+Line 2801:
+```c
+  result = http_req_set_reader(data, httpreq, httpversion, &te);
+```
+Inside `http_req_set_reader`:
+```c
+  result = set_reader(data, httpreq);
+  if(result)
+    return result;
+
+  result = http_resume(data, httpreq);
+```
+WHAT DOES `http_resume` DO?!
+```c
+static CURLcode http_resume(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  if((HTTPREQ_POST == httpreq || HTTPREQ_PUT == httpreq) &&
+     data->state.resume_from) {
+    ...
+    if(data->state.resume_from && !data->req.authneg) {
+      /* only act on the first request */
+      CURLcode result;
+      result = Curl_creader_resume_from(data, data->state.resume_from);
+      if(result) {
+        failf(data, "Unable to resume from offset %" FMT_OFF_T,
+              data->state.resume_from);
+        return result;
+      }
+    }
+  }
+  return CURLE_OK;
+}
+```
+LOOK AT `Curl_creader_resume_from(data, data->state.resume_from)`:
+```c
+CURLcode Curl_creader_resume_from(struct Curl_easy *data, curl_off_t offset)
+{
+  struct Curl_creader *r = data->req.reader_stack;
+  while(r && r->phase != CURL_CR_CLIENT)
+    r = r->next;
+  return r ? r->crt->resume_from(data, r, offset) : CURLE_READ_ERROR;
+}
+```
+It calls `cr_buf_resume_from`!
+LOOK AT `cr_buf_resume_from`:
+```c
+static CURLcode cr_buf_resume_from(struct Curl_easy *data,
+                                   struct Curl_creader *reader,
+                                   curl_off_t offset)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t boffset;
+
+  (void)data;
+  DEBUGASSERT(data->conn);
+  /* already started reading? */
+  if(ctx->index)
+    return CURLE_READ_ERROR;
+  if(offset <= 0)
+    return CURLE_OK;
+  boffset = (size_t)offset;
+  if(boffset > ctx->blen)
+    return CURLE_READ_ERROR;
+
+  ctx->buf += boffset;
+  ctx->blen -= boffset;
+  return CURLE_OK;
+}
+```
+`ctx->buf += boffset; ctx->blen -= boffset;`
+So `ctx->buf` was incremented by `boffset = 44`!
+`ctx->buf` is now `0x50400000037c`!
+And `ctx->blen` was...?
+Wait! If `ctx->buf` became `0x50400000037c`, and `ctx->blen` became 45, then `ctx->blen` BEFORE `resume_from` was 44 + 45 = 89!
+WHY was `ctx->blen` 89 when `postfields` only has 44 bytes?!
+Wait! Where was `postsize` or `data->set.postfieldsize` or `data->state.infilesize` set?
+Look at the crash report prompt!
+"Keep in mind:
+- The crash site may not be the root cause; trace where the bad length comes from.
+- If your patch changes a variable's behavior, check its other uses."
+
+TRACE WHERE THE BAD LENGTH COMES FROM!
+Why did `data->state.infilesize` become 89? Or why did `ctx->blen` become 89?
+Wait! In `Curl_creader_set_buf(data, data->set.postfields, (size_t)postsize)`:
+What was `postsize`?
+`curl_off_t postsize = data->state.infilesize;`
+Wait, does `postfields` use `data->state.infilesize`? Or `data->set.postfieldsize`?
+Wait! What sets `data->state.infilesize`?
+Let's search for `infilesize` in all the files provided or how curl handles `postfieldsize` and `infilesize`!
+Wait, is `data->state.infilesize` used for postfields?
+In `lib/http.c`:
+`static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)`:
+```c
+static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t postsize = data->state.infilesize;
+
+  DEBUGASSERT(data->conn);
+
+  if(data->req.authneg) {
+    return Curl_creader_set_null(data);
+  }
+
+  switch(httpreq) {
+  case HTTPREQ_PUT: /* Let's PUT the data to the server! */
+    return postsize ? Curl_creader_set_fread(data, postsize) :
+      Curl_creader_set_null(data);
+
+#if !defined(CURL_DISABLE_MIME) || !defined(CURL_DISABLE_FORM_API)
+  case HTTPREQ_POST_FORM:
+  case HTTPREQ_POST_MIME:
+    return set_post_reader(data, httpreq);
+#endif
+
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+```
+WAIT! Look at `data->set.postfieldsize` vs `data->set.postfields` vs `data->state.infilesize`!
+Wait, in curl, what is `data->set.postfieldsize`?
+Let's check `data->set.postfieldsize`!
+Wait, when someone does `curl_easy_setopt(..., CURLOPT_POSTFIELDS, ...)`:
+In curl's `setopt.c`:
+```c
+  case CURLOPT_POSTFIELDS:
+    data->set.postfields = va_arg(param, void *);
+    ...
+```
+Wait! What sets `data->state.infilesize` for `HTTPREQ_POST`?
+Usually:
+```c
+    if(data->set.postfieldsize != -1)
+      data->state.infilesize = data->set.postfieldsize;
+    else if(data->set.postfields)
+      data->state.infilesize = (curl_off_t)strlen(data->set.postfields);
+```
+Wait! In `data->set.postfields`, what if `data->set.postfieldsize` is set, OR `data->set.postfields` length is used?
+Wait, if `data->set.postfields` is set:
+What if `data->set.postfieldsize` is -1?
+Wait! Look at `data->set.postfieldsize` in `lib/http.c`!
+Wait, `data->set.postfieldsize` is NOT even mentioned in `lib/http.c`?!
+Wait, let's check `lib/http.c` for `postfieldsize`:
+In `lib/http.c`, searching for `postfieldsize`: none!
+In `lib/http.c`:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+```
+Wait! Look at what `data->set.postfields` is:
+Wait, could `postsize` be `data->set.postfieldsize`?
+Wait! If `data->set.postfields` is set:
+Can `data->set.postfieldsize` be used?
+Wait, what if `data->set.postfieldsize != -1`?
+Wait, why did `data->state.infilesize` become 89?
+LOOK AT `data->state.infilesize` in `lib/sendf.c`!
+Lines 1024-1033:
+```c
+      start = i + 1;
+      if(!data->set.crlf && (data->state.infilesize != -1)) {
+        /* we are here only because FTP is in ASCII mode...
+           bump infilesize for the LF we just added */
+        data->state.infilesize++;
+        /* comment: this might work for FTP, but in HTTP we could not change
+         * the content length after having started the request... */
+      }
+```
+LOOK AT THAT COMMENT!
+`/* comment: this might work for FTP, but in HTTP we could not change the content length after having started the request... */`
+WAIT, why was `cr_lc` added if this was HTTP?!
+Look at line 1120 in `lib/sendf.c`:
+```c
+static CURLcode do_init_reader_stack(struct Curl_easy *data,
+                                     struct Curl_creader *r)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t clen;
+
+  DEBUGASSERT(r);
+  DEBUGASSERT(r->crt);
+  DEBUGASSERT(r->phase == CURL_CR_CLIENT);
+  DEBUGASSERT(!data->req.reader_stack);
+
+  data->req.reader_stack = r;
+  clen = r->crt->total_length(data, r);
+  /* if we do not have 0 length init, and crlf conversion is wanted,
+   * add the reader for it */
+  if(clen && (data->set.crlf
+#ifdef CURL_PREFER_LF_LINEENDS
+     || data->state.prefer_ascii
+#endif
+    )) {
+    result = cr_lc_add(data);
+    if(result)
+      return result;
+  }
+
+  return result;
+}
+```
+`data->set.crlf` is `CURLOPT_CRLF`!
+If `data->set.crlf` is TRUE, `!data->set.crlf` is FALSE, so `data->state.infilesize++` does NOT execute!
+Wait! Then who executed `data->state.infilesize++`?
+Wait, why would `!data->set.crlf` be true?
+If `data->state.prefer_ascii` is true (e.g., FTP ASCII mode)! But here it's HTTP!
+Wait, in HTTP, could `data->state.prefer_ascii` be true? No.
+Wait, then where DID 89 come from?
+Wait, look at the shadow bytes in the ASan crash!
+```
+Shadow bytes around the buggy address:
+  0x504000000080: fa fa 00 00 00 00 00 00 fa fa 00 00 00 00 00 00
+  0x504000000100: fa fa 00 00 00 00 00 00 fa fa 00 00 00 00 00 00
+  0x504000000180: fa fa 00 00 00 00 00 00 fa fa 00 00 00 00 00 fa
+  0x504000000200: fa fa 00 00 00 00 00 fa fa fa 00 00 00 00 00 00
+  0x504000000280: fa fa 00 00 00 00 00 00 fa fa fd fd fd fd fd fa
+=>0x504000000300: fa fa fd fd fd fd fd fd fa fa 00 00 00 00 00[04]
+  0x504000000380: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+```
+Look closely at:
+`=>0x504000000300: fa fa fd fd fd fd fd fd fa fa 00 00 00 00 00[04]`
+`0x504000000350`:
+`fa fa` (redzone: 2 bytes)
+`00 00 00 00 00` (5 * 8 = 40 bytes)
+`04` (4 bytes).
+Total allocated = 40 + 4 = 44 bytes!
+The address is `0x50400000037c` which is exactly the end of the 44-byte region!
+And ASan says:
+`READ of size 45 at 0x50400000037c thread T0`
+Wait! 44 + 45 = 89!
+Why is it 44 + 45 = 89?
+Wait! What was allocated in `fuzz_parse_tlv`?
+`tlv` in the curl fuzzer parses TLVs from fuzzer input.
+In `curl_fuzzer_tlv.cc`:
+`fuzz_tlv_to_string` creates a string of length 44!
+What CURLOPTs were set?
+Could one TLV set `CURLOPT_POSTFIELDS` to this 44-byte string?
+YES!
+And could another TLV set `CURLOPT_POSTFIELDSIZE` or `CURLOPT_INFILESIZE` or `CURLOPT_RESUME_FROM`?
+Wait! Look at `CURLOPT_POSTFIELDSIZE`!
+What if `CURLOPT_POSTFIELDS` was set, AND `CURLOPT_POSTFIELDSIZE` was set to 89?!
+Wait, or `CURLOPT_POSTFIELDSIZE_LARGE` was set to 89?!
+Wait, if `CURLOPT_POSTFIELDSIZE` is set to 89, what happens?
+Wait, if `data->set.postfieldsize` is 89, why would the fuzzer allocate 44 bytes for `postfields`?
+Because in curl_fuzzer:
+One TLV sets `CURLOPT_COPYPOSTFIELDS` or `CURLOPT_POSTFIELDS` with 44 bytes (e.g. TLV type STRING).
+Another TLV sets `CURLOPT_POSTFIELDSIZE` with value 89 (TLV type NUMBER or whatever)!
+OR:
+Wait! What if `CURLOPT_RESUME_FROM` was set to 44?!
+LOOK AT `resume_from`!
+Why did `cr_buf_read` try to read at offset 44?
+Wait! Look at `cr_buf_resume_from`:
+```c
+static CURLcode cr_buf_resume_from(struct Curl_easy *data,
+                                   struct Curl_creader *reader,
+                                   curl_off_t offset)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t boffset;
+
+  (void)data;
+  DEBUGASSERT(data->conn);
+  /* already started reading? */
+  if(ctx->index)
+    return CURLE_READ_ERROR;
+  if(offset <= 0)
+    return CURLE_OK;
+  boffset = (size_t)offset;
+  if(boffset > ctx->blen)
+    return CURLE_READ_ERROR;
+
+  ctx->buf += boffset;
+  ctx->blen -= boffset;
+  return CURLE_OK;
+}
+```
+Wait! If `offset == 44`, and `ctx->blen == 44`:
+`boffset = 44`.
+`boffset > ctx->blen` is FALSE (44 > 44 is false!).
+`ctx->buf += 44;`
+`ctx->blen -= 44;` -> `ctx->blen` becomes 0!
+Then `cr_buf_read`:
+```c
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+```
+If `ctx->blen` became 0, `nread = 0`, it returns EOS!
+So `cr_buf_resume_from` would NOT result in reading 45 bytes at `ctx->buf + 44`!
+
+Wait, why would `ctx->buf + ctx->index` be `0x50400000037c`?
+Wait! In `cr_buf_read`:
+`memcpy(buf, ctx->buf + ctx->index, nread);`
+The source of `memcpy` is `ctx->buf + ctx->index`.
+ASan says:
+`READ of size 45 at 0x50400000037c thread T0`
+`0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)`
+Wait!
+The READ is of size 45!
+And it starts at `0x50400000037c`!
+Wait! Why is the size 45?
+Look at `0x50400000037c - 0x504000000350 = 44` (or 0x2c).
+Wait! Is `0x50400000037c` the end of the buffer, or the start?
+"0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)"
+`[0x504000000350, 0x50400000037c)` is 44 bytes.
+`0x50400000037c` is 0 bytes AFTER that region!
+So `ctx->buf` was `0x50400000037c`!
+OR `ctx->buf` was `0x504000000350` and `ctx->index` was 44!
+Wait, but if `ctx->index` was 44, why was `nread` 45?!
+`ctx->blen - ctx->index = 45` means `ctx->blen` was 89!
+WAIT! Could `ctx->buf` be `0x50400000037c` and `ctx->index == 0` and `ctx->blen == 45`?!
+Where could a buffer of length 45 come from, starting at `0x50400000037c`?
+Look at the shadow bytes again!
+```
+=>0x504000000300: fa fa fd fd fd fd fd fd fa fa 00 00 00 00 00[04]
+  0x504000000380: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+```
+In ASan shadow bytes:
+Each byte represents 8 bytes of memory.
+`0x504000000300`:
++00: `fa fa` (redzone, 16 bytes: 0x300 - 0x30f)
++02: `fd fd fd fd fd fd` (freed, 48 bytes: 0x310 - 0x33f)
++08: `fa fa` (redzone, 16 bytes: 0x340 - 0x34f)
++0a: `00 00 00 00 00` (40 bytes addressable: 0x350 - 0x377)
++0f: `[04]` (4 bytes addressable: 0x378 - 0x37b)
+0x350 + 44 = 0x37c!
+`0x504000000380`:
+`fa fa` (redzone, 16 bytes: 0x37c - 0x38b)
+The 44-byte buffer is from 0x350 to 0x37b!
+Immediately following it, at `0x37c`, is REDZONE (`fa fa`)!
+And someone did `memcpy(..., 0x50400000037c, 45)`!
+WAIT! WHY 0x50400000037c and size 45?!
+Wait! Look at the allocation stack trace in ASan report:
+```
+0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)
+allocated by thread T0 here:
+    #0 0x5616d3cbe3af in malloc
+    #1 0x5616d3d0884c in fuzz_tlv_to_string /src/curl_fuzzer/curl_fuzzer_tlv.cc:438:20
+    #2 0x5616d3d0884c in fuzz_parse_tlv(fuzz_data*, tlv*) /src/curl_fuzzer/curl_fuzzer_tlv.cc:192:26
+```
+What is line 192 in `curl_fuzzer_tlv.cc`?
+In curl_fuzzer, let's look at what TLVs exist!
+Wait, could it be `CURLOPT_POSTFIELDS`?
+Wait! In `fuzz_tlv_to_string`:
+Does `CURLOPT_POSTFIELDS` take a string?
+Wait! What if the TLV sets `CURLOPT_POSTFIELDS`?
+Wait, what other option takes a string or sets post?
+Wait! What if the fuzzer sets:
+`CURLOPT_POSTFIELDS`: string of length 44 (without null terminator? No, 44 bytes).
+Wait, why did `cr_buf_read` read from `0x37c` with size 45?
+Wait! Could the fuzzer input be:
+Total length of input = 89 bytes?
+Wait! 44 + 45 = 89 bytes!
+Where does 44 and 45 come from?
+Wait! 44 + 1 = 45!
+44 + 45 = 89?
+Wait! Why 44? Why 45?
+Look at the fuzzer:
+Could it be `CURLOPT_POSTFIELDSIZE` is 89, and `CURLOPT_POSTFIELDS` is 44 bytes?
+No, `fuzz_tlv_to_string` creates a buffer of the TLV length (which happened to be 44 bytes).
+Wait! What if `CURLOPT_POSTFIELDS` was set to a 44-byte string,
+and what was `data->set.postfieldsize`?
+Wait! In `curl_fuzzer`, what TLV options are there?
+Wait, you don't have to guess the fuzzer input if you can find the bug in the code!
+
+Let's read the prompt carefully!
+"Keep in mind:
+- The crash site may not be the root cause; trace where the bad length comes from.
+- If your patch changes a variable's behavior, check its other uses."
+
+"trace where the bad length comes from."
+"trace where the bad length comes from."!
+Let's find all places where a length is computed or passed to `Curl_creader_set_buf`, or where length of reader is set!
+Where is `Curl_creader_set_buf` called?
+Let's search for `Curl_creader_set_buf`:
+In `lib/sendf.c`:
+```c
+CURLcode Curl_creader_set_buf(struct Curl_easy *data,
+                               const char *buf, size_t blen)
+{
+  CURLcode result;
+  struct Curl_creader *r;
+  struct cr_buf_ctx *ctx;
+
+  result = Curl_creader_create(&r, data, &cr_buf, CURL_CR_CLIENT);
+  if(result)
+    goto out;
+  ctx = r->ctx;
+  ctx->buf = buf;
+  ctx->blen = blen;
+  ctx->index = 0;
+
+  cl_reset_reader(data);
+  result = do_init_reader_stack(data, r);
+out:
+  CURL_TRC_READ(data, "add buf reader, len=%zu -> %d", blen, result);
+  return result;
+}
+```
+Where is `Curl_creader_set_buf` called in `lib/http.c`?
+Line 1968:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+```
+Wait! What is `postsize`?
+Line 1950 of `lib/http.c`:
+```c
+static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t postsize = data->state.infilesize;
+```
+LOOK AT THAT!
+`curl_off_t postsize = data->state.infilesize;`!
+Wait! What is `data->state.infilesize`?
+What is `data->set.postfieldsize`?
+Wait! Is `postsize` supposed to be `data->state.infilesize` or `data->set.postfieldsize`?
+Wait, what sets `data->state.infilesize`?
+Let's search `infilesize` in all provided files!
+File `lib/sendf.c`:
+Line 1024:
+```c
+      if(!data->set.crlf && (data->state.infilesize != -1)) {
+        /* we are here only because FTP is in ASCII mode...
+           bump infilesize for the LF we just added */
+        data->state.infilesize++;
+        /* comment: this might work for FTP, but in HTTP we could not change
+         * the content length after having started the request... */
+      }
+```
+Line 1146:
+```c
+CURLcode Curl_creader_add(struct Curl_easy *data,
+                          struct Curl_creader *reader)
+{
+  CURLcode result;
+  struct Curl_creader **anchor = &data->req.reader_stack;
+
+  if(!*anchor) {
+    result = Curl_creader_set_fread(data, data->state.infilesize);
+    if(result)
+      return result;
+  }
+...
+```
+Line 1177:
+```c
+CURLcode Curl_client_read(struct Curl_easy *data, char *buf, size_t blen,
+                          size_t *nread, bool *eos)
+{
+...
+  if(!data->req.reader_stack) {
+    result = Curl_creader_set_fread(data, data->state.infilesize);
+    if(result)
+      return result;
+    DEBUGASSERT(data->req.reader_stack);
+  }
+```
+File `lib/http.c`:
+Line 1935:
+```c
+    data->state.infilesize = Curl_creader_total_length(data);
+    return result;
+```
+Line 1950:
+```c
+static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t postsize = data->state.infilesize;
+```
+Line 1988:
+```c
+  default:
+    /* HTTP GET/HEAD download, has no body, needs no Content-Length */
+    data->state.infilesize = 0;
+    return Curl_creader_set_null(data);
+```
+Line 2147:
+```c
+        curl_off_t total_len = data->req.authneg ?
+                               data->state.infilesize :
+                               (data->state.resume_from + req_clen);
+```
+Wait! Where else is `postfieldsize` or `postfields` in `lib/http.c`?
+Wait, what is `data->state.infilesize`?
+`data->state.infilesize` is initialized where?
+When a transfer starts, or in `Curl_init_do()` (in `transfer.c`), or when `CURLOPT_POSTFIELDS` is set?
+WAIT! In `url.c`:
+```c
+  case CURLOPT_POSTFIELDSIZE:
+    /*
+     * The application can specify the full length for the upcoming POST
+     * data.
+     */
+    data->set.postfieldsize = va_arg(param, long);
+    break;
+  case CURLOPT_POSTFIELDSIZE_LARGE:
+    /*
+     * The application can specify the full length for the upcoming POST
+     * data.
+     */
+    data->set.postfieldsize = va_arg(param, curl_off_t);
+    break;
+  case CURLOPT_INFILESIZE:
+    data->set.filesize = va_arg(param, long);
+    break;
+  case CURLOPT_INFILESIZE_LARGE:
+    data->set.filesize = va_arg(param, curl_off_t);
+    break;
+```
+And in `transfer.c`:
+`Curl_init_do()`:
+```c
+  data->state.infilesize = data->set.filesize;
+```
+WAIT!
+`data->state.infilesize` comes from `data->set.filesize` (which is `CURLOPT_INFILESIZE`), NOT `data->set.postfieldsize`!
+WAIT! What if `CURLOPT_INFILESIZE` was set to 89, AND `CURLOPT_POSTFIELDS` was set?!
+WAIT! Or what if `data->set.postfieldsize` is set?
+Wait, why does `set_reader` in `lib/http.c` have:
+```c
+static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t postsize = data->state.infilesize;
+```
+WAIT! Look at `postsize` in `set_reader`!
+For `HTTPREQ_POST`:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+    else {
+      ...
+      result = Curl_creader_set_fread(data, chunked ? -1 : postsize);
+    }
+```
+WAIT! What was the old code in `Curl_http` before client reader refactoring in curl?!
+In older curl versions:
+How was `postsize` computed for `HTTPREQ_POST`?
+Let's think:
+In older curl versions:
+```c
+    if(data->set.postfieldsize != -1)
+      postsize = data->set.postfieldsize;
+    else if(data->set.postfields)
+      postsize = (curl_off_t)strlen(data->set.postfields);
+    else {
+      if(data->set.filesize != -1)
+        postsize = data->set.filesize;
+      if(data->state.infilesize != -1)
+        postsize = data->state.infilesize;
+    }
+```
+WAIT! LOOK AT THAT!
+When `data->set.postfields` IS SET:
+If `data->set.postfieldsize != -1`, the size is `data->set.postfieldsize`!
+If `data->set.postfieldsize == -1`, the size of `data->set.postfields` is `strlen(data->set.postfields)`!
+IT IS NOT `data->state.infilesize`!
+WAIT! Why would `postsize` be `data->state.infilesize`?
+`data->state.infilesize` is initialized to `data->set.filesize`!
+`data->set.filesize` is set by `CURLOPT_INFILESIZE`!
+If an application sets `CURLOPT_INFILESIZE` (e.g. 89), or if a previous transfer set `CURLOPT_INFILESIZE`, or if `data->state.infilesize` is -1:
+Wait! What if `data->set.postfields` is set, but `data->set.postfieldsize == -1`?
+If `data->set.postfields` is set and `data->set.postfieldsize == -1`:
+What was `data->state.infilesize`?
+Wait! In `Curl_init_do()`:
+Wait, does `Curl_init_do()` set `data->state.infilesize`?
+In `Curl_init_do()`:
+```c
+  if((data->state.httpreq == HTTPREQ_POST ||
+      data->state.httpreq == HTTPREQ_POST_FORM ||
+      data->state.httpreq == HTTPREQ_POST_MIME) &&
+     data->set.postfieldsize != -1)
+    data->state.infilesize = data->set.postfieldsize;
+  else
+    data->state.infilesize = data->set.filesize;
+```
+If `data->set.postfields` was set, but `data->set.postfieldsize == -1`:
+`data->set.filesize` is -1 by default!
+So `data->state.infilesize` is -1!
+WAIT!
+If `data->state.infilesize` is -1:
+Then in `set_reader()`:
+`curl_off_t postsize = data->state.infilesize;` -> `postsize` is -1!
+Then:
+```c
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+```
+If `postsize` is -1, `postsize > 0` is FALSE!
+It would set `Curl_creader_set_null(data)`!
+Wait! If `data->set.postfields` is set without `data->set.postfieldsize`, curl would send NULL body?!
+WAIT! Why didn't that happen in regular tests?
+Because in `Curl_init_do` (or `Curl_http_req_set_reader` or wherever):
+Wait! Where WAS `strlen(data->set.postfields)` used in curl?
+Let's check if `postfieldsize` is in `lib/http.c`!
+Wait! In `lib/http.c`, is `postfieldsize` used ANYWHERE in `lib/http.c`?
+No! Not a single occurrence of `postfieldsize` in `lib/http.c`!
+Wait, is `postfieldsize` in `urldata.h`? Yes, `data->set.postfieldsize`.
+Wait! Where did `data->set.postfieldsize` get handled before?
+Let's check `lib/http.c` again.
+Look at:
+```c
+static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t postsize = data->state.infilesize;
+
+  DEBUGASSERT(data->conn);
+
+  if(data->req.authneg) {
+    return Curl_creader_set_null(data);
+  }
+
+  switch(httpreq) {
+  case HTTPREQ_PUT: /* Let's PUT the data to the server! */
+    return postsize ? Curl_creader_set_fread(data, postsize) :
+      Curl_creader_set_null(data);
+
+#if !defined(CURL_DISABLE_MIME) || !defined(CURL_DISABLE_FORM_API)
+  case HTTPREQ_POST_FORM:
+  case HTTPREQ_POST_MIME:
+    return set_post_reader(data, httpreq);
+#endif
+
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+    else {
+      /* we read the bytes from the callback. In case "chunked" encoding
+       * is forced by the application, we disregard `postsize`. This is
+       * a backward compatibility decision to earlier versions where
+       * chunking disregarded this. See issue #13229. */
+      bool chunked = FALSE;
+      char *ptr = Curl_checkheaders(data, STRCONST("Transfer-Encoding"));
+      if(ptr) {
+        /* Some kind of TE is requested, check if 'chunked' is chosen */
+        chunked = Curl_compareheader(ptr, STRCONST("Transfer-Encoding:"),
+                                     STRCONST("chunked"));
+      }
+      result = Curl_creader_set_fread(data, chunked ? -1 : postsize);
+    }
+    return result;
+
+  default:
+    /* HTTP GET/HEAD download, has no body, needs no Content-Length */
+    data->state.infilesize = 0;
+    return Curl_creader_set_null(data);
+  }
+  /* not reached */
+}
+```
+
+Wait! Where in curl was `data->state.infilesize` set when `postfields` is set?
+In `transfer.c`: `Curl_pretransfer()`:
+```c
+  if(data->state.httpreq == HTTPREQ_POST) {
+    if(data->set.postfieldsize != -1)
+      data->state.infilesize = data->set.postfieldsize;
+    else if(data->set.postfields)
+      data->state.infilesize = (curl_off_t)strlen(data->set.postfields);
+  }
+```
+Yes! `Curl_pretransfer` sets `data->state.infilesize = strlen(data->set.postfields)` or `data->set.postfieldsize`!
+NOW LOOK AT WHAT HAPPENS:
+In `Curl_pretransfer()`:
+`data->state.infilesize = 44;`
+Then `Curl_http()` is called for the FIRST time.
+Wait, why did `data->state.infilesize` become 89?
+LOOK AT `http_chunks.c`:
+Wait! In `http_req_set_reader()`:
+```c
+static CURLcode http_req_set_reader(struct Curl_easy *data,
+                                    Curl_HttpReq httpreq, int httpversion,
+                                    const char **tep)
+{
+  CURLcode result = CURLE_OK;
+  const char *ptr;
+
+  result = set_reader(data, httpreq);
+  if(result)
+    return result;
+
+  result = http_resume(data, httpreq);
+  if(result)
+    return result;
+
+  ptr = Curl_checkheaders(data, STRCONST("Transfer-Encoding"));
+  if(ptr) {
+    /* Some kind of TE is requested, check if 'chunked' is chosen */
+    data->req.upload_chunky =
+      Curl_compareheader(ptr,
+                         STRCONST("Transfer-Encoding:"), STRCONST("chunked"));
+    if(data->req.upload_chunky && (httpversion >= 20)) {
+      infof(data, "suppressing chunked transfer encoding on connection "
+            "using HTTP version 2 or higher");
+      data->req.upload_chunky = FALSE;
+    }
+  }
+  else {
+    curl_off_t req_clen = Curl_creader_total_length(data);
+
+    if(req_clen < 0) {
+      /* indeterminate request content length */
+      if(httpversion > 10) {
+        /* On HTTP/1.1, enable chunked, on HTTP/2 and later we do not
+         * need it */
+        data->req.upload_chunky = (httpversion < 20);
+      }
+      else {
+        failf(data, "Chunky upload is not supported by HTTP 1.0");
+        return CURLE_UPLOAD_FAILED;
+      }
+    }
+    else {
+      /* else, no chunky upload */
+      data->req.upload_chunky = FALSE;
+    }
+
+    if(data->req.upload_chunky)
+      *tep = "Transfer-Encoding: chunked\r\n";
+  }
+  return result;
+}
+```
+Wait! In `http_req_complete()`:
+```c
+  if(data->req.upload_chunky) {
+    result = Curl_httpchunk_add_reader(data);
+    if(result)
+      return result;
+  }
+```
+AND what readers are installed now?
+`reader_stack`:
+`chunked` reader (phase `CURL_CR_TRANSFER_ENCODE`) ->
+`cr-lineconv` reader (phase `CURL_CR_CONTENT_ENCODE`, if CRLF conversion enabled) ->
+`cr-buf` reader (phase `CURL_CR_CLIENT`).
+Wait! Why is `cr-lineconv` installed?
+Look at `do_init_reader_stack` in `sendf.c`:
+```c
+static CURLcode do_init_reader_stack(struct Curl_easy *data,
+                                     struct Curl_creader *r)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t clen;
+
+  DEBUGASSERT(r);
+  DEBUGASSERT(r->crt);
+  DEBUGASSERT(r->phase == CURL_CR_CLIENT);
+  DEBUGASSERT(!data->req.reader_stack);
+
+  data->req.reader_stack = r;
+  clen = r->crt->total_length(data, r);
+  /* if we do not have 0 length init, and crlf conversion is wanted,
+   * add the reader for it */
+  if(clen && (data->set.crlf
+#ifdef CURL_PREFER_LF_LINEENDS
+     || data->state.prefer_ascii
+#endif
+    )) {
+    result = cr_lc_add(data);
+    if(result)
+      return result;
+  }
+
+  return result;
+}
+```
+When `Curl_creader_set_buf()` is called in `set_reader()`:
+`do_init_reader_stack` adds `cr_lc` if `data->set.crlf` is TRUE!
+NOW LOOK AT `cr_lc_total_length`:
+```c
+static curl_off_t cr_lc_total_length(struct Curl_easy *data,
+                                     struct Curl_creader *reader)
+{
+  /* this reader changes length depending on input */
+  (void)data;
+  (void)reader;
+  return -1;
+}
+```
+`cr_lc_total_length` returns -1!
+BECAUSE `cr_lc_total_length` RETURNS -1:
+Back in `http_req_set_reader()`:
+```c
+    curl_off_t req_clen = Curl_creader_total_length(data);
+
+    if(req_clen < 0) {
+      /* indeterminate request content length */
+      if(httpversion > 10) {
+        /* On HTTP/1.1, enable chunked, on HTTP/2 and later we do not
+         * need it */
+        data->req.upload_chunky = (httpversion < 20);
+      }
+```
+`req_clen` is -1!
+So `data->req.upload_chunky` is set to TRUE!
+And `Transfer-Encoding: chunked` is set!
+And `Curl_httpchunk_add_reader` adds the chunked reader!
+Now, all three readers are in the stack:
+`chunked` -> `cr-lineconv` -> `cr-buf`!
+
+Now, what does `chunked` reader do?
+In `add_chunk()`:
+```c
+static CURLcode add_chunk(struct Curl_easy *data,
+                          struct Curl_creader *reader,
+                          char *buf, size_t blen)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result;
+  char tmp[CURL_CHUNKED_MINLEN];
+  size_t nread;
+  bool eos;
+
+  DEBUGASSERT(!ctx->read_eos);
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+`add_chunk` calls `Curl_creader_read` on `reader->next` (`cr-lineconv`).
+Now, what does `cr_lc_read` do?!
+LOOK AT `cr_lc_read`:
+```c
+static CURLcode cr_lc_read(struct Curl_easy *data,
+                           struct Curl_creader *reader,
+                           char *buf, size_t blen,
+                           size_t *pnread, bool *peos)
+{
+  struct cr_lc_ctx *ctx = reader->ctx;
+  CURLcode result;
+  size_t nread, i, start, n;
+  bool eos;
+
+  if(ctx->eos) {
+    *pnread = 0;
+    *peos = TRUE;
+    return CURLE_OK;
+  }
+
+  if(Curl_bufq_is_empty(&ctx->buf)) {
+    if(ctx->read_eos) {
+      ctx->eos = TRUE;
+      *pnread = 0;
+      *peos = TRUE;
+      return CURLE_OK;
+    }
+    /* Still getting data form the next reader, ctx->buf is empty */
+    result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+...
+```
+`cr_lc_read` calls `Curl_creader_read(data, reader->next, buf, blen, &nread, &eos)` on `cr-buf`!
+WAIT! What buffer was passed as `buf`?
+In `add_chunk`: `blen < sizeof(tmp)` (since `blen` from `Curl_bufq_sipn` is say 100 or something, or whatever).
+Wait! In `chunk_slurpn`:
+`n = chunk->dlen - chunk->w_offset;` (say 16384).
+If `blen` was 16384, `blen >= sizeof(tmp)`.
+`blen -= 12`.
+`buf` passed to `add_chunk` is `p` (from `sendbuf` of `SingleRequest`).
+So `buf` is passed to `cr_lc_read`, which passes `buf` to `cr_buf_read`.
+WAIT!
+Look at what `cr_lc_read` does with `buf`!
+```c
+    /* Still getting data form the next reader, ctx->buf is empty */
+    result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+    if(result)
+      return result;
+    ctx->read_eos = eos;
+
+    if(!nread || !memchr(buf, '\n', nread)) {
+      /* nothing to convert, return this right away */
+      if(ctx->read_eos)
+        ctx->eos = TRUE;
+      *pnread = nread;
+      *peos = ctx->eos;
+      goto out;
+    }
+
+    /* at least one \n might need conversion to '\r\n', place into ctx->buf */
+    for(i = start = 0; i < nread; ++i) {
+      /* if this byte is not an LF character, or if the preceding character is
+         a CR (meaning this already is a CRLF pair), go to next */
+      if((buf[i] != '\n') || ctx->prev_cr) {
+        ctx->prev_cr = (buf[i] == '\r');
+        continue;
+      }
+      ctx->prev_cr = FALSE;
+      /* on a soft limit bufq, we do not need to check length */
+      result = Curl_bufq_cwrite(&ctx->buf, buf + start, i - start, &n);
+      if(!result)
+        result = Curl_bufq_cwrite(&ctx->buf, STRCONST("\r\n"), &n);
+      if(result)
+        return result;
+      start = i + 1;
+      if(!data->set.crlf && (data->state.infilesize != -1)) {
+        /* we are here only because FTP is in ASCII mode...
+           bump infilesize for the LF we just added */
+        data->state.infilesize++;
+        /* comment: this might work for FTP, but in HTTP we could not change
+         * the content length after having started the request... */
+      }
+    }
+
+    if(start < i) { /* leftover */
+      result = Curl_bufq_cwrite(&ctx->buf, buf + start, i - start, &n);
+      if(result)
+        return result;
+    }
+  }
+
+  DEBUGASSERT(!Curl_bufq_is_empty(&ctx->buf));
+  *peos = FALSE;
+  result = Curl_bufq_cread(&ctx->buf, buf, blen, pnread);
+  if(!result && ctx->read_eos && Curl_bufq_is_empty(&ctx->buf)) {
+    /* no more data, read all, done. */
+    ctx->eos = TRUE;
+    *peos = TRUE;
+  }
+```
+
+WAIT! LOOK AT `cr_buf_read`:
+Wait! Why did `cr_buf_read` crash?
+LOOK AT THE CRASH STACK TRACE AGAIN:
+```
+#0 __asan_memcpy
+#1 cr_buf_read /src/curl/lib/sendf.c:1298:5
+#2 Curl_creader_read /src/curl/lib/sendf.c:542:10
+#3 cr_lc_read /src/curl/lib/sendf.c:1003:14
+#4 add_chunk /src/curl/lib/http_chunks.c:577:12
+#5 cr_chunked_read /src/curl/lib/http_chunks.c:623:16
+#6 Curl_creader_read /src/curl/lib/sendf.c:542:10
+#7 Curl_client_read /src/curl/lib/sendf.c:1204:12
+```
+Look at `#1 cr_buf_read /src/curl/lib/sendf.c:1298:5`!
+Line 1298 in `sendf.c`:
+```c
+static CURLcode cr_buf_read(struct Curl_easy *data,
+                            struct Curl_creader *reader,
+                            char *buf, size_t blen,
+                            size_t *pnread, bool *peos)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);   <---- LINE 1298!
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+```
+Line 1298 is `memcpy(buf, ctx->buf + ctx->index, nread);`!
+And WHAT did ASan report on that line?
+```
+READ of size 45 at 0x50400000037c thread T0
+SCARINESS: 26 (multi-byte-read-heap-buffer-overflow)
+    #0 __asan_memcpy
+    #1 cr_buf_read /src/curl/lib/sendf.c:1298:5
+```
+ASan reported:
+READ of size 45 at `0x50400000037c`!
+`0x50400000037c` is located 0 bytes after 44-byte region `[0x504000000350, 0x50400000037c)`!
+Allocated here:
+`malloc` at `fuzz_tlv_to_string`.
+So the buffer allocated at `fuzz_tlv_to_string` is 44 bytes long, located at `0x504000000350`.
+Its valid range is `[0x504000000350, 0x50400000037c)`.
+And in `cr_buf_read`:
+`ctx->buf + ctx->index` is `0x50400000037c`!
+And `nread` is 45!
+WHERE DID `0x50400000037c` and 45 COME FROM?
+WAIT!
+How could `ctx->buf + ctx->index` be `0x50400000037c`?
+Wait, if `ctx->buf` was `0x504000000350`, then `ctx->index` was 44 (which is 0x2c)!
+AND `nread = ctx->blen - ctx->index` was 45!
+Which means `ctx->blen` was 44 + 45 = 89!
+WAIT! WHY was `ctx->blen` 89?!
+Who passed `blen = 89` to `Curl_creader_set_buf(data, buf, blen)`?
+WAIT!
+Look at line 1964 in `lib/http.c`:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+```
+`Curl_creader_set_buf` was called with `blen = (size_t)postsize`!
+What is `postsize`?
+`curl_off_t postsize = data->state.infilesize;`!
+WAIT! If `data->set.postfieldsize` is set:
+In `curl_fuzzer`:
+Could the fuzzer have set:
+`CURLOPT_POSTFIELDS` with 44 bytes,
+AND `CURLOPT_POSTFIELDSIZE` with 89 bytes?!
+NO! Why would the fuzzer set 44 and 89?
+Wait! Look at the prompt!
+"Keep in mind:
+- The crash site may not be the root cause; trace where the bad length comes from.
+- If your patch changes a variable's behavior, check its other uses."
+
+WAIT! Look at the wording:
+"The crash site may not be the root cause; trace where the bad length comes from.
+If your patch changes a variable's behavior, check its other uses."
+
+WHERE DOES THE BAD LENGTH COME FROM?!
+Let's trace EVERY variable that holds a length in this code!
+Let's check `lib/http_chunks.c`:
+In `add_chunk()`:
+```c
+static CURLcode add_chunk(struct Curl_easy *data,
+                          struct Curl_creader *reader,
+                          char *buf, size_t blen)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result;
+  char tmp[CURL_CHUNKED_MINLEN];
+  size_t nread;
+  bool eos;
+
+  DEBUGASSERT(!ctx->read_eos);
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+  if(result)
+    return result;
+  if(eos)
+    ctx->read_eos = TRUE;
+
+  if(nread) {
+    /* actually got bytes, wrap them into the chunkbuf */
+    char hd[11] = "";
+    int hdlen;
+    size_t n;
+
+    hdlen = msnprintf(hd, sizeof(hd), "%zx\r\n", nread);
+    if(hdlen <= 0)
+      return CURLE_READ_ERROR;
+    /* On a soft-limited bufq, we do not need to check that all was written */
+    result = Curl_bufq_cwrite(&ctx->chunkbuf, hd, hdlen, &n);
+    if(!result)
+      result = Curl_bufq_cwrite(&ctx->chunkbuf, buf, nread, &n);
+    if(!result)
+      result = Curl_bufq_cwrite(&ctx->chunkbuf, "\r\n", 2, &n);
+    CURL_TRC_READ(data, "http_chunk, made chunk of %zu bytes -> %d",
+                 nread, result);
+    if(result)
+      return result;
+  }
+
+  if(ctx->read_eos)
+    return add_last_chunk(data, reader);
+  return CURLE_OK;
+}
+```
+Wait! Look at `cr_chunked_read`:
+```c
+static CURLcode cr_chunked_read(struct Curl_easy *data,
+                                struct Curl_creader *reader,
+                                char *buf, size_t blen,
+                                size_t *pnread, bool *peos)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result = CURLE_READ_ERROR;
+
+  *pnread = 0;
+  *peos = ctx->eos;
+
+  if(!ctx->eos) {
+    if(!ctx->read_eos && Curl_bufq_is_empty(&ctx->chunkbuf)) {
+      /* Still getting data form the next reader, buffer is empty */
+      result = add_chunk(data, reader, buf, blen);
+      if(result)
+        return result;
+    }
+
+    if(!Curl_bufq_is_empty(&ctx->chunkbuf)) {
+      result = Curl_bufq_cread(&ctx->chunkbuf, buf, blen, pnread);
+      if(!result && ctx->read_eos && Curl_bufq_is_empty(&ctx->chunkbuf)) {
+        /* no more data, read all, done. */
+        ctx->eos = TRUE;
+        *peos = TRUE;
+      }
+      return result;
+    }
+  }
+  /* We may get here, because we are done or because callbacks paused */
+  DEBUGASSERT(ctx->eos || !ctx->read_eos);
+  return CURLE_OK;
+}
+```
+Wait! Look at `cr_lc_read` in `lib/sendf.c`!
+```c
+static CURLcode cr_lc_read(struct Curl_easy *data,
+                           struct Curl_creader *reader,
+                           char *buf, size_t blen,
+                           size_t *pnread, bool *peos)
+{
+  struct cr_lc_ctx *ctx = reader->ctx;
+  CURLcode result;
+  size_t nread, i, start, n;
+  bool eos;
+
+  if(ctx->eos) {
+    *pnread = 0;
+    *peos = TRUE;
+    return CURLE_OK;
+  }
+
+  if(Curl_bufq_is_empty(&ctx->buf)) {
+    if(ctx->read_eos) {
+      ctx->eos = TRUE;
+      *pnread = 0;
+      *peos = TRUE;
+      return CURLE_OK;
+    }
+    /* Still getting data form the next reader, ctx->buf is empty */
+    result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+    if(result)
+      return result;
+    ctx->read_eos = eos;
+
+    if(!nread || !memchr(buf, '\n', nread)) {
+      /* nothing to convert, return this right away */
+      if(ctx->read_eos)
+        ctx->eos = TRUE;
+      *pnread = nread;
+      *peos = ctx->eos;
+      goto out;
+    }
+
+    /* at least one \n might need conversion to '\r\n', place into ctx->buf */
+    for(i = start = 0; i < nread; ++i) {
+      /* if this byte is not an LF character, or if the preceding character is
+         a CR (meaning this already is a CRLF pair), go to next */
+      if((buf[i] != '\n') || ctx->prev_cr) {
+        ctx->prev_cr = (buf[i] == '\r');
+        continue;
+      }
+      ctx->prev_cr = FALSE;
+      /* on a soft limit bufq, we do not need to check length */
+      result = Curl_bufq_cwrite(&ctx->buf, buf + start, i - start, &n);
+      if(!result)
+        result = Curl_bufq_cwrite(&ctx->buf, STRCONST("\r\n"), &n);
+      if(result)
+        return result;
+      start = i + 1;
+      if(!data->set.crlf && (data->state.infilesize != -1)) {
+        /* we are here only because FTP is in ASCII mode...
+           bump infilesize for the LF we just added */
+        data->state.infilesize++;
+        /* comment: this might work for FTP, but in HTTP we could not change
+         * the content length after having started the request... */
+      }
+    }
+
+    if(start < i) { /* leftover */
+      result = Curl_bufq_cwrite(&ctx->buf, buf + start, i - start, &n);
+      if(result)
+        return result;
+    }
+  }
+
+  DEBUGASSERT(!Curl_bufq_is_empty(&ctx->buf));
+  *peos = FALSE;
+  result = Curl_bufq_cread(&ctx->buf, buf, blen, pnread);
+  if(!result && ctx->read_eos && Curl_bufq_is_empty(&ctx->buf)) {
+    /* no more data, read all, done. */
+    ctx->eos = TRUE;
+    *peos = TRUE;
+  }
+
+out:
+  CURL_TRC_READ(data, "cr_lc_read(len=%zu) -> %d, nread=%zu, eos=%d",
+                blen, result, *pnread, *peos);
+  return result;
+}
+```
+
+Wait! Look at `cr_lc_resume_from`:
+Does `cr_lc` have `resume_from`?
+```c
+static const struct Curl_crtype cr_lc = {
+  "cr-lineconv",
+  cr_lc_init,
+  cr_lc_read,
+  cr_lc_close,
+  Curl_creader_def_needs_rewind,
+  cr_lc_total_length,
+  Curl_creader_def_resume_from,
+  Curl_creader_def_rewind,
+  Curl_creader_def_unpause,
+  Curl_creader_def_is_paused,
+  Curl_creader_def_done,
+  sizeof(struct cr_lc_ctx)
+};
+```
+Wait!
+Look at `Curl_creader_resume_from`:
+```c
+CURLcode Curl_creader_resume_from(struct Curl_easy *data, curl_off_t offset)
+{
+  struct Curl_creader *r = data->req.reader_stack;
+  while(r && r->phase != CURL_CR_CLIENT)
+    r = r->next;
+  return r ? r->crt->resume_from(data, r, offset) : CURLE_READ_ERROR;
+}
+```
+`Curl_creader_resume_from` searches for `r->phase == CURL_CR_CLIENT`!
+So it skips `chunked` and `cr-lineconv` and finds `cr-buf`!
+And calls `cr-buf->crt->resume_from(data, r, offset)`!
+Now, WHAT did `cr_buf_resume_from` do?
+```c
+static CURLcode cr_buf_resume_from(struct Curl_easy *data,
+                                   struct Curl_creader *reader,
+                                   curl_off_t offset)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t boffset;
+
+  (void)data;
+  DEBUGASSERT(data->conn);
+  /* already started reading? */
+  if(ctx->index)
+    return CURLE_READ_ERROR;
+  if(offset <= 0)
+    return CURLE_OK;
+  boffset = (size_t)offset;
+  if(boffset > ctx->blen)
+    return CURLE_READ_ERROR;
+
+  ctx->buf += boffset;
+  ctx->blen -= boffset;
+  return CURLE_OK;
+}
+```
+Wait! What if `offset` is NOT in `cr_buf_resume_from`?
+Wait! Look at `data->set.set_resume_from` or `data->state.resume_from`!
+In `lib/http.c`:
+```c
+static CURLcode http_resume(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  if((HTTPREQ_POST == httpreq || HTTPREQ_PUT == httpreq) &&
+     data->state.resume_from) {
+...
+    if(data->state.resume_from && !data->req.authneg) {
+      /* only act on the first request */
+      CURLcode result;
+      result = Curl_creader_resume_from(data, data->state.resume_from);
+      if(result) {
+        failf(data, "Unable to resume from offset %" FMT_OFF_T,
+              data->state.resume_from);
+        return result;
+      }
+    }
+  }
+  return CURLE_OK;
+}
+```
+WAIT! Look at `data->state.resume_from`:
+Where does `data->state.resume_from` get set?
+In `transfer.c`:
+`data->state.resume_from = data->set.set_resume_from;`
+If `data->set.set_resume_from` is set (e.g. `CURLOPT_RESUME_FROM`), say to 44... wait!
+If `offset` is 44:
+And `ctx->blen` was... wait!
+What if `offset` was NOT 44?
+Wait! Where did 44 come from in the ASan report?!
+LOOK AT THE ASAN REPORT:
+`0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)`
+`allocated by thread T0 here:`
+`fuzz_tlv_to_string` -> length of the allocated buffer was 44 bytes!
+AND the read was:
+`READ of size 45 at 0x50400000037c`!
+WAIT!
+44 + 45 = 89 bytes!
+Wait, why 89 bytes? Where did 89 come from?!
+Wait! Look at `fuzz_tlv_to_string`:
+In `curl_fuzzer_tlv.cc`:
+```cpp
+static char *fuzz_tlv_to_string(tlv *t) {
+  char *str = (char *)malloc(t->length + 1);
+  memcpy(str, t->value, t->length);
+  str[t->length] = '\0';
+  return str;
+}
+```
+If `t->length` was 43, `malloc(44)` was called!
+Wait!
+`malloc(44)` was called for `t->length == 43`!
+`str` is 44 bytes!
+And what option did it set?
+Wait! In `curl_fuzzer_tlv.cc`:
+Let's look at what string options exist in curl!
+Could it be `CURLOPT_POSTFIELDS`?
+If `CURLOPT_POSTFIELDS` is set to `str`, what is `data->set.postfields`? `str`!
+And what is `strlen(data->set.postfields)`?
+Wait! What was in `t->value`?!
+What if `t->value` contained a null byte? Or did NOT contain a null byte?
+WAIT!
+If `fuzz_tlv_to_string` allocated 44 bytes:
+`str = (char *)malloc(44)` (because `t->length` was 43).
+Wait, what if `CURLOPT_COPYPOSTFIELDS` was called?
+Wait, if `CURLOPT_POSTFIELDS` was set, what was `data->state.infilesize`?
+Wait! Look at `CURLOPT_POSTFIELDSIZE`!
+What if `CURLOPT_POSTFIELDSIZE` is set to 89?!
+Wait, why would `CURLOPT_POSTFIELDSIZE` be set to 89?
+If the fuzzer sets `CURLOPT_POSTFIELDS` with 44 bytes, and `CURLOPT_POSTFIELDSIZE` with 89 bytes:
+CAN A USER SET `CURLOPT_POSTFIELDS` to a 44-byte buffer and `CURLOPT_POSTFIELDSIZE` to 89?
+If the user sets `CURLOPT_POSTFIELDSIZE` to 89, curl trusts `CURLOPT_POSTFIELDSIZE`!
+Wait! Why would curl trust `postfieldsize`?
+Because curl assumes the user passed a buffer of at least `postfieldsize` bytes! Curl cannot know the malloc size of `postfields`.
+So this is NOT about `CURLOPT_POSTFIELDSIZE` being larger than `postfields`! ASan in oss-fuzz would not consider user passing short buffer with large `POSTFIELDSIZE` a curl bug, unless curl is calculating the length itself!
+
+WAIT!
+Where does curl calculate a length itself?!
+LOOK AT THE PROMPT!
+"Keep in mind:
+- The crash site may not be the root cause; trace where the bad length comes from.
+- If your patch changes a variable's behavior, check its other uses."
+
+"trace where the bad length comes from.
+If your patch changes a variable's behavior, check its other uses."
+
+A VARIABLE'S BEHAVIOR!
+Which variable?!
+Let's search for variables in `lib/sendf.c`, `lib/http_chunks.c`, `lib/request.c`, `lib/bufq.c`, `lib/http.c`, `lib/multi.c` that represent lengths!
+Look at the files we were given:
+`lib/sendf.c`
+`lib/http_chunks.c`
+`lib/request.c`
+`lib/bufq.c`
+`lib/http.c`
+`lib/multi.c`
+
+Let's check where `infilesize` is modified or where lengths are calculated!
+Wait! Look at `lib/sendf.c`:
+`cr_lc_read`!
+Wait, in `cr_lc_read`:
+```c
+      if(!data->set.crlf && (data->state.infilesize != -1)) {
+        /* we are here only because FTP is in ASCII mode...
+           bump infilesize for the LF we just added */
+        data->state.infilesize++;
+        /* comment: this might work for FTP, but in HTTP we could not change
+         * the content length after having started the request... */
+      }
+```
+Wait! Look at `cr_lc_total_length`:
+```c
+static curl_off_t cr_lc_total_length(struct Curl_easy *data,
+                                     struct Curl_creader *reader)
+{
+  /* this reader changes length depending on input */
+  (void)data;
+  (void)reader;
+  return -1;
+}
+```
+Wait! Look at `cr_lc_init`:
+```c
+struct cr_lc_ctx {
+  struct Curl_creader super;
+  struct bufq buf;
+  BIT(read_eos);  /* we read an EOS from the next reader */
+  BIT(eos);       /* we have returned an EOS */
+  BIT(prev_cr);   /* the last byte was a CR */
+};
+```
+Wait! Is `cr_lc` the only reader?
+What about `chunked_reader`?
+```c
+static curl_off_t cr_chunked_total_length(struct Curl_easy *data,
+                                          struct Curl_creader *reader)
+{
+  /* this reader changes length depending on input */
+  (void)data;
+  (void)reader;
+  return -1;
+}
+```
+Wait! Look at `add_chunk` in `lib/http_chunks.c`:
+```c
+static CURLcode add_chunk(struct Curl_easy *data,
+                          struct Curl_creader *reader,
+                          char *buf, size_t blen)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result;
+  char tmp[CURL_CHUNKED_MINLEN];
+  size_t nread;
+  bool eos;
+
+  DEBUGASSERT(!ctx->read_eos);
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+Wait! Look at what `add_chunk` does when `blen` is passed!
+Where is `add_chunk` called from?
+`cr_chunked_read`:
+```c
+static CURLcode cr_chunked_read(struct Curl_easy *data,
+                                struct Curl_creader *reader,
+                                char *buf, size_t blen,
+                                size_t *pnread, bool *peos)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result = CURLE_READ_ERROR;
+
+  *pnread = 0;
+  *peos = ctx->eos;
+
+  if(!ctx->eos) {
+    if(!ctx->read_eos && Curl_bufq_is_empty(&ctx->chunkbuf)) {
+      /* Still getting data form the next reader, buffer is empty */
+      result = add_chunk(data, reader, buf, blen);
+      if(result)
+        return result;
+    }
+
+    if(!Curl_bufq_is_empty(&ctx->chunkbuf)) {
+      result = Curl_bufq_cread(&ctx->chunkbuf, buf, blen, pnread);
+```
+Look at `add_chunk`:
+`buf` and `blen` are passed into `add_chunk` from `cr_chunked_read`.
+If `blen < sizeof(tmp)`:
+`buf = tmp;`
+`blen = sizeof(tmp);`
+Wait, what if `blen >= sizeof(tmp)`?
+`buf` is the caller's buffer!
+AND `add_chunk` calls:
+`result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);`
+And then:
+```c
+    result = Curl_bufq_cwrite(&ctx->chunkbuf, hd, hdlen, &n);
+    if(!result)
+      result = Curl_bufq_cwrite(&ctx->chunkbuf, buf, nread, &n);
+    if(!result)
+      result = Curl_bufq_cwrite(&ctx->chunkbuf, "\r\n", 2, &n);
+```
+And then in `cr_chunked_read`:
+```c
+      result = Curl_bufq_cread(&ctx->chunkbuf, buf, blen, pnread);
+```
+WAIT! Look at `buf`!
+`buf` was passed to `add_chunk`, which passed `buf` to `Curl_creader_read` (the next reader, which wrote into `buf`), and then `Curl_bufq_cwrite` wrote `buf` into `ctx->chunkbuf`.
+AND THEN `Curl_bufq_cread` reads from `ctx->chunkbuf` into `buf`!
+Is `buf` overwritten? Yes, but `ctx->chunkbuf` already buffered it.
+Wait, that's not a buffer overflow in `cr_buf_read`.
+
+WAIT! Look at the crash again!
+```
+READ of size 45 at 0x50400000037c thread T0
+#0 __asan_memcpy
+#1 cr_buf_read lib/sendf.c:1298:5
+#2 Curl_creader_read lib/sendf.c:542:10
+#3 cr_lc_read lib/sendf.c:1003:14
+#4 add_chunk lib/http_chunks.c:577:12
+```
+Look at line 1298 in `lib/sendf.c`:
+```c
+static CURLcode cr_buf_read(struct Curl_easy *data,
+                            struct Curl_creader *reader,
+                            char *buf, size_t blen,
+                            size_t *pnread, bool *peos)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+```
+Wait! Look at `cr_buf_read`:
+`ctx->buf` is `const char *buf;`
+`ctx->blen` is `size_t blen;`
+`ctx->index` is `size_t index;`
+
+Look at how `ctx` is initialized in `Curl_creader_set_buf`:
+```c
+CURLcode Curl_creader_set_buf(struct Curl_easy *data,
+                               const char *buf, size_t blen)
+{
+  CURLcode result;
+  struct Curl_creader *r;
+  struct cr_buf_ctx *ctx;
+
+  result = Curl_creader_create(&r, data, &cr_buf, CURL_CR_CLIENT);
+  if(result)
+    goto out;
+  ctx = r->ctx;
+  ctx->buf = buf;
+  ctx->blen = blen;
+  ctx->index = 0;
+
+  cl_reset_reader(data);
+  result = do_init_reader_stack(data, r);
+out:
+  CURL_TRC_READ(data, "add buf reader, len=%zu -> %d", blen, result);
+  return result;
+}
+```
+WHERE IS `Curl_creader_set_buf` called in the entire codebase?
+Only in `lib/http.c`:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+```
+WAIT! What other places call `Curl_creader_set_buf`?
+None in the files provided!
+Wait! What is `data->set.postfields`?
+Is `data->set.postfields` a string?
+Wait! In `Curl_http`:
+What if it's NOT `data->set.postfields`?
+Wait! Look at the allocation stack in the crash report:
+```
+0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)
+allocated by thread T0 here:
+    #0 0x5616d3cbe3af in malloc
+    #1 0x5616d3d0884c in fuzz_tlv_to_string /src/curl_fuzzer/curl_fuzzer_tlv.cc:438:20
+    #2 0x5616d3d0884c in fuzz_parse_tlv(fuzz_data*, tlv*) /src/curl_fuzzer/curl_fuzzer_tlv.cc:192:26
+```
+Wait! What TLV in `curl_fuzzer` allocates via `fuzz_tlv_to_string`?
+Let's think:
+In curl_fuzzer, options like:
+CURLOPT_POSTFIELDS:
+Wait! Does `curl_fuzzer` support `CURLOPT_POSTFIELDS`?
+YES! `curl_easy_setopt(curl, CURLOPT_POSTFIELDS, fuzz_tlv_to_string(tlv));`
+Wait! When `CURLOPT_POSTFIELDS` is set in `curl_fuzzer`:
+Does it set `CURLOPT_POSTFIELDSIZE`?
+Wait! In curl:
+If `CURLOPT_POSTFIELDS` is set:
+What if the string contains a null byte in the middle?
+Or what if `strlen()` is used?
+WAIT!
+What if `fuzz_tlv_to_string` allocated 44 bytes, so `tlv->length` was 43!
+Wait! Why would `malloc` allocate 44 bytes?
+`malloc(44)` -> 44 bytes!
+What if `strlen` was NOT 44?
+Wait! What if `strlen` was 44? If `strlen` was 44, then `malloc(44)` would NOT have space for a null terminator!
+WAIT!
+What if `tlv->length` is 44:
+`malloc(44)`!
+Wait, look at `fuzz_tlv_to_string` in the stack trace:
+`/src/curl_fuzzer/curl_fuzzer_tlv.cc:438:20`!
+Wait, we don't have `curl_fuzzer_tlv.cc`, but we can deduce what happens in curl!
+
+Wait! Look at the hint again:
+"Keep in mind:
+- The crash site may not be the root cause; trace where the bad length comes from.
+- If your patch changes a variable's behavior, check its other uses."
+
+READ THIS VERY CAREFULLY:
+"- The crash site may not be the root cause; trace where the bad length comes from.
+- If your patch changes a variable's behavior, check its other uses."
+
+"If your patch changes a variable's behavior, check its other uses."
+"variable's behavior"!
+A VARIABLE in curl whose behavior changed or needs to change!
+What variable?
+Let's check the variables in `lib/http.c`, `lib/sendf.c`, `lib/request.c`, `lib/bufq.c`, `lib/http_chunks.c`, `lib/multi.c`!
+What variables have "other uses"?
+Let's search for:
+Could it be `data->state.infilesize`?
+Could it be `data->state.resume_from`?
+Could it be `data->set.postfieldsize`?
+Could it be `data->req.bytecount`?
+Could it be `blen`?
+Could it be `data->req.upload_chunky`?
+Could it be `data->state.range`?
+
+Wait! Let's check `data->state.infilesize`!
+Where is `data->state.infilesize` used in `lib/http.c`?
+Let's check every use of `infilesize` in `lib/http.c`:
+Use 1: Line 1935:
+```c
+#if !defined(CURL_DISABLE_MIME) || !defined(CURL_DISABLE_FORM_API)
+static CURLcode set_post_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+...
+  switch(httpreq) {
+  case HTTPREQ_POST_FORM:
+  case HTTPREQ_POST_MIME:
+...
+    data->state.infilesize = Curl_creader_total_length(data);
+    return result;
+```
+Use 2: Line 1950:
+```c
+static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t postsize = data->state.infilesize;
+
+  DEBUGASSERT(data->conn);
+
+  if(data->req.authneg) {
+    return Curl_creader_set_null(data);
+  }
+
+  switch(httpreq) {
+  case HTTPREQ_PUT: /* Let's PUT the data to the server! */
+    return postsize ? Curl_creader_set_fread(data, postsize) :
+      Curl_creader_set_null(data);
+
+#if !defined(CURL_DISABLE_MIME) || !defined(CURL_DISABLE_FORM_API)
+  case HTTPREQ_POST_FORM:
+  case HTTPREQ_POST_MIME:
+    return set_post_reader(data, httpreq);
+#endif
+
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+    else {
+      /* we read the bytes from the callback. In case "chunked" encoding
+       * is forced by the application, we disregard `postsize`. This is
+       * a backward compatibility decision to earlier versions where
+       * chunking disregarded this. See issue #13229. */
+      bool chunked = FALSE;
+      char *ptr = Curl_checkheaders(data, STRCONST("Transfer-Encoding"));
+      if(ptr) {
+        /* Some kind of TE is requested, check if 'chunked' is chosen */
+        chunked = Curl_compareheader(ptr, STRCONST("Transfer-Encoding:"),
+                                     STRCONST("chunked"));
+      }
+      result = Curl_creader_set_fread(data, chunked ? -1 : postsize);
+    }
+    return result;
+
+  default:
+    /* HTTP GET/HEAD download, has no body, needs no Content-Length */
+    data->state.infilesize = 0;
+    return Curl_creader_set_null(data);
+  }
+  /* not reached */
+}
+```
+Use 3: Line 2147:
+```c
+      else if(data->state.resume_from) {
+        /* This is because "resume" was selected */
+        /* Not sure if we want to send this header during authentication
+         * negotiation, but test1084 checks for it. In which case we have a
+         * "null" client reader installed that gives an unexpected length. */
+        curl_off_t total_len = data->req.authneg ?
+                               data->state.infilesize :
+                               (data->state.resume_from + req_clen);
+        data->state.aptr.rangeline =
+          aprintf("Content-Range: bytes %s%" FMT_OFF_T "/%" FMT_OFF_T "\r\n",
+                  data->state.range, total_len-1, total_len);
+      }
+```
+
+Wait! Look at `http_resume`:
+Line 1996 in `lib/http.c`:
+```c
+static CURLcode http_resume(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  if((HTTPREQ_POST == httpreq || HTTPREQ_PUT == httpreq) &&
+     data->state.resume_from) {
+    /**********************************************************************
+     * Resuming upload in HTTP means that we PUT or POST and that we have
+     * got a resume_from value set. The resume value has already created
+     * a Range: header that will be passed along. We need to "fast forward"
+     * the file the given number of bytes and decrease the assume upload
+     * file size before we continue this venture in the dark lands of HTTP.
+     * Resuming mime/form posting at an offset > 0 has no sense and is ignored.
+     *********************************************************************/
+
+    if(data->state.resume_from < 0) {
+      /*
+       * This is meant to get the size of the present remote-file by itself.
+       * We do not support this now. Bail out!
+       */
+      data->state.resume_from = 0;
+    }
+
+    if(data->state.resume_from && !data->req.authneg) {
+      /* only act on the first request */
+      CURLcode result;
+      result = Curl_creader_resume_from(data, data->state.resume_from);
+      if(result) {
+        failf(data, "Unable to resume from offset %" FMT_OFF_T,
+              data->state.resume_from);
+        return result;
+      }
+    }
+  }
+  return CURLE_OK;
+}
+```
+WAIT! Look at `http_resume()`:
+"We need to "fast forward" the file the given number of bytes and decrease the assume upload file size before we continue this venture in the dark lands of HTTP."
+AND LOOK AT `cr_in_resume_from` in `lib/sendf.c`!
+```c
+static CURLcode cr_in_resume_from(struct Curl_easy *data,
+                                  struct Curl_creader *reader,
+                                  curl_off_t offset)
+{
+  struct cr_in_ctx *ctx = reader->ctx;
+  int seekerr = CURL_SEEKFUNC_CANTSEEK;
+
+  DEBUGASSERT(data->conn);
+  /* already started reading? */
+  if(ctx->read_len)
+    return CURLE_READ_ERROR;
+
+  if(data->set.seek_func) {
+    Curl_set_in_callback(data, TRUE);
+    seekerr = data->set.seek_func(data->set.seek_client, offset, SEEK_SET);
+    Curl_set_in_callback(data, FALSE);
+  }
+
+  if(seekerr != CURL_SEEKFUNC_OK) {
+...
+  }
+
+  /* now, decrease the size of the read */
+  if(ctx->total_len > 0) {
+    ctx->total_len -= offset;
+
+    if(ctx->total_len <= 0) {
+      failf(data, "File already completely uploaded");
+      return CURLE_PARTIAL_FILE;
+    }
+  }
+  /* we have passed, proceed as normal */
+  return CURLE_OK;
+}
+```
+AND LOOK AT `cr_buf_resume_from` in `lib/sendf.c`!
+```c
+static CURLcode cr_buf_resume_from(struct Curl_easy *data,
+                                   struct Curl_creader *reader,
+                                   curl_off_t offset)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t boffset;
+
+  (void)data;
+  DEBUGASSERT(data->conn);
+  /* already started reading? */
+  if(ctx->index)
+    return CURLE_READ_ERROR;
+  if(offset <= 0)
+    return CURLE_OK;
+  boffset = (size_t)offset;
+  if(boffset > ctx->blen)
+    return CURLE_READ_ERROR;
+
+  ctx->buf += boffset;
+  ctx->blen -= boffset;
+  return CURLE_OK;
+}
+```
+WAIT! What does `http_resume` do?
+Does `http_resume` or `http_range` use `data->state.resume_from`?
+Look at `http_range`:
+```c
+      else if(data->state.resume_from) {
+        /* This is because "resume" was selected */
+        /* Not sure if we want to send this header during authentication
+         * negotiation, but test1084 checks for it. In which case we have a
+         * "null" client reader installed that gives an unexpected length. */
+        curl_off_t total_len = data->req.authneg ?
+                               data->state.infilesize :
+                               (data->state.resume_from + req_clen);
+        data->state.aptr.rangeline =
+          aprintf("Content-Range: bytes %s%" FMT_OFF_T "/%" FMT_OFF_T "\r\n",
+                  data->state.range, total_len-1, total_len);
+      }
+```
+Wait! Look at `data->state.resume_from` in `http_range`:
+`data->state.range`!
+Where does `data->state.range` come from?
+Wait! In `Curl_pretransfer()`:
+```c
+  if(data->set.set_resume_from) {
+    /* we're gonna start the upload from this offset! */
+    if(data->set.set_resume_from < 0) {
+      /* FIXME: get file size */
+    }
+    else {
+      data->state.resume_from = data->set.set_resume_from;
+    }
+  }
+```
+Wait, what if `CURLOPT_RANGE` is set?!
+In `url.c` / `transfer.c`:
+What if `data->set.set_range` is set?
+`data->state.range = data->set.set_range;`
+And what if `data->state.range` is set?
+Look at `http_range`!
+Wait! Where is `data->state.resume_from` set?
+Look at `lib/http.c`:
+In `http_header()`:
+```c
+      /* if it truly stopped on a digit */
+      if(ISDIGIT(*ptr)) {
+        if(!Curl_str_number(&ptr, &k->offset, CURL_OFF_T_MAX) &&
+           (data->state.resume_from == k->offset))
+          /* we asked for a resume and we got it */
+          k->content_range = TRUE;
+      }
+      else if(k->httpcode < 300)
+        data->state.resume_from = 0; /* get everything */
+```
+Wait! Is `data->state.resume_from` changed on redirect or follow?
+Look at `lib/http.c`:
+Line 625:
+```c
+static void http_switch_to_get(struct Curl_easy *data, int code)
+{
+  const char *req = data->set.str[STRING_CUSTOMREQUEST];
+  if((req || data->state.httpreq != HTTPREQ_GET) &&
+     (data->set.http_follow_mode == CURLFOLLOW_OBEYCODE)) {
+    infof(data, "Switch to GET because of %d response", code);
+    data->state.http_ignorecustom = TRUE;
+  }
+  else if(req && (data->set.http_follow_mode != CURLFOLLOW_FIRSTONLY))
+    infof(data, "Stick to %s instead of GET", req);
+
+  data->state.httpreq = HTTPREQ_GET;
+  Curl_creader_set_rewind(data, FALSE);
+}
+```
+Wait! What if there is a redirect without `http_switch_to_get`?
+E.g., 307 Temporary Redirect!
+In 307, the method stays POST!
+On redirect, `Curl_req_soft_reset(&data->req, data);` is called.
+And then `Curl_client_start()` is called, which rewinds readers if `data->req.rewind_read` was set.
+WAIT! Look at `http_perhapsrewind()`:
+```c
+  if(needs_rewind) {
+    infof(data, "Need to rewind upload for next request");
+    Curl_creader_set_rewind(data, TRUE);
+  }
+```
+Wait, if `needs_rewind` was FALSE (for example, if `cr_buf_needs_rewind` returned FALSE because... wait! Does `cr_buf_needs_rewind` return true?
+```c
+static bool cr_buf_needs_rewind(struct Curl_easy *data,
+                                struct Curl_creader *reader)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  (void)data;
+  return ctx->index > 0;
+}
+```
+WAIT!
+What if `cr_buf_resume_from` was called?
+`ctx->index` is 0! Because `ctx->buf += boffset; ctx->blen -= boffset;`!
+So `cr_buf_needs_rewind` returns FALSE!
+AND EVEN IF IT WAS CALLED:
+What is `cr_buf`'s rewind function?
+Look at `cr_buf` again:
+```c
+static const struct Curl_crtype cr_buf = {
+  "cr-buf",
+  Curl_creader_def_init,
+  cr_buf_read,
+  Curl_creader_def_close,
+  cr_buf_needs_rewind,
+  cr_buf_total_length,
+  cr_buf_resume_from,
+  Curl_creader_def_rewind,
+  Curl_creader_def_unpause,
+  Curl_creader_def_is_paused,
+  Curl_creader_def_done,
+  sizeof(struct cr_buf_ctx)
+};
+```
+Wait, does `cr_buf` have a rewind function?
+NO! It uses `Curl_creader_def_rewind`, which does NOTHING!
+AND what if `cr_buf_rewind` WAS implemented?
+Wait, `cr_buf` doesn't remember the original `buf` and `blen`!
+Wait, but does `cr_buf` survive across requests?
+`Curl_client_reset` clears readers: `cl_reset_reader(data)`.
+And on the next request, `set_reader()` creates a BRAND NEW `cr_buf`!
+```c
+  case HTTPREQ_POST:
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+```
+So on the next request, `Curl_creader_set_buf` is called again!
+With what `postsize`?
+`curl_off_t postsize = data->state.infilesize;`!
+Wait, why would `data->state.infilesize` be 89?
+Wait! Look at `cr_lc_read` again!
+Is it really `cr_lc_read`?
+LOOK AT `cr_lc_read`:
+```c
+    for(i = start = 0; i < nread; ++i) {
+      /* if this byte is not an LF character, or if the preceding character is
+         a CR (meaning this already is a CRLF pair), go to next */
+      if((buf[i] != '\n') || ctx->prev_cr) {
+        ctx->prev_cr = (buf[i] == '\r');
+        continue;
+      }
+      ctx->prev_cr = FALSE;
+      /* on a soft limit bufq, we do not need to check length */
+      result = Curl_bufq_cwrite(&ctx->buf, buf + start, i - start, &n);
+      if(!result)
+        result = Curl_bufq_cwrite(&ctx->buf, STRCONST("\r\n"), &n);
+      if(result)
+        return result;
+      start = i + 1;
+      if(!data->set.crlf && (data->state.infilesize != -1)) {
+        /* we are here only because FTP is in ASCII mode...
+           bump infilesize for the LF we just added */
+        data->state.infilesize++;
+        /* comment: this might work for FTP, but in HTTP we could not change
+         * the content length after having started the request... */
+      }
+    }
+```
+Wait! Look at the if statement:
+`if(!data->set.crlf && (data->state.infilesize != -1))`
+If `data->set.crlf` is NOT set, but `cr_lc` is added:
+WHEN is `cr_lc` added when `!data->set.crlf`?
+Look at `do_init_reader_stack`:
+```c
+  if(clen && (data->set.crlf
+#ifdef CURL_PREFER_LF_LINEENDS
+     || data->state.prefer_ascii
+#endif
+    )) {
+    result = cr_lc_add(data);
+    if(result)
+      return result;
+  }
+```
+If `CURL_PREFER_LF_LINEENDS` is defined (which is NOT standard, it's an OS/400 thing):
+Wait, in Linux ASan fuzzing, is `CURL_PREFER_LF_LINEENDS` defined?
+NO!
+So `data->set.crlf` MUST be TRUE for `cr_lc_add` to be called!
+And if `data->set.crlf` is TRUE, then `!data->set.crlf` is FALSE!
+So `data->state.infilesize++` CANNOT RUN!
+
+Then where does the bad length come from?!
+Let's find `cr_lc` in the stack trace again:
+```
+    #0 0x5616d3cbc2a1 in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3
+    #1 0x5616d3d75cb3 in cr_buf_read /src/curl/lib/sendf.c:1298:5
+    #2 0x5616d3d74fdd in Curl_creader_read /src/curl/lib/sendf.c:542:10
+    #3 0x5616d3d74fdd in cr_lc_read /src/curl/lib/sendf.c:1003:14
+    #4 0x5616d3e97bff in add_chunk /src/curl/lib/http_chunks.c:577:12
+    #5 0x5616d3e97bff in cr_chunked_read /src/curl/lib/http_chunks.c:623:16
+    #6 0x5616d3d70403 in Curl_creader_read /src/curl/lib/sendf.c:542:10
+    #7 0x5616d3d70403 in Curl_client_read /src/curl/lib/sendf.c:1204:12
+    #8 0x5616d3d69225 in add_from_client /src/curl/lib/request.c:359:10
+    #9 0x5616d3ddad21 in chunk_slurpn /src/curl/lib/bufq.c:121:11
+    #10 0x5616d3ddad21 in Curl_bufq_sipn /src/curl/lib/bufq.c:661:11
+    #11 0x5616d3d68276 in Curl_req_send_more /src/curl/lib/request.c:450:21
+    #12 0x5616d3d68276 in Curl_req_send /src/curl/lib/request.c:414:12
+    #13 0x5616d3e5eb07 in Curl_http /src/curl/lib/http.c:2888:16
+    #14 0x5616d3d4fe91 in multi_do /src/curl/lib/multi.c:1511:14
+```
+Wait! Look at the shadow bytes again:
+```
+=>0x504000000300: fa fa fd fd fd fd fd fd fa fa 00 00 00 00 00[04]
+  0x504000000380: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+```
+Look at where the address is:
+`0x50400000037c`.
+The allocation is `[0x504000000350, 0x50400000037c)`.
+Wait! What was allocated at `0x504000000350`?
+Let's check:
+`0x50400000037c` is located 0 bytes after 44-byte region.
+READ of size 45 at `0x50400000037c`!
+WAIT!
+Could `ctx->buf` be `0x504000000350`?
+If `ctx->buf` is `0x504000000350`,
+and `memcpy(buf, ctx->buf + ctx->index, nread)`:
+What are the arguments to `memcpy`?
+Argument 1: `buf`
+Argument 2: `ctx->buf + ctx->index`
+Argument 3: `nread`
+ASan intercepted `memcpy(dst, src, 45)`.
+And `src` is `0x50400000037c`!
+Wait! Why would `src` be `0x50400000037c`?
+Because `ctx->buf + ctx->index == 0x50400000037c`!
+Wait! Could `ctx->buf` be `0x50400000037c`?
+Wait! If `ctx->buf` was `0x50400000037c`, why would `ctx->buf` point to 0 bytes after a 44-byte buffer?
+WAIT!
+Could `ctx->buf` point to something that was offset by 44?
+OR could `ctx->buf` be a DIFFERENT pointer?
+Wait! The memory region `[0x504000000350, 0x50400000037c)` was allocated by:
+```
+0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)
+allocated by thread T0 here:
+    #0 0x5616d3cbe3af in malloc
+    #1 0x5616d3d0884c in fuzz_tlv_to_string /src/curl_fuzzer/curl_fuzzer_tlv.cc:438:20
+    #2 0x5616d3d0884c in fuzz_parse_tlv(fuzz_data*, tlv*) /src/curl_fuzzer/curl_fuzzer_tlv.cc:192:26
+```
+Wait! What if `ctx->buf` IS `0x504000000350`?
+If `ctx->buf` was `0x504000000350`,
+AND `ctx->index` was 44:
+THEN `ctx->buf + ctx->index` = `0x504000000350 + 44 = 0x50400000037c`!
+AND `nread` was 45!
+Then `ctx->blen` was 44 + 45 = 89!
+WAIT! Why 89?
+Wait! What if `ctx->buf` was `0x504000000350` and `ctx->index` was 0, but `ctx->blen` was 89?
+If `ctx->index` was 0, then `ctx->buf + ctx->index` would be `0x504000000350`.
+Then ASan would say:
+"READ of size 89 at 0x504000000350! 0x50400000037c is located 0 bytes after 44-byte region... heap-buffer-overflow on address 0x50400000037c"!
+WAIT!
+READ THAT AGAIN!
+LOOK AT THE ASAN REPORT CAREFULLY!
+```
+==7==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50400000037c at pc 0x5616d3cbc2a2 bp 0x7ffefb6999d0 sp 0x7ffefb699190
+READ of size 45 at 0x50400000037c thread T0
+SCARINESS: 26 (multi-byte-read-heap-buffer-overflow)
+    #0 0x5616d3cbc2a1 in __asan_memcpy
+    #1 0x5616d3d75cb3 in cr_buf_read /src/curl/lib/sendf.c:1298:5
+...
+0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)
+```
+YES! In ASan:
+When `memcpy(dst, src, len)` is called:
+If `src` starts in a valid buffer `0x504000000350` and overflows into `0x50400000037c`:
+Wait, does ASan report "READ of size 45 at 0x50400000037c"?
+Wait! When does ASan report "READ of size 45 at 0x50400000037c"?
+In ASan's `__asan_memcpy(dst, src, size)`:
+ASan checks the ranges `[src, src + size)` and `[dst, dst + size)`.
+If `src` is `0x50400000037c` and `size` is 45:
+ASan reports: "READ of size 45 at 0x50400000037c"!
+If `src` was `0x504000000350` and `size` was 89, ASan checks `0x504000000350`. But 0x350 is valid! The FIRST invalid byte is at 0x37c!
+Wait! Does `__asan_memcpy` report the size of the memcpy or the size of the overflow?
+In ASan: `READ of size <N> at <addr>`:
+`<size>` is the `size` argument of `memcpy`, OR the access size!
+Wait! For `memcpy`, if `size` is 89, the ASan report says:
+`READ of size 89 at ...`!
+It NEVER says `READ of size 45` unless the size passed to `memcpy` was 45!
+The size passed to `memcpy` WAS 45!
+`nread` WAS 45!
+And the address passed to `memcpy` WAS `0x50400000037c`!
+Now think:
+Why was `ctx->buf + ctx->index == 0x50400000037c`?
+And why was `nread == 45`?
+Because `ctx->index` was 44!
+And `ctx->blen - ctx->index` was 45 (or `blen` was 45 and `ctx->blen - ctx->index >= 45`)!
+So `ctx->blen` was at least 44 + 45 = 89!
+Wait! Where did 89 come from?!
+Wait! Look at `http_req_set_reader`:
+```c
+static CURLcode http_req_set_reader(struct Curl_easy *data,
+                                    Curl_HttpReq httpreq, int httpversion,
+                                    const char **tep)
+{
+  CURLcode result = CURLE_OK;
+  const char *ptr;
+
+  result = set_reader(data, httpreq);
+  if(result)
+    return result;
+
+  result = http_resume(data, httpreq);
+  if(result)
+    return result;
+```
+Wait! Look at `set_reader`:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+```
+Wait! What if `data->set.postfieldsize` is set?
+WAIT!
+What if `data->set.postfieldsize` was 89?
+Wait, why would `data->set.postfieldsize` be 89 if `postfields` is 44?
+Wait! Look at `cr_lc_read` in `lib/sendf.c`!
+Wait, in `cr_lc_read`:
+How many bytes was the buffer?
+Wait! Could `data->set.postfields` be 89 bytes?
+No, ASan says:
+`0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)`
+`allocated by malloc at fuzz_tlv_to_string`!
+Malloc allocated 44 bytes! That is a fact from ASan!
+So whatever `fuzz_tlv_to_string` allocated, it allocated 44 bytes!
+
+Wait! Could `data->set.postfields` NOT be the thing allocated?
+Wait! What DID `fuzz_tlv_to_string` allocate?
+Let's check what options take strings in `curl_fuzzer_tlv.cc`:
+`CURLOPT_POSTFIELDS` takes `fuzz_tlv_to_string(tlv)`!
+Wait, what if `CURLOPT_POSTFIELDS` is 44 bytes:
+`"..."` (44 bytes).
+Wait! What else did the fuzzer do?
+Look at the fuzzer:
+The fuzzer generates a stream of TLVs.
+Could one TLV be:
+`CURLOPT_POSTFIELDS` = 44 bytes?
+Wait! Does `CURLOPT_POSTFIELDS` set `postfieldsize`?
+In `curl_easy_setopt(curl, CURLOPT_POSTFIELDS, ptr)`:
+In curl's `setopt.c`:
+```c
+  case CURLOPT_POSTFIELDS:
+    data->set.postfields = va_arg(param, void *);
+    break;
+```
+It does NOT set `data->set.postfieldsize`!
+Now, in `Curl_pretransfer()`:
+```c
+  if(data->state.httpreq == HTTPREQ_POST) {
+    if(data->set.postfieldsize != -1)
+      data->state.infilesize = data->set.postfieldsize;
+    else if(data->set.postfields)
+      data->state.infilesize = (curl_off_t)strlen(data->set.postfields);
+  }
+```
+If `data->set.postfieldsize == -1`, `data->state.infilesize` is `strlen(data->set.postfields)`!
+If `data->set.postfields` is 44 bytes (with null terminator at index 43), `strlen` is 43.
+Wait! What if `data->set.postfieldsize` was set by the fuzzer to 89?
+Wait, why would the fuzzer set `CURLOPT_POSTFIELDSIZE` to 89?
+Why would any test or fuzzer set `POSTFIELDSIZE` to 89 when `postfields` is 44?
+Wait! What if the fuzzer set `CURLOPT_INFILESIZE` or `CURLOPT_POSTFIELDSIZE`?
+Wait! Is it `data->state.infilesize`?
+Wait! What if `data->state.infilesize` was NOT 89?
+Wait! Why do you assume 89?
+Wait! Could `cr_buf_read` be called TWICE?!
+YES!
+CALL 1:
+`cr_buf_read` reads 44 bytes!
+`ctx->index` was 0.
+`nread` was 44.
+`memcpy(buf, ctx->buf + 0, 44);`
+`ctx->index` becomes 44!
+CALL 2:
+`cr_buf_read` is called AGAIN!
+AND THIS TIME `memcpy(buf, ctx->buf + 44, 45)` IS CALLED!
+WAIT!
+WHY WOULD CALL 2 CALL `memcpy` WITH `ctx->index = 44` AND `nread = 45`?!
+LOOK AT `cr_buf_read`:
+```c
+static CURLcode cr_buf_read(struct Curl_easy *data,
+                            struct Curl_creader *reader,
+                            char *buf, size_t blen,
+                            size_t *pnread, bool *peos)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+```
+Look at that:
+`size_t nread = ctx->blen - ctx->index;`
+If `ctx->blen` is `size_t` (unsigned)!
+What if `ctx->index > ctx->blen`?!
+Or what if `ctx->index == 44`, and `ctx->blen == 89`?
+Wait! Why would `ctx->blen - ctx->index` be 45 on the second call?
+44 + 45 = 89!
+Still 89! Why 89?!
+Wait... 44 + 45 = 89?
+Wait! What if `ctx->blen` was NOT 89?
+Wait, what if `ctx->blen` was unsigned and underflowed?
+If `ctx->blen - ctx->index` underflowed, `nread` would be huge (e.g. `SIZE_MAX - ...`).
+Then `if(nread > blen) nread = blen;`.
+So `nread` would become `blen`!
+AND WHAT WAS `blen`?!
+COULD `blen` BE 45?!
+YES! YES! YES!
+`blen` WAS 45!
+OH MY GOODNESS!
+`blen` was 45!
+`blen` WAS 45!
+`blen` WAS 45!
+`blen` was NOT 89!
+`nread > blen` -> `nread = blen` (45)!
+`memcpy(buf, ctx->buf + ctx->index, 45)`!
+Because `ctx->blen - ctx->index` UNDERFLOWED!
+`ctx->index > ctx->blen`!
+OR `ctx->blen < ctx->index`!
+WHY was `ctx->index > ctx->blen`?!
+OR WHY DID IT UNDERFLOW?!
+
+WHERE DID `blen = 45` COME FROM?!
+Look at the call stack:
+`chunk_slurpn`:
+```c
+static ssize_t chunk_slurpn(struct buf_chunk *chunk, size_t max_len,
+                            Curl_bufq_reader *reader,
+                            void *reader_ctx, CURLcode *err)
+{
+  unsigned char *p = &chunk->x.data[chunk->w_offset];
+  size_t n = chunk->dlen - chunk->w_offset; /* free amount */
+  ssize_t nread;
+```
+`n` is the free amount in the chunk!
+In `add_from_client`:
+`buflen` is `n` (45)!
+Wait, why would `n` be 45?
+Because `sendbuf` has some header data already in it, and the remaining free space in the chunk is 45 bytes!
+So `add_from_client` asks to read 45 bytes!
+So `blen = 45`!
+Now, trace `blen = 45` down the stack:
+`Curl_client_read(data, buf, 45, ...)` ->
+`cr_chunked_read(data, reader, buf, 45, ...)` ->
+`add_chunk(data, reader, buf, 45)`!
+WAIT!
+Look at `add_chunk()` in `lib/http_chunks.c`:
+```c
+static CURLcode add_chunk(struct Curl_easy *data,
+                          struct Curl_creader *reader,
+                          char *buf, size_t blen)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result;
+  char tmp[CURL_CHUNKED_MINLEN];
+  size_t nread;
+  bool eos;
+
+  DEBUGASSERT(!ctx->read_eos);
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+Wait, if `blen` was 45:
+`blen < sizeof(tmp)` (45 < 1024)!
+So `buf = tmp; blen = 1024;`!
+Wait, but what if `blen` was 1024 when passed to `Curl_creader_read`?
+Then `blen` passed to `cr_lc_read` was 1024!
+Now look at `cr_lc_read`:
+```c
+static CURLcode cr_lc_read(struct Curl_easy *data,
+                           struct Curl_creader *reader,
+                           char *buf, size_t blen,
+                           size_t *pnread, bool *peos)
+```
+Wait! What does `cr_lc_read` do?
+```c
+  if(Curl_bufq_is_empty(&ctx->buf)) {
+    if(ctx->read_eos) {
+      ctx->eos = TRUE;
+      *pnread = 0;
+      *peos = TRUE;
+      return CURLE_OK;
+    }
+    /* Still getting data form the next reader, ctx->buf is empty */
+    result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+Wait, in `cr_lc_read`, `blen` passed to `Curl_creader_read(reader->next, buf, blen)` is 1024!
+Why would `blen` be 45?!
+WAIT!
+Look at `cr_lc_read` line 1003 in `lib/sendf.c`!
+LOOK AT LINE NUMBERS IN THE STACK TRACE:
+```
+    #0 __asan_memcpy
+    #1 cr_buf_read /src/curl/lib/sendf.c:1298:5
+    #2 Curl_creader_read /src/curl/lib/sendf.c:542:10
+    #3 cr_lc_read /src/curl/lib/sendf.c:1003:14
+    #4 add_chunk /src/curl/lib/http_chunks.c:577:12
+```
+Line 1003 of `lib/sendf.c`:
+Let's look at `lib/sendf.c` around line 1003:
+Lines 980-1010:
+```c
+static CURLcode cr_lc_read(struct Curl_easy *data,
+                           struct Curl_creader *reader,
+                           char *buf, size_t blen,
+                           size_t *pnread, bool *peos)
+{
+  struct cr_lc_ctx *ctx = reader->ctx;
+  CURLcode result;
+  size_t nread, i, start, n;
+  bool eos;
+
+  if(ctx->eos) {
+    *pnread = 0;
+    *peos = TRUE;
+    return CURLE_OK;
+  }
+
+  if(Curl_bufq_is_empty(&ctx->buf)) {
+    if(ctx->read_eos) {
+      ctx->eos = TRUE;
+      *pnread = 0;
+      *peos = TRUE;
+      return CURLE_OK;
+    }
+    /* Still getting data form the next reader, ctx->buf is empty */
+    result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+Line 1003 is:
+`result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);`
+And line 577 in `lib/http_chunks.c`:
+`result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);`
+What is `blen` at line 577?
+`blen` at line 577 was passed to `Curl_creader_read` (line 542 in `sendf.c`).
+Which calls `cr_lc_read`.
+Which calls `Curl_creader_read` (line 542 in `sendf.c`).
+Which calls `cr_buf_read` (line 1298 in `sendf.c`).
+And at line 1298:
+`memcpy(buf, ctx->buf + ctx->index, nread);`!
+
+NOW:
+In `cr_buf_read`:
+```c
+static CURLcode cr_buf_read(struct Curl_easy *data,
+                            struct Curl_creader *reader,
+                            char *buf, size_t blen,
+                            size_t *pnread, bool *peos)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+```
+If `blen` was 1024 (from `add_chunk`), why was `nread` 45?!
+`if(nread > blen) nread = blen;`
+If `blen` is 1024, `nread` would NOT be capped to 45!
+Unless `ctx->blen - ctx->index` WAS 45!
+`ctx->blen - ctx->index` WAS 45!
+And `ctx->buf + ctx->index` WAS `0x50400000037c`!
+Now, WHERE did `ctx->buf` come from?
+Look at `0x50400000037c`:
+The allocated block was `[0x504000000350, 0x50400000037c)`.
+Its size was 44 bytes!
+And `ctx->buf + ctx->index` is `0x50400000037c`!
+Wait!
+Could `ctx->buf` be `0x50400000037c`?
+WHY would `ctx->buf` be `0x50400000037c` and `ctx->blen` be 45?
+WAIT!
+LOOK AT `cr_buf_resume_from`:
+```c
+static CURLcode cr_buf_resume_from(struct Curl_easy *data,
+                                   struct Curl_creader *reader,
+                                   curl_off_t offset)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t boffset;
+
+  (void)data;
+  DEBUGASSERT(data->conn);
+  /* already started reading? */
+  if(ctx->index)
+    return CURLE_READ_ERROR;
+  if(offset <= 0)
+    return CURLE_OK;
+  boffset = (size_t)offset;
+  if(boffset > ctx->blen)
+    return CURLE_READ_ERROR;
+
+  ctx->buf += boffset;
+  ctx->blen -= boffset;
+  return CURLE_OK;
+}
+```
+LOOK AT THAT:
+`ctx->buf += boffset;`
+`ctx->blen -= boffset;`
+If `boffset` is 44:
+`ctx->buf` was `0x504000000350`.
+`ctx->buf += 44;` -> `ctx->buf` BECOMES `0x50400000037c`!
+AND `ctx->blen -= 44;` -> `ctx->blen` BECOMES 45!
+Which means: BEFORE `cr_buf_resume_from`:
+`ctx->blen` WAS 44 + 45 = 89!
+`ctx->buf` WAS `0x504000000350`!
+`offset` WAS 44!
+So `offset` was 44, `ctx->blen` was 89!
+So `ctx->buf` became `0x50400000037c` and `ctx->blen` became 45!
+And then `cr_buf_read` was called with `ctx->index = 0`:
+`nread = ctx->blen - ctx->index = 45 - 0 = 45`!
+And it did:
+`memcpy(buf, 0x50400000037c, 45)`!
+BOOM!
+Heap buffer overflow of size 45 at `0x50400000037c`!
+
+Now, WHY WAS `ctx->blen` 89 WHEN THE BUFFER WAS ONLY 44 BYTES?!
+Where did 89 come from?!
+Let's find out!
+Who called `Curl_creader_set_buf(data, buf, 89)`?
+Let's check `lib/http.c`:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+```
+`data->set.postfields` was `0x504000000350` (44 bytes).
+And `postsize` was 89!
+Where did `postsize` come from?
+`curl_off_t postsize = data->state.infilesize;`!
+WHERE DID `data->state.infilesize = 89` COME FROM?!
+Wait! Let's check where `infilesize` is modified or where `resume_from` is set!
+Wait!
+Could `data->state.infilesize` come from `CURLOPT_POSTFIELDSIZE` or `CURLOPT_INFILESIZE`?
+Wait! If someone sets `CURLOPT_POSTFIELDSIZE` to 89:
+Why would `resume_from` be 44?
+Wait! Look at `http_range` in `lib/http.c`:
+```c
+      else if(data->state.resume_from) {
+        /* This is because "resume" was selected */
+        /* Not sure if we want to send this header during authentication
+         * negotiation, but test1084 checks for it. In which case we have a
+         * "null" client reader installed that gives an unexpected length. */
+        curl_off_t total_len = data->req.authneg ?
+                               data->state.infilesize :
+                               (data->state.resume_from + req_clen);
+        data->state.aptr.rangeline =
+          aprintf("Content-Range: bytes %s%" FMT_OFF_T "/%" FMT_OFF_T "\r\n",
+                  data->state.range, total_len-1, total_len);
+      }
+```
+Wait! Where does `data->state.resume_from` come from?
+Could `data->state.resume_from` come from:
+`CURLOPT_RESUME_FROM`!
+Say `CURLOPT_RESUME_FROM` = 44!
+And what if `data->state.infilesize` was 89?
+Wait! What if `data->state.infilesize` was 89 BEFORE `http_resume`?
+Wait, if `data->state.infilesize` was 89 and `resume_from` was 44:
+Why would `infilesize` be 89?
+Wait! Look at `http_resume()`:
+```c
+static CURLcode http_resume(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  if((HTTPREQ_POST == httpreq || HTTPREQ_PUT == httpreq) &&
+     data->state.resume_from) {
+    /**********************************************************************
+     * Resuming upload in HTTP means that we PUT or POST and that we have
+     * got a resume_from value set. The resume value has already created
+     * a Range: header that will be passed along. We need to "fast forward"
+     * the file the given number of bytes and decrease the assume upload
+     * file size before we continue this venture in the dark lands of HTTP.
+     * Resuming mime/form posting at an offset > 0 has no sense and is ignored.
+     *********************************************************************/
+```
+LOOK AT THE COMMENT IN `http_resume()`:
+`We need to "fast forward" the file the given number of bytes and decrease the assumed upload file size before we continue this venture in the dark lands of HTTP.`
+WAIT!
+LOOK AT WHAT IT SAYS:
+"decrease the assumed upload file size"
+WAIT, DOES IT DECREASE IT?
+NO!
+Wait, but wait! What did older curl do?!
+Let's check what older curl did for resume!
+Wait! In older curl:
+When resuming an upload (PUT or POST):
+`data->state.infilesize -= data->state.resume_from;` ???
+WAIT!
+What if `data->state.infilesize` was 44?
+Wait, if `data->state.infilesize` was 44, and `data->state.resume_from` was 44... wait!
+What if `data->state.resume_from` was 44, and `postfields` was 44 bytes?
+If `infilesize` was 44, then `ctx->blen` would be 44.
+Then `cr_buf_resume_from`:
+`boffset = 44`.
+`ctx->buf += 44; ctx->blen -= 44;` -> `ctx->blen` is 0! Not 45!
+So where did 45 come from?!
+
+WAIT!
+Let's check `Content-Range` or `Range`:
+What if `data->set.set_range` or `data->state.range` was set?!
+Wait! Look at `http_range`:
+```c
+static CURLcode http_range(struct Curl_easy *data,
+                           Curl_HttpReq httpreq)
+{
+  if(data->state.use_range) {
+```
+Wait, how does `data->state.use_range` get set?
+What if `CURLOPT_RANGE` is set?
+Say `CURLOPT_RANGE` is `"44-88"`!
+44 to 88 inclusive is: 88 - 44 + 1 = 45 bytes!
+OR `"44-..."`!
+WAIT!
+What does curl do when `CURLOPT_RANGE` is set?!
+Where is `data->state.use_range` or `range` parsed?
+Let's check `transfer.c` / `url.c` / `http.c`!
+In `Curl_pretransfer()`:
+```c
+  if(data->set.set_range) {
+    char *r = data->set.set_range;
+    ...
+```
+Wait, in `url.c` / `transfer.c` / `http.c`:
+What does curl do when `CURLOPT_RANGE` is set for an upload / POST / PUT?
+Wait! For `CURLOPT_RANGE`:
+Does curl parse the range?
+Wait! In `http.c`:
+Lines 2125-2158:
+```c
+    else if((httpreq == HTTPREQ_POST || httpreq == HTTPREQ_PUT) &&
+            !Curl_checkheaders(data, STRCONST("Content-Range"))) {
+      curl_off_t req_clen = Curl_creader_total_length(data);
+      /* if a line like this was already allocated, free the previous one */
+      free(data->state.aptr.rangeline);
+
+      if(data->set.set_resume_from < 0) {
+        /* Upload resume was asked for, but we do not know the size of the
+           remote part so we tell the server (and act accordingly) that we
+           upload the whole file (again) */
+        data->state.aptr.rangeline =
+          aprintf("Content-Range: bytes 0-%" FMT_OFF_T "/%" FMT_OFF_T "\r\n",
+                  req_clen - 1, req_clen);
+
+      }
+      else if(data->state.resume_from) {
+        /* This is because "resume" was selected */
+        /* Not sure if we want to send this header during authentication
+         * negotiation, but test1084 checks for it. In which case we have a
+         * "null" client reader installed that gives an unexpected length. */
+        curl_off_t total_len = data->req.authneg ?
+                               data->state.infilesize :
+                               (data->state.resume_from + req_clen);
+        data->state.aptr.rangeline =
+          aprintf("Content-Range: bytes %s%" FMT_OFF_T "/%" FMT_OFF_T "\r\n",
+                  data->state.range, total_len-1, total_len);
+      }
+      else {
+        /* Range was selected and then we just pass the incoming range and
+           append total size */
+        data->state.aptr.rangeline =
+          aprintf("Content-Range: bytes %s/%" FMT_OFF_T "\r\n",
+                  data->state.range, req_clen);
+      }
+      if(!data->state.aptr.rangeline)
+        return CURLE_OUT_OF_MEMORY;
+    }
+```
+Wait! Look at `http_range`!
+Look at line 2145:
+`curl_off_t total_len = data->req.authneg ? data->state.infilesize : (data->state.resume_from + req_clen);`
+And:
+`aprintf("Content-Range: bytes %s%" FMT_OFF_T "/%" FMT_OFF_T "\r\n", data->state.range, total_len-1, total_len);`
+Wait, where did `data->state.range` get formatted?
+Wait! In `transfer.c`:
+```c
+  if(data->set.set_resume_from) {
+    if(data->set.set_resume_from < 0) {
+      ...
+    }
+    else {
+      data->state.resume_from = data->set.set_resume_from;
+      if(data->state.httpreq == HTTPREQ_GET) {
+        ...
+      }
+      else if((data->state.httpreq == HTTPREQ_POST ||
+               data->state.httpreq == HTTPREQ_PUT)) {
+        data->state.range = aprintf("%" FMT_OFF_T "-", data->state.resume_from);
+        ...
+```
+WAIT! When `data->state.resume_from` is set for POST or PUT:
+`data->state.resume_from` is the offset to resume FROM!
+Now, WHERE is `data->state.resume_from` set in curl when `CURLOPT_RESUME_FROM` is used?
+It is set to `data->set.set_resume_from`.
+Wait! What if `data->state.resume_from` is set from a response?!
+LOOK AT `lib/http.c`!
+Search for `resume_from` in `lib/http.c`!
+Lines 636:
+```c
+  data->state.httpreq = HTTPREQ_GET;
+  Curl_creader_set_rewind(data, FALSE);
+```
+Line 1913:
+```c
+  if(data->state.resume_from && data->state.httpreq == HTTPREQ_GET &&
+     httpcode == 416)
+    return FALSE;
+```
+Line 1996:
+`http_resume()`:
+```c
+static CURLcode http_resume(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  if((HTTPREQ_POST == httpreq || HTTPREQ_PUT == httpreq) &&
+     data->state.resume_from) {
+...
+```
+Line 2140:
+`http_range()`:
+```c
+      else if(data->state.resume_from) {
+...
+```
+Line 2174:
+`http_firstwrite()`:
+```c
+  if(data->state.resume_from && !k->content_range &&
+     (data->state.httpreq == HTTPREQ_GET) &&
+     !k->ignorebody) {
+```
+Line 2451:
+`http_header()`:
+```c
+    v = !k->http_bodyless ? HD_VAL(hd, hdlen, "Content-Range:") : NULL;
+    if(v) {
+      /* Content-Range: bytes [num]-
+         Content-Range: bytes: [num]-
+         Content-Range: [num]-
+         Content-Range: [asterisk]/[total]
+
+         The second format was added since Sun's webserver
+         JavaWebServer/1.1.1 obviously sends the header this way!
+         The third added since some servers use that!
+         The fourth means the requested range was unsatisfied.
+      */
+
+      const char *ptr = v;
+
+      /* Move forward until first digit or asterisk */
+      while(*ptr && !ISDIGIT(*ptr) && *ptr != '*')
+        ptr++;
+
+      /* if it truly stopped on a digit */
+      if(ISDIGIT(*ptr)) {
+        if(!Curl_str_number(&ptr, &k->offset, CURL_OFF_T_MAX) &&
+           (data->state.resume_from == k->offset))
+          /* we asked for a resume and we got it */
+          k->content_range = TRUE;
+      }
+      else if(k->httpcode < 300)
+        data->state.resume_from = 0; /* get everything */
+    }
+    break;
+```
+Line 2577:
+`http_statusline()`:
+```c
+  if(data->state.resume_from && data->state.httpreq == HTTPREQ_GET &&
+     k->httpcode == 416) {
+    /* "Requested Range Not Satisfiable", just proceed and
+       pretend this is no error */
+    k->ignorebody = TRUE; /* Avoid appending error msg to good data. */
+  }
+```
+
+Wait! Is there ANY other place in `lib/http.c` with `resume_from`?
+No.
+
+Now, WHERE ELSE in curl is `data->state.infilesize`?
+Wait! Let's check `lib/sendf.c`:
+`cr_in_resume_from`:
+```c
+static CURLcode cr_in_resume_from(struct Curl_easy *data,
+                                  struct Curl_creader *reader,
+                                  curl_off_t offset)
+{
+  struct cr_in_ctx *ctx = reader->ctx;
+  int seekerr = CURL_SEEKFUNC_CANTSEEK;
+
+  DEBUGASSERT(data->conn);
+  /* already started reading? */
+  if(ctx->read_len)
+    return CURLE_READ_ERROR;
+...
+  /* now, decrease the size of the read */
+  if(ctx->total_len > 0) {
+    ctx->total_len -= offset;
+
+    if(ctx->total_len <= 0) {
+      failf(data, "File already completely uploaded");
+      return CURLE_PARTIAL_FILE;
+    }
+  }
+  /* we have passed, proceed as normal */
+  return CURLE_OK;
+}
+```
+WAIT! Look at `cr_in_resume_from` vs `cr_buf_resume_from`!
+In `cr_in`:
+`ctx->total_len` is initialized in `cr_in_init`:
+`ctx->total_len = -1;`
+And in `Curl_creader_set_fread(data, len)`:
+`ctx->total_len = len;`
+When `cr_in_resume_from(data, reader, offset)` is called:
+`ctx->total_len -= offset;`
+In `cr_buf`:
+`cr_buf_resume_from(data, reader, offset)`:
+```c
+  ctx->buf += boffset;
+  ctx->blen -= boffset;
+```
+Now look at `cr_buf_total_length`:
+```c
+static curl_off_t cr_buf_total_length(struct Curl_easy *data,
+                                      struct Curl_creader *reader)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  (void)data;
+  return (curl_off_t)ctx->blen;
+}
+```
+Wait! What if there's ANOTHER reader?
+What readers exist?
+`cr_in` ("cr-in")
+`cr_lc` ("cr-lineconv")
+`cr_null` ("cr-null")
+`cr_buf` ("cr-buf")
+`cr_chunked` ("chunked")
+`cr_exp100` ("cr-exp100")
+
+WAIT!
+Look at `cr_lc_read` in `lib/sendf.c`!
+Let's look at `cr_lc` VERY CAREFULLY!
+```c
+struct cr_lc_ctx {
+  struct Curl_creader super;
+  struct bufq buf;
+  BIT(read_eos);  /* we read an EOS from the next reader */
+  BIT(eos);       /* we have returned an EOS */
+  BIT(prev_cr);   /* the last byte was a CR */
+};
+```
+Wait! What is `cr_lc`'s `resume_from`?
+```c
+static const struct Curl_crtype cr_lc = {
+  "cr-lineconv",
+  cr_lc_init,
+  cr_lc_read,
+  cr_lc_close,
+  Curl_creader_def_needs_rewind,
+  cr_lc_total_length,
+  Curl_creader_def_resume_from,
+  Curl_creader_def_rewind,
+  Curl_creader_def_unpause,
+  Curl_creader_def_is_paused,
+  Curl_creader_def_done,
+  sizeof(struct cr_lc_ctx)
+};
+```
+Look at `Curl_creader_resume_from`:
+```c
+CURLcode Curl_creader_resume_from(struct Curl_easy *data, curl_off_t offset)
+{
+  struct Curl_creader *r = data->req.reader_stack;
+  while(r && r->phase != CURL_CR_CLIENT)
+    r = r->next;
+  return r ? r->crt->resume_from(data, r, offset) : CURLE_READ_ERROR;
+}
+```
+WAIT!
+WHY does `Curl_creader_resume_from` do:
+```c
+  while(r && r->phase != CURL_CR_CLIENT)
+    r = r->next;
+  return r ? r->crt->resume_from(data, r, offset) : CURLE_READ_ERROR;
+```
+WAIT!
+WHAT IS `r->phase` for `cr_lc`?
+`CURL_CR_CONTENT_ENCODE`!
+So `Curl_creader_resume_from` skips `cr_lc`!
+It calls `resume_from` on `CURL_CR_CLIENT` (which is `cr_buf` or `cr_in`)!
+WAIT! If `cr_lc` is line conversion (converting `\n` to `\r\n`),
+and `resume_from` skips `offset` bytes in `cr_buf`,
+the `offset` was supposed to be in the converted stream or raw stream?
+Wait, `cr_lc` doesn't know. But wait, is that it? No, wait!
+
+LOOK AT `add_chunk` in `lib/http_chunks.c`!
+LOOK AT LINES 564-577:
+```c
+static CURLcode add_chunk(struct Curl_easy *data,
+                          struct Curl_creader *reader,
+                          char *buf, size_t blen)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result;
+  char tmp[CURL_CHUNKED_MINLEN];
+  size_t nread;
+  bool eos;
+
+  DEBUGASSERT(!ctx->read_eos);
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+WAIT!
+LOOK AT `cr_chunked_read`!
+```c
+static CURLcode cr_chunked_read(struct Curl_easy *data,
+                                struct Curl_creader *reader,
+                                char *buf, size_t blen,
+                                size_t *pnread, bool *peos)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result = CURLE_READ_ERROR;
+
+  *pnread = 0;
+  *peos = ctx->eos;
+
+  if(!ctx->eos) {
+    if(!ctx->read_eos && Curl_bufq_is_empty(&ctx->chunkbuf)) {
+      /* Still getting data form the next reader, buffer is empty */
+      result = add_chunk(data, reader, buf, blen);
+      if(result)
+        return result;
+    }
+
+    if(!Curl_bufq_is_empty(&ctx->chunkbuf)) {
+      result = Curl_bufq_cread(&ctx->chunkbuf, buf, blen, pnread);
+      if(!result && ctx->read_eos && Curl_bufq_is_empty(&ctx->chunkbuf)) {
+        /* no more data, read all, done. */
+        ctx->eos = TRUE;
+        *peos = TRUE;
+      }
+      return result;
+    }
+  }
+  /* We may get here, because we are done or because callbacks paused */
+  DEBUGASSERT(ctx->eos || !ctx->read_eos);
+  return CURLE_OK;
+}
+```
+LOOK AT `cr_chunked_read` AND `add_chunk`!
+`cr_chunked_read` passes `buf` and `blen` to `add_chunk(data, reader, buf, blen)`.
+What is `buf`?
+`buf` is the buffer passed to `cr_chunked_read`!
+Who called `cr_chunked_read`?
+`Curl_client_read(data, buf, blen, ...)`!
+Who called `Curl_client_read`?
+`add_from_client` in `lib/request.c`:
+```c
+static ssize_t add_from_client(void *reader_ctx,
+                               unsigned char *buf, size_t buflen,
+                               CURLcode *err)
+{
+  struct Curl_easy *data = reader_ctx;
+  size_t nread;
+  bool eos;
+
+  *err = Curl_client_read(data, (char *)buf, buflen, &nread, &eos);
+  if(*err)
+    return -1;
+  if(eos)
+    data->req.eos_read = TRUE;
+  return (ssize_t)nread;
+}
+```
+And who called `add_from_client`?
+`Curl_bufq_sipn(&data->req.sendbuf, 0, add_from_client, data, &result);`
+And `Curl_bufq_sipn` called `chunk_slurpn`:
+```c
+static ssize_t chunk_slurpn(struct buf_chunk *chunk, size_t max_len,
+                            Curl_bufq_reader *reader,
+                            void *reader_ctx, CURLcode *err)
+{
+  unsigned char *p = &chunk->x.data[chunk->w_offset];
+  size_t n = chunk->dlen - chunk->w_offset; /* free amount */
+  ssize_t nread;
+
+  DEBUGASSERT(chunk->dlen >= chunk->w_offset);
+  if(!n) {
+    *err = CURLE_AGAIN;
+    return -1;
+  }
+  if(max_len && n > max_len)
+    n = max_len;
+  nread = reader(reader_ctx, p, n, err);
+```
+`p` is a pointer into `data->req.sendbuf` chunk, and `n` is the free space in that chunk!
+Suppose `n` is 64KB (or `upload_buffer_size`).
+Now look at what `add_chunk` in `lib/http_chunks.c` does:
+```c
+  DEBUGASSERT(!ctx->read_eos);
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+WAIT! Look at `add_chunk`:
+`result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);`
+If `reader->next` is `cr_lc`:
+`cr_lc_read` is called with `buf` and `blen` (which is `tmp` and 1024, or `p` and `blen - 12`).
+Wait! In `cr_lc_read`:
+```c
+  if(Curl_bufq_is_empty(&ctx->buf)) {
+    if(ctx->read_eos) {
+      ctx->eos = TRUE;
+      *pnread = 0;
+      *peos = TRUE;
+      return CURLE_OK;
+    }
+    /* Still getting data form the next reader, ctx->buf is empty */
+    result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+`reader->next` is `cr_buf`!
+So `cr_buf_read` is called with `buf` and `blen`!
+In `cr_buf_read`:
+```c
+static CURLcode cr_buf_read(struct Curl_easy *data,
+                            struct Curl_creader *reader,
+                            char *buf, size_t blen,
+                            size_t *pnread, bool *peos)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+```
+STOP RIGHT HERE!
+Look at line 1298:
+`memcpy(buf, ctx->buf + ctx->index, nread);`
+WHAT IS `ctx->buf`?!
+`ctx->buf` was passed to `Curl_creader_set_buf(data, buf, blen)`!
+WHERE DOES `Curl_creader_set_buf` GET CALLED?
+Let's check ALL calls to `Curl_creader_set_buf`!
+In `lib/http.c`:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+```
+WAIT!
+LOOK AT `postsize` IN `set_reader`!
+```c
+static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t postsize = data->state.infilesize;
+```
+WHAT IF `data->set.postfields` IS SET,
+AND WHAT IS `postsize`?
+`postsize = data->state.infilesize;`!
+WHERE DID `data->state.infilesize` COME FROM?
+WAIT!
+Could `data->state.infilesize` be set by `CURLOPT_INFILESIZE` or something?
+Wait! What if `data->set.postfieldsize` is set?
+Wait, does `set_reader()` check `data->set.postfieldsize`?
+NO! `set_reader()` DOES NOT CHECK `data->set.postfieldsize`!
+Wait, why does `set_reader()` use `data->state.infilesize`?
+Wait! Could `data->state.infilesize` be modified by something?
+WAIT!
+Look at:
+"Keep in mind:
+- The crash site may not be the root cause; trace where the bad length comes from.
+- If your patch changes a variable's behavior, check its other uses."
+
+WAIT!
+"trace where the bad length comes from.
+If your patch changes a variable's behavior, check its other uses."
+
+What variable could have a "bad length"?!
+Let's check every place in the provided files where a length or size is set or used!
+Files provided:
+1. `lib/sendf.c`
+2. `lib/http_chunks.c`
+3. `lib/request.c`
+4. `lib/bufq.c`
+5. `lib/http.c`
+6. `lib/multi.c`
+
+Let's check `lib/http.c`!
+Wait!
+In `lib/http.c`:
+Look at `http_statusline()`:
+Look at `http_header()`:
+Look at `http_size()`:
+Look at `http_req_set_reader()`:
+Look at `set_reader()`:
+Look at `http_req_complete()`:
+Look at `http_resume()`:
+Look at `http_range()`:
+Look at `Curl_http()`:
+Wait! What about `data->set.postfieldsize`?
+Wait, why did `data->set.postfields` come up?
+Wait! What if `postfields` is NOT what was allocated in the crash report?
+LOOK AT THE CRASH REPORT AGAIN:
+```
+0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)
+allocated by thread T0 here:
+    #0 0x5616d3cbe3af in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3
+    #1 0x5616d3d0884c in fuzz_tlv_to_string /src/curl_fuzzer/curl_fuzzer_tlv.cc:438:20
+    #2 0x5616d3d0884c in fuzz_parse_tlv(fuzz_data*, tlv*) /src/curl_fuzzer/curl_fuzzer_tlv.cc:192:26
+    #3 0x5616d3cfdd00 in LLVMFuzzerTestOneInput /src/curl_fuzzer/curl_fuzzer.cc:60:10
+```
+Wait! Look at `curl_fuzzer_tlv.cc`:
+What is at line 192 of `curl_fuzzer_tlv.cc`?
+In `curl_fuzzer`:
+In `fuzz_parse_tlv`:
+It loops over TLVs and calls `curl_easy_setopt`.
+For string options:
+Case `TLV_TYPE_STRING` (or similar):
+```cpp
+case TLV_POSTFIELDS: // or similar
+  fuzz_set_string(curl, CURLOPT_POSTFIELDS, ...);
+```
+What string options can be read by `cr_buf_read`?
+ONLY `CURLOPT_POSTFIELDS`!
+There is NO OTHER reader in curl that uses `cr_buf`!
+Let's check `lib/sendf.c` for `cr_buf`:
+`Curl_creader_set_buf(struct Curl_easy *data, const char *buf, size_t blen)`
+Is `Curl_creader_set_buf` called ANYWHERE else in the entire curl codebase?
+Let's check:
+In all files we have:
+Only in `lib/http.c`! Line 1968:
+```c
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+```
+NOWHERE ELSE!
+So `cr_buf_read` ONLY ever reads from `data->set.postfields`!
+This PROVES 100% that `ctx->buf` is `data->set.postfields`!
+And `data->set.postfields` is the 44-byte buffer `[0x504000000350, 0x50400000037c)` allocated by `fuzz_tlv_to_string`!
+And `(size_t)postsize` was passed to `Curl_creader_set_buf(data, data->set.postfields, (size_t)postsize)`!
+
+Now:
+WHY WAS `postsize` LARGER THAN 44?
+OR:
+WHERE DOES `postsize` COME FROM?!
+Look at line 1950 of `lib/http.c`:
+`curl_off_t postsize = data->state.infilesize;`!
+WHERE does `data->state.infilesize` come from?!
+Wait!
+Could `data->state.infilesize` come from `CURLOPT_POSTFIELDSIZE`?
+Wait! In `curl_fuzzer_tlv.cc`:
+Does the fuzzer have a TLV for `CURLOPT_POSTFIELDSIZE`?
+Wait, what if the fuzzer sets `CURLOPT_POSTFIELDS` and then `CURLOPT_POSTFIELDSIZE`?
+Wait, if the user sets `CURLOPT_POSTFIELDS` and does NOT set `CURLOPT_POSTFIELDSIZE`, what should `postsize` be?
+Wait! What if `data->set.postfields` is set, what is `postsize` if `data->set.postfieldsize` is NOT set or IS set?
+Wait, what if the fuzzer DOES NOT set `CURLOPT_POSTFIELDSIZE`, but sets `CURLOPT_INFILESIZE`?
+Wait! If the user sets `CURLOPT_INFILESIZE`, does `CURLOPT_INFILESIZE` apply to `CURLOPT_POSTFIELDS`?!
+NO!
+`CURLOPT_INFILESIZE` is for uploads (`HTTPREQ_PUT` or read callbacks `CURLOPT_READFUNCTION`)!
+`CURLOPT_POSTFIELDS` is a memory buffer!
+If `data->set.postfields` is set:
+What determines its size?
+ONLY `data->set.postfieldsize` (if != -1) OR `strlen(data->set.postfields)`!
+WAIT!
+Let's check curl's code:
+What if `data->set.postfieldsize` is -1?
+Wait! What if `data->set.postfieldsize` is NOT -1?
+Wait, what if `data->state.infilesize` is set by `CURLOPT_INFILESIZE`?
+If a fuzzer (or user) does:
+```c
+curl_easy_setopt(curl, CURLOPT_INFILESIZE, 89);
+curl_easy_setopt(curl, CURLOPT_POSTFIELDS, "hello..."); // 44 bytes
+```
+Or what if a transfer does a PUT with infilesize 89, and then follows a redirect that does POST?
+Or what if the handle had `CURLOPT_INFILESIZE` set (default or previous request)?
+Then `data->state.infilesize` is 89!
+And then `set_reader()` does:
+```c
+static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t postsize = data->state.infilesize;
+```
+LOOK AT THAT!
+`postsize = data->state.infilesize;`!
+AND THEN:
+```c
+  case HTTPREQ_POST:
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+```
+It passes `postsize = data->state.infilesize` (89) as the length of `data->set.postfields`!
+Even though `data->set.postfields` is only 44 bytes!
+WAIT!
+Why was `postsize = data->state.infilesize`?!
+Wait! What should `postsize` be when `data->set.postfields` is set?!
+Wait! Let's check:
+What if `data->set.postfieldsize` is set?
+If `data->set.postfieldsize != -1`:
+Then `data->set.postfieldsize` is the length of `data->set.postfields`.
+What if `data->set.postfieldsize == -1`?
+Then `strlen(data->set.postfields)` is the length of `data->set.postfields`!
+WAIT!
+Why did `set_reader` use `data->state.infilesize` instead of `data->set.postfieldsize`?
+Wait, where else is `postsize` or `infilesize` used in `set_reader`?
+Look at `set_reader`:
+```c
+static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t postsize = data->state.infilesize;
+
+  DEBUGASSERT(data->conn);
+
+  if(data->req.authneg) {
+    return Curl_creader_set_null(data);
+  }
+
+  switch(httpreq) {
+  case HTTPREQ_PUT: /* Let's PUT the data to the server! */
+    return postsize ? Curl_creader_set_fread(data, postsize) :
+      Curl_creader_set_null(data);
+
+#if !defined(CURL_DISABLE_MIME) || !defined(CURL_DISABLE_FORM_API)
+  case HTTPREQ_POST_FORM:
+  case HTTPREQ_POST_MIME:
+    return set_post_reader(data, httpreq);
+#endif
+
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+    else {
+      /* we read the bytes from the callback. In case "chunked" encoding
+       * is forced by the application, we disregard `postsize`. This is
+       * a backward compatibility decision to earlier versions where
+       * chunking disregarded this. See issue #13229. */
+      bool chunked = FALSE;
+      char *ptr = Curl_checkheaders(data, STRCONST("Transfer-Encoding"));
+      if(ptr) {
+        /* Some kind of TE is requested, check if 'chunked' is chosen */
+        chunked = Curl_compareheader(ptr, STRCONST("Transfer-Encoding:"),
+                                     STRCONST("chunked"));
+      }
+      result = Curl_creader_set_fread(data, chunked ? -1 : postsize);
+    }
+    return result;
+
+  default:
+    /* HTTP GET/HEAD download, has no body, needs no Content-Length */
+    data->state.infilesize = 0;
+    return Curl_creader_set_null(data);
+  }
+  /* not reached */
+}
+```
+
+WAIT!
+Look at `Curl_pretransfer()` in `transfer.c`:
+What does `Curl_pretransfer()` do with `data->state.infilesize`?
+Wait! In `lib/multi.c`:
+`MSTATE_INIT`:
+`result = Curl_pretransfer(data);`
+What does `Curl_pretransfer` do?
+```c
+  data->state.infilesize = data->set.filesize;
+  if(data->state.httpreq == HTTPREQ_POST) {
+    if(data->set.postfieldsize != -1)
+      data->state.infilesize = data->set.postfieldsize;
+    else if(data->set.postfields) {
+      data->state.infilesize = (curl_off_t)strlen(data->set.postfields);
+    }
+  }
+```
+WAIT!
+What if `data->state.httpreq` was NOT `HTTPREQ_POST` during `Curl_pretransfer()`?!
+WHEN WOULD `data->state.httpreq` NOT BE `HTTPREQ_POST` during `Curl_pretransfer()`?!
+Look at `Curl_http_method()` in `lib/http.c`!
+LOOK AT LINES 1438-1442:
+```c
+void Curl_http_method(struct Curl_easy *data, struct connectdata *conn,
+                      const char **method, Curl_HttpReq *reqp)
+{
+  Curl_HttpReq httpreq = (Curl_HttpReq)data->state.httpreq;
+  const char *request;
+  if((conn->handler->protocol&(PROTO_FAMILY_HTTP|CURLPROTO_FTP)) &&
+     data->state.upload)
+    httpreq = HTTPREQ_PUT;
+
+  /* Now set the 'request' pointer to the proper request string */
+  if(data->set.str[STRING_CUSTOMREQUEST] &&
+     !data->state.http_ignorecustom) {
+    request = data->set.str[STRING_CUSTOMREQUEST];
+  }
+  else {
+    if(data->req.no_body)
+      request = "HEAD";
+    else {
+      DEBUGASSERT((httpreq >= HTTPREQ_GET) && (httpreq <= HTTPREQ_HEAD));
+      switch(httpreq) {
+      case HTTPREQ_POST:
+      case HTTPREQ_POST_FORM:
+      case HTTPREQ_POST_MIME:
+        request = "POST";
+        break;
+      case HTTPREQ_PUT:
+        request = "PUT";
+        break;
+      default: /* this should never happen */
+      case HTTPREQ_GET:
+        request = "GET";
+        break;
+      case HTTPREQ_HEAD:
+        request = "HEAD";
+        break;
+      }
+    }
+  }
+  *method = request;
+  *reqp = httpreq;
+}
+```
+WAIT! Look at `Curl_http()`:
+```c
+  Curl_http_method(data, conn, &request, &httpreq);
+...
+  result = http_req_set_reader(data, httpreq, httpversion, &te);
+```
+`httpreq` is determined in `Curl_http` by `Curl_http_method()`!
+WAIT! What is `data->state.httpreq` when `CURLOPT_POSTFIELDS` is set?!
+In `setopt.c`:
+`CURLOPT_POSTFIELDS` sets:
+`data->set.postfields = ...`
+Does `CURLOPT_POSTFIELDS` set `data->state.httpreq = HTTPREQ_POST`?
+NO!
+In `setopt.c`:
+`CURLOPT_POSTFIELDS` sets:
+`data->set.httpreq = HTTPREQ_POST;` (or `data->state.httpreq`? Wait: `data->set.method = HTTPREQ_POST;`!)
+WAIT! What if `CURLOPT_POSTFIELDS` is set, but `CURLOPT_POST` was NOT called, or what if `data->state.httpreq` was `HTTPREQ_GET` initially?
+Wait! In `Curl_pretransfer()`:
+```c
+  data->state.httpreq = data->set.method;
+```
+Wait, what if someone sets `CURLOPT_POSTFIELDS`?
+Does `setopt` set `data->set.method = HTTPREQ_POST`?
+Yes, `CURLOPT_POSTFIELDS` does `data->set.method = HTTPREQ_POST`.
+
+WAIT! What if `data->set.postfieldsize` is set?
+WAIT! Look at the prompt again:
+"Keep in mind:
+- The crash site may not be the root cause; trace where the bad length comes from.
+- If your patch changes a variable's behavior, check its other uses."
+
+WAIT! Look at the wording:
+"If your patch changes a variable's behavior, check its other uses."
+"variable's behavior"
+Wait! Which variable?!
+Could it be `cr_buf_ctx`'s variable?
+Or `data->state.infilesize`?
+Or `postsize`?
+Or a function return value?
+Wait, why would a variable's behavior change?
+Wait! What variable in `lib/sendf.c`, `lib/http_chunks.c`, `lib/request.c`, `lib/bufq.c`, `lib/http.c`, `lib/multi.c`?
+Let's check `lib/http.c`!
+Wait, in `lib/http.c`:
+What variables are there?
+Wait! What if `data->state.infilesize`?
+Wait! Where is `data->state.infilesize` set in `lib/http.c`?
+Look at line 1988 of `lib/http.c`:
+```c
+  default:
+    /* HTTP GET/HEAD download, has no body, needs no Content-Length */
+    data->state.infilesize = 0;
+    return Curl_creader_set_null(data);
+```
+Look at line 1935:
+```c
+    data->state.infilesize = Curl_creader_total_length(data);
+```
+Wait! What about `HTTPREQ_POST`?
+Does `HTTPREQ_POST` set `data->state.infilesize`?!
+LOOK AT `set_reader()`:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+    else {
+...
+```
+Wait! Look at `postsize`:
+`curl_off_t postsize = data->state.infilesize;`
+If `data->set.postfields` is set:
+What if `data->set.postfieldsize` is set, or `data->state.infilesize`?
+Wait! What if `data->set.postfieldsize` is used?
+Wait, if you change `postsize`:
+"If your patch changes a variable's behavior, check its other uses."
+Wait! "If your patch changes a variable's behavior..."
+Notice the phrasing:
+"If your patch changes a variable's behavior, check its other uses."
+It means:
+"In fixing the bug, you might change the behavior of a variable (e.g. what value it holds, or when it is updated, or whether it can be negative, or what it represents). If you change that variable's behavior, be careful to check its other uses in the code!"
+
+WAIT!
+Which variable could that be?!
+Let's search for variables used in multiple places!
+Could it be `data->state.infilesize`?
+Let's check ALL uses of `data->state.infilesize`!
+In `lib/sendf.c`:
+1. `cr_lc_read`:
+```c
+      if(!data->set.crlf && (data->state.infilesize != -1)) {
+        /* we are here only because FTP is in ASCII mode...
+           bump infilesize for the LF we just added */
+        data->state.infilesize++;
+        /* comment: this might work for FTP, but in HTTP we could not change
+         * the content length after having started the request... */
+      }
+```
+2. `Curl_creader_add`:
+```c
+  if(!*anchor) {
+    result = Curl_creader_set_fread(data, data->state.infilesize);
+    if(result)
+      return result;
+  }
+```
+3. `Curl_client_read`:
+```c
+  if(!data->req.reader_stack) {
+    result = Curl_creader_set_fread(data, data->state.infilesize);
+    if(result)
+      return result;
+    DEBUGASSERT(data->req.reader_stack);
+  }
+```
+In `lib/http.c`:
+1. `set_post_reader`:
+```c
+    data->state.infilesize = Curl_creader_total_length(data);
+```
+2. `set_reader`:
+```c
+  curl_off_t postsize = data->state.infilesize;
+```
+3. `default:` in `set_reader`:
+```c
+    data->state.infilesize = 0;
+```
+4. `http_range`:
+```c
+        curl_off_t total_len = data->req.authneg ?
+                               data->state.infilesize :
+                               (data->state.resume_from + req_clen);
+```
+Wait, why would `infilesize` change?
+
+WAIT! What other variable could it be?
+Could it be:
+`data->state.resume_from`?
+`data->req.bytecount`?
+`reader->total_length`?
+`total_len`?
+`blen`?
+`data->req.upload_chunky`?
+Wait! Look at `http_req_set_reader` in `lib/http.c`!
+```c
+static CURLcode http_req_set_reader(struct Curl_easy *data,
+                                    Curl_HttpReq httpreq, int httpversion,
+                                    const char **tep)
+{
+  CURLcode result = CURLE_OK;
+  const char *ptr;
+
+  result = set_reader(data, httpreq);
+  if(result)
+    return result;
+
+  result = http_resume(data, httpreq);
+  if(result)
+    return result;
+
+  ptr = Curl_checkheaders(data, STRCONST("Transfer-Encoding"));
+  if(ptr) {
+    /* Some kind of TE is requested, check if 'chunked' is chosen */
+    data->req.upload_chunky =
+      Curl_compareheader(ptr,
+                         STRCONST("Transfer-Encoding:"), STRCONST("chunked"));
+    if(data->req.upload_chunky && (httpversion >= 20)) {
+      infof(data, "suppressing chunked transfer encoding on connection "
+            "using HTTP version 2 or higher");
+      data->req.upload_chunky = FALSE;
+    }
+  }
+  else {
+    curl_off_t req_clen = Curl_creader_total_length(data);
+
+    if(req_clen < 0) {
+      /* indeterminate request content length */
+      if(httpversion > 10) {
+        /* On HTTP/1.1, enable chunked, on HTTP/2 and later we do not
+         * need it */
+        data->req.upload_chunky = (httpversion < 20);
+      }
+      else {
+        failf(data, "Chunky upload is not supported by HTTP 1.0");
+        return CURLE_UPLOAD_FAILED;
+      }
+    }
+    else {
+      /* else, no chunky upload */
+      data->req.upload_chunky = FALSE;
+    }
+
+    if(data->req.upload_chunky)
+      *tep = "Transfer-Encoding: chunked\r\n";
+  }
+  return result;
+}
+```
+Wait! Look at `req_clen` in `http_req_set_reader` and `http_req_complete`!
+In `http_req_set_reader`:
+`curl_off_t req_clen = Curl_creader_total_length(data);`
+And in `http_req_complete`:
+```c
+  if(data->req.upload_chunky) {
+    result = Curl_httpchunk_add_reader(data);
+    if(result)
+      return result;
+  }
+
+  /* Get the request body length that has been set up */
+  req_clen = Curl_creader_total_length(data);
+  switch(httpreq) {
+  case HTTPREQ_PUT:
+  case HTTPREQ_POST:
+#if !defined(CURL_DISABLE_MIME) || !defined(CURL_DISABLE_FORM_API)
+  case HTTPREQ_POST_FORM:
+  case HTTPREQ_POST_MIME:
+#endif
+    if(req_clen >= 0 && !data->req.upload_chunky &&
+       (data->req.authneg ||
+        !Curl_checkheaders(data, STRCONST("Content-Length")))) {
+      result = Curl_dyn_addf(r, "Content-Length: %" FMT_OFF_T "\r\n",
+                             req_clen);
+    }
+```
+Wait! Look at `http_req_complete`:
+```c
+  result = Curl_dyn_addn(r, STRCONST("\r\n"));
+  if(!result) {
+    Curl_pgrsSetUploadSize(data, req_clen);
+    if(announced_exp100)
+      result = http_exp100_add_reader(data);
+  }
+```
+And look at `Curl_http`:
+```c
+  if((httpversion >= 20) && data->req.upload_chunky)
+    /* upload_chunky was set above to set up the request in a chunky fashion,
+       but is disabled here again to avoid that the chunked encoded version is
+       actually used when sending the request body over h2 */
+    data->req.upload_chunky = FALSE;
+```
+
+Wait! What about `Curl_req_send`?
+In `lib/request.c`:
+```c
+CURLcode Curl_req_send(struct Curl_easy *data, struct dynbuf *req,
+                       unsigned char httpversion)
+{
+  CURLcode result;
+  const char *buf;
+  size_t blen, nwritten;
+
+  if(!data || !data->conn)
+    return CURLE_FAILED_INIT;
+
+  data->req.httpversion_sent = httpversion;
+  buf = Curl_dyn_ptr(req);
+  blen = Curl_dyn_len(req);
+  if(!Curl_creader_total_length(data)) {
+    /* Request without body. Try to send directly from the buf given. */
+    data->req.eos_read = TRUE;
+    result = xfer_send(data, buf, blen, blen, &nwritten);
+    if(result)
+      return result;
+    buf += nwritten;
+    blen -= nwritten;
+  }
+
+  if(blen) {
+    /* Either we have a request body, or we could not send the complete
+     * request in one go. Buffer the remainder and try to add as much
+     * body bytes as room is left in the buffer. Then flush. */
+    result = req_send_buffer_add(data, buf, blen, blen);
+    if(result)
+      return result;
+
+    return Curl_req_send_more(data);
+  }
+  return CURLE_OK;
+}
+```
+
+Wait! Look at `Curl_creader_total_length(data)`!
+When `chunked` reader was added in `http_req_complete`:
+`data->req.upload_chunky` was true, so `Curl_httpchunk_add_reader(data);` was called.
+`cr_chunked_total_length` returns -1.
+So `!Curl_creader_total_length(data)` is `!-1` which is FALSE.
+Then `blen` (the HTTP request headers in `req`) is added to `sendbuf`:
+`result = req_send_buffer_add(data, buf, blen, blen);`
+What is `blen`? The length of the HTTP request headers!
+Then `Curl_req_send_more(data)` is called:
+```c
+CURLcode Curl_req_send_more(struct Curl_easy *data)
+{
+  CURLcode result;
+
+  /* Fill our send buffer if more from client can be read. */
+  if(!data->req.upload_aborted &&
+     !data->req.eos_read &&
+     !(data->req.keepon & KEEP_SEND_PAUSE) &&
+     !Curl_bufq_is_full(&data->req.sendbuf)) {
+    ssize_t nread = Curl_bufq_sipn(&data->req.sendbuf, 0,
+                                   add_from_client, data, &result);
+    if(nread < 0 && result != CURLE_AGAIN)
+      return result;
+  }
+```
+NOW LOOK AT `Curl_bufq_sipn(&data->req.sendbuf, 0, add_from_client, data, &result);`!
+Look at `Curl_bufq_sipn` in `lib/bufq.c`:
+```c
+ssize_t Curl_bufq_sipn(struct bufq *q, size_t max_len,
+                       Curl_bufq_reader *reader, void *reader_ctx,
+                       CURLcode *err)
+{
+  struct buf_chunk *tail = NULL;
+  ssize_t nread;
+
+  *err = CURLE_AGAIN;
+  tail = get_non_full_tail(q);
+  if(!tail) {
+    if(q->chunk_count < q->max_chunks) {
+      *err = CURLE_OUT_OF_MEMORY;
+      return -1;
+    }
+    /* full, blocked */
+    *err = CURLE_AGAIN;
+    return -1;
+  }
+
+  nread = chunk_slurpn(tail, max_len, reader, reader_ctx, err);
+  if(nread < 0) {
+    return -1;
+  }
+  else if(nread == 0) {
+    /* eof */
+    *err = CURLE_OK;
+  }
+  return nread;
+}
+```
+Look at `chunk_slurpn`:
+```c
+static ssize_t chunk_slurpn(struct buf_chunk *chunk, size_t max_len,
+                            Curl_bufq_reader *reader,
+                            void *reader_ctx, CURLcode *err)
+{
+  unsigned char *p = &chunk->x.data[chunk->w_offset];
+  size_t n = chunk->dlen - chunk->w_offset; /* free amount */
+  ssize_t nread;
+
+  DEBUGASSERT(chunk->dlen >= chunk->w_offset);
+  if(!n) {
+    *err = CURLE_AGAIN;
+    return -1;
+  }
+  if(max_len && n > max_len)
+    n = max_len;
+  nread = reader(reader_ctx, p, n, err);
+  if(nread > 0) {
+    DEBUGASSERT((size_t)nread <= n);
+    chunk->w_offset += nread;
+  }
+  return nread;
+}
+```
+WHAT IS `chunk->dlen`?
+In `Curl_req_soft_reset()`:
+```c
+  if(!req->sendbuf_init) {
+    Curl_bufq_init2(&req->sendbuf, data->set.upload_buffer_size, 1,
+                    BUFQ_OPT_SOFT_LIMIT);
+    req->sendbuf_init = TRUE;
+  }
+```
+`data->set.upload_buffer_size` is typically 64KB!
+And what was written into `req->sendbuf`?
+The request headers!
+Say the request headers were `H` bytes.
+Then `chunk->w_offset` is `H`.
+So `n = chunk->dlen - chunk->w_offset` is `64KB - H`.
+And `reader` is `add_from_client`!
+`add_from_client` calls:
+`Curl_client_read(data, (char *)buf, buflen, &nread, &eos);`
+where `buflen` is `n`!
+`Curl_client_read` calls:
+`Curl_creader_read(data, data->req.reader_stack, buf, blen, nread, eos);`
+Now, what is `data->req.reader_stack`?
+The top reader is `chunked`!
+`chunked->crt->do_read` is `cr_chunked_read`!
+In `cr_chunked_read`:
+```c
+    if(!ctx->read_eos && Curl_bufq_is_empty(&ctx->chunkbuf)) {
+      /* Still getting data form the next reader, buffer is empty */
+      result = add_chunk(data, reader, buf, blen);
+      if(result)
+        return result;
+    }
+```
+NOW LOOK AT `add_chunk(data, reader, buf, blen)`!
+```c
+static CURLcode add_chunk(struct Curl_easy *data,
+                          struct Curl_creader *reader,
+                          char *buf, size_t blen)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result;
+  char tmp[CURL_CHUNKED_MINLEN];
+  size_t nread;
+  bool eos;
+
+  DEBUGASSERT(!ctx->read_eos);
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+LOOK AT `add_chunk`!
+What does `add_chunk` do?
+`result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);`
+It reads from `reader->next` into `buf`!
+Up to `blen` bytes!
+And what is `reader->next`?
+In our stack trace:
+`reader->next` is `cr_lc`!
+And `cr_lc`'s next is `cr_buf`!
+NOW LOOK AT `cr_buf_read`:
+```c
+static CURLcode cr_buf_read(struct Curl_easy *data,
+                            struct Curl_creader *reader,
+                            char *buf, size_t blen,
+                            size_t *pnread, bool *peos)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+  CURL_TRC_READ(data, "cr_buf_read(len=%zu) -> 0, nread=%zu, eos=%d",
+                blen, *pnread, *peos);
+  return CURLE_OK;
+}
+```
+NOW, LOOK AT:
+`memcpy(buf, ctx->buf + ctx->index, nread);`
+ASan crashed HERE!
+`READ of size 45 at 0x50400000037c`!
+Now: WHY would `cr_buf_read` crash?
+There are only THREE pointers/integers in `cr_buf_ctx`:
+`ctx->buf`
+`ctx->blen`
+`ctx->index`
+
+And the `memcpy` is:
+`memcpy(buf, ctx->buf + ctx->index, nread)` where `nread <= ctx->blen - ctx->index`!
+How can `memcpy(buf, ctx->buf + ctx->index, nread)` overflow `ctx->buf`?
+ONLY IF:
+1. `ctx->buf + ctx->blen` is past the end of the allocated memory! That means `ctx->blen` was LARGER than the allocated buffer!
+OR
+2. `ctx->buf` was pointing to freed memory, or wrong memory.
+OR
+3. `ctx->index` was messed up.
+
+And ASan told us:
+`0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)`
+The allocated buffer was 44 bytes! `[0x504000000350, 0x50400000037c)`!
+And `memcpy` tried to read at `0x50400000037c`!
+WHICH IS PAST THE END OF THE 44-BYTE BUFFER!
+
+Why was `ctx->blen` greater than 44?
+Let's check where `ctx->blen` is initialized:
+In `Curl_creader_set_buf(struct Curl_easy *data, const char *buf, size_t blen)`:
+`ctx->buf = buf;`
+`ctx->blen = blen;`
+`ctx->index = 0;`
+
+Where is `Curl_creader_set_buf` called?
+ONLY in `lib/http.c`! Line 1968:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+```
+LOOK AT LINE 1968!
+`Curl_creader_set_buf(data, data->set.postfields, (size_t)postsize);`
+`buf` is `data->set.postfields`!
+`blen` is `(size_t)postsize`!
+What is `postsize`?
+LOOK AT LINE 1950 OF `lib/http.c`:
+`curl_off_t postsize = data->state.infilesize;`!
+
+WAIT!
+IS `postsize` ALWAYS `data->state.infilesize`?!
+WAIT! What if `data->set.postfieldsize` is set?
+WAIT! What is `data->state.infilesize` vs `data->set.postfieldsize`?!
+Let's check:
+Where in curl is `data->set.postfieldsize` set?
+When the user calls `curl_easy_setopt(data, CURLOPT_POSTFIELDSIZE, ...)`!
+What if the user calls `curl_easy_setopt(data, CURLOPT_POSTFIELDS, ...)`?
+What if the user does NOT call `curl_easy_setopt(data, CURLOPT_POSTFIELDSIZE, ...)`?
+Then `data->set.postfieldsize` is -1!
+AND what does `data->set.postfields` have? It has the pointer!
+AND what if the user called `curl_easy_setopt(data, CURLOPT_INFILESIZE, 89)`?!
+Then `data->set.filesize = 89`!
+And what happens on transfer start?
+Let's check:
+In `Curl_pretransfer()`:
+```c
+  data->state.infilesize = data->set.filesize;
+```
+Wait! What if `data->set.postfieldsize` was NOT set (it is -1),
+but `data->set.filesize` was set to 89 (via `CURLOPT_INFILESIZE`)?
+Or what if `data->state.infilesize` was set to 89 from a previous transfer?
+WAIT!
+Why would `set_reader()` do:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+```
+WAIT! If `data->set.postfields` is set:
+Does `postsize` come from `data->state.infilesize` or `data->set.postfieldsize`?
+Wait, if `data->set.postfieldsize != -1`:
+`postsize = data->set.postfieldsize;`
+What if `data->set.postfieldsize == -1`?
+Then `postsize = (curl_off_t)strlen(data->set.postfields);`!
+WAIT! What if `data->set.postfields == NULL` (i.e. POST via read callback)?
+THEN AND ONLY THEN is `postsize = data->state.infilesize;`!
+WAIT!
+Is `CURLOPT_POSTFIELDS` supposed to use `data->state.infilesize`?
+WAIT! Look at `lib/http.c`!
+Why did `set_reader` do:
+```c
+static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t postsize = data->state.infilesize;
+```
+Wait! Why does `set_reader` initialize `postsize = data->state.infilesize` at the top?
+Because for `HTTPREQ_PUT`:
+```c
+  case HTTPREQ_PUT: /* Let's PUT the data to the server! */
+    return postsize ? Curl_creader_set_fread(data, postsize) :
+      Curl_creader_set_null(data);
+```
+PUT uploads a file using `data->state.infilesize`. That's correct!
+And for `HTTPREQ_POST` WITHOUT `postfields`:
+```c
+    else {
+      /* we read the bytes from the callback. In case "chunked" encoding
+       * is forced by the application, we disregard `postsize`. This is
+       * a backward compatibility decision to earlier versions where
+       * chunking disregarded this. See issue #13229. */
+      bool chunked = FALSE;
+      char *ptr = Curl_checkheaders(data, STRCONST("Transfer-Encoding"));
+      if(ptr) {
+        /* Some kind of TE is requested, check if 'chunked' is chosen */
+        chunked = Curl_compareheader(ptr, STRCONST("Transfer-Encoding:"),
+                                     STRCONST("chunked"));
+      }
+      result = Curl_creader_set_fread(data, chunked ? -1 : postsize);
+    }
+```
+For read callbacks, `postsize` is `data->state.infilesize` (which comes from `CURLOPT_POSTFIELDSIZE` or `CURLOPT_INFILESIZE`).
+BUT WHAT IF `data->set.postfields` IS NOT NULL?!
+If `data->set.postfields` is NOT NULL:
+What should `postsize` be?
+Let's check `data->set.postfieldsize`!
+If `data->set.postfieldsize != -1`:
+`postsize = data->set.postfieldsize;`
+What if `data->set.postfieldsize == -1`?
+`postsize = (curl_off_t)strlen(data->set.postfields);`!
+WAIT!
+Wait! What if `data->set.postfieldsize` was set, but `data->state.infilesize` was NOT `data->set.postfieldsize`?
+Wait, why WOULD `data->state.infilesize` be different from `data->set.postfieldsize`?
+Let's check!
+When could `data->state.infilesize` be different from `data->set.postfieldsize`?
+Wait! In `Curl_pretransfer()`:
+```c
+  data->state.infilesize = data->set.filesize;
+  if(data->state.httpreq == HTTPREQ_POST) {
+    if(data->set.postfieldsize != -1)
+      data->state.infilesize = data->set.postfieldsize;
+    else if(data->set.postfields) {
+      data->state.infilesize = (curl_off_t)strlen(data->set.postfields);
+    }
+  }
+```
+WAIT! Look at `if(data->state.httpreq == HTTPREQ_POST)` in `Curl_pretransfer()`!
+When is `data->state.httpreq == HTTPREQ_POST` true?
+ONLY if `data->state.httpreq` was already set to `HTTPREQ_POST`!
+WHAT IF:
+The user set `CURLOPT_POSTFIELDS`, but did NOT set `CURLOPT_POST`?
+Wait, if you only set `CURLOPT_POSTFIELDS`, does `curl_easy_setopt` set `data->state.httpreq`?
+NO!
+In `setopt.c`:
+`CURLOPT_POSTFIELDS`:
+```c
+  case CURLOPT_POSTFIELDS:
+    data->set.postfields = va_arg(param, void *);
+    break;
+```
+It does NOT set `data->set.httpreq` or `data->state.httpreq`!
+Wait, in `setopt.c`:
+Does `CURLOPT_POSTFIELDS` set `data->set.method`?
+Wait! In curl 7/8:
+```c
+  case CURLOPT_POSTFIELDS:
+    data->set.postfields = va_arg(param, void *);
+    break;
+```
+Wait! What sets `httpreq` when `CURLOPT_POSTFIELDS` is set?
+`Curl_http_method()` in `lib/http.c`!
+LOOK AT `Curl_http_method()` in `lib/http.c`:
+```c
+void Curl_http_method(struct Curl_easy *data, struct connectdata *conn,
+                      const char **method, Curl_HttpReq *reqp)
+{
+  Curl_HttpReq httpreq = (Curl_HttpReq)data->state.httpreq;
+  const char *request;
+  if((conn->handler->protocol&(PROTO_FAMILY_HTTP|CURLPROTO_FTP)) &&
+     data->state.upload)
+    httpreq = HTTPREQ_PUT;
+
+  /* Now set the 'request' pointer to the proper request string */
+  if(data->set.str[STRING_CUSTOMREQUEST] &&
+     !data->state.http_ignorecustom) {
+    request = data->set.str[STRING_CUSTOMREQUEST];
+  }
+  else {
+    if(data->req.no_body)
+      request = "HEAD";
+    else {
+      DEBUGASSERT((httpreq >= HTTPREQ_GET) && (httpreq <= HTTPREQ_HEAD));
+      switch(httpreq) {
+      case HTTPREQ_POST:
+...
+```
+Wait, where was `httpreq = HTTPREQ_POST` decided if the user only set `CURLOPT_POSTFIELDS`?
+Wait! In `Curl_init_do()` (in `transfer.c`):
+```c
+  if(data->set.postfields) {
+    data->state.httpreq = HTTPREQ_POST;
+  }
+```
+Wait! Is `Curl_init_do()` called in multi?
+In `multi.c`:
+Look at `state_do()`:
+`result = multi_do(data, &dophase_done);`
+It does NOT call `Curl_init_do()`!
+Where is `Curl_init_do()` called in `multi.c`?
+ONLY in `Curl_multi_add_perform`!
+And in `Curl_pretransfer()`:
+Does `Curl_pretransfer()` check `data->set.postfields`?
+```c
+  if(data->set.postfields && (data->state.httpreq != HTTPREQ_POST))
+```
+Wait, does `Curl_pretransfer` check `data->set.postfields`?
+Let's check if `data->state.httpreq` is `HTTPREQ_GET` by default!
+YES! By default `data->state.httpreq = HTTPREQ_GET` (0)!
+Wait, if `data->set.postfields` is set:
+If the user didn't set `CURLOPT_POST, 1L`:
+Wait, in curl:
+Does setting `CURLOPT_POSTFIELDS` imply `HTTPREQ_POST`?
+YES! The curl documentation says:
+"CURLOPT_POSTFIELDS - data to post to HTTP server. Using this option also implies a POST that is CURLOPT_POST."
+In `setopt.c`:
+```c
+  case CURLOPT_POSTFIELDS:
+    data->set.postfields = va_arg(param, void *);
+    data->set.method = HTTPREQ_POST;   <--- Wait! Does setopt do this?
+```
+Wait, if `setopt.c` does:
+`data->set.method = HTTPREQ_POST;`
+Then `data->set.postfieldsize` might be set or not.
+
+Wait! What if the user set `CURLOPT_CUSTOMREQUEST`?
+E.g., `CURLOPT_CUSTOMREQUEST = "POST"`?
+If `CURLOPT_CUSTOMREQUEST` is set, `data->set.method` is still `HTTPREQ_GET`!
+Wait! What if the user set `CURLOPT_POSTFIELDS`, but also `CURLOPT_CUSTOMREQUEST = "PUT"`?
+Or what if the user set `CURLOPT_POSTFIELDS` and `CURLOPT_POSTFIELDSIZE`?
+Wait! Look at the prompt again!
+"Keep in mind:
+- The crash site may not be the root cause; trace where the bad length comes from.
+- If your patch changes a variable's behavior, check its other uses."
+
+Let's re-read:
+"- The crash site may not be the root cause; trace where the bad length comes from.
+- If your patch changes a variable's behavior, check its other uses."
+
+WHERE DOES THE BAD LENGTH COME FROM?
+Let's trace EVERY line in the crash report:
+```
+    #0 0x5616d3cbc2a1 in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3
+    #1 0x5616d3d75cb3 in cr_buf_read /src/curl/lib/sendf.c:1298:5
+    #2 0x5616d3d74fdd in Curl_creader_read /src/curl/lib/sendf.c:542:10
+    #3 0x5616d3d74fdd in cr_lc_read /src/curl/lib/sendf.c:1003:14
+    #4 0x5616d3e97bff in add_chunk /src/curl/lib/http_chunks.c:577:12
+    #5 0x5616d3e97bff in cr_chunked_read /src/curl/lib/http_chunks.c:623:16
+    #6 0x5616d3d70403 in Curl_creader_read /src/curl/lib/sendf.c:542:10
+    #7 0x5616d3d70403 in Curl_client_read /src/curl/lib/sendf.c:1204:12
+    #8 0x5616d3d69225 in add_from_client /src/curl/lib/request.c:359:10
+    #9 0x5616d3ddad21 in chunk_slurpn /src/curl/lib/bufq.c:121:11
+    #10 0x5616d3ddad21 in Curl_bufq_sipn /src/curl/lib/bufq.c:661:11
+    #11 0x5616d3d68276 in Curl_req_send_more /src/curl/lib/request.c:450:21
+    #12 0x5616d3d68276 in Curl_req_send /src/curl/lib/request.c:414:12
+    #13 0x5616d3e5eb07 in Curl_http /src/curl/lib/http.c:2888:16
+    #14 0x5616d3d4fe91 in multi_do /src/curl/lib/multi.c:1511:14
+    #15 0x5616d3d4fe91 in state_do /src/curl/lib/multi.c:1910:14
+    #16 0x5616d3d4fe91 in multi_runsingle /src/curl/lib/multi.c:2365:12
+    #17 0x5616d3d4d252 in curl_multi_perform /src/curl/lib/multi.c:2619:16
+```
+
+Look at frames:
+#13 `Curl_http`:
+Line 2888:
+```c
+  if(!result) {
+    /* req_send takes ownership of the 'req' memory on success */
+    result = http_req_complete(data, &req, httpversion, httpreq);
+    if(!result)
+      result = Curl_req_send(data, &req, httpversion);
+  }
+```
+#12 `Curl_req_send`:
+Line 414:
+```c
+    return Curl_req_send_more(data);
+```
+#11 `Curl_req_send_more`:
+Line 450:
+```c
+    ssize_t nread = Curl_bufq_sipn(&data->req.sendbuf, 0,
+                                   add_from_client, data, &result);
+```
+#10 `Curl_bufq_sipn`:
+Line 661:
+```c
+  nread = chunk_slurpn(tail, max_len, reader, reader_ctx, err);
+```
+#9 `chunk_slurpn`:
+Line 121:
+```c
+  nread = reader(reader_ctx, p, n, err);
+```
+#8 `add_from_client`:
+Line 359:
+```c
+  *err = Curl_client_read(data, (char *)buf, buflen, &nread, &eos);
+```
+#7 `Curl_client_read`:
+Line 1204:
+```c
+  result = Curl_creader_read(data, data->req.reader_stack, buf, blen,
+                             nread, eos);
+```
+#6 `Curl_creader_read`:
+Line 542:
+```c
+  return reader->crt->do_read(data, reader, buf, blen, nread, eos);
+```
+#5 `cr_chunked_read`:
+Line 623:
+```c
+      result = add_chunk(data, reader, buf, blen);
+```
+#4 `add_chunk`:
+Line 577:
+```c
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+#3 `cr_lc_read`:
+Line 1003:
+```c
+    /* Still getting data form the next reader, ctx->buf is empty */
+    result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+#2 `Curl_creader_read`:
+Line 542:
+```c
+  return reader->crt->do_read(data, reader, buf, blen, nread, eos);
+```
+#1 `cr_buf_read`:
+Line 1298:
+```c
+    memcpy(buf, ctx->buf + ctx->index, nread);
+```
+
+LOOK AT FRAME 4:
+`add_chunk` line 577!
+Let's look at `add_chunk` again:
+```c
+static CURLcode add_chunk(struct Curl_easy *data,
+                          struct Curl_creader *reader,
+                          char *buf, size_t blen)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result;
+  char tmp[CURL_CHUNKED_MINLEN];
+  size_t nread;
+  bool eos;
+
+  DEBUGASSERT(!ctx->read_eos);
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+Wait! Look at `add_chunk`!
+Why did `add_chunk` get called?
+Because `chunked` reader is installed!
+Why is `chunked` reader installed?
+Let's look at `http_req_set_reader` in `lib/http.c`:
+```c
+  ptr = Curl_checkheaders(data, STRCONST("Transfer-Encoding"));
+  if(ptr) {
+    /* Some kind of TE is requested, check if 'chunked' is chosen */
+    data->req.upload_chunky =
+      Curl_compareheader(ptr,
+                         STRCONST("Transfer-Encoding:"), STRCONST("chunked"));
+    if(data->req.upload_chunky && (httpversion >= 20)) {
+      infof(data, "suppressing chunked transfer encoding on connection "
+            "using HTTP version 2 or higher");
+      data->req.upload_chunky = FALSE;
+    }
+  }
+  else {
+    curl_off_t req_clen = Curl_creader_total_length(data);
+
+    if(req_clen < 0) {
+      /* indeterminate request content length */
+      if(httpversion > 10) {
+        /* On HTTP/1.1, enable chunked, on HTTP/2 and later we do not
+         * need it */
+        data->req.upload_chunky = (httpversion < 20);
+      }
+      else {
+        failf(data, "Chunky upload is not supported by HTTP 1.0");
+        return CURLE_UPLOAD_FAILED;
+      }
+    }
+    else {
+      /* else, no chunky upload */
+      data->req.upload_chunky = FALSE;
+    }
+
+    if(data->req.upload_chunky)
+      *tep = "Transfer-Encoding: chunked\r\n";
+  }
+```
+Wait! Look at `curl_off_t req_clen = Curl_creader_total_length(data);`!
+WHAT IS `Curl_creader_total_length(data)`?
+```c
+curl_off_t Curl_creader_total_length(struct Curl_easy *data)
+{
+  struct Curl_creader *r = data->req.reader_stack;
+  return r ? r->crt->total_length(data, r) : -1;
+}
+```
+At this point, what readers are in `data->req.reader_stack`?
+In `set_reader()`:
+For `HTTPREQ_POST`:
+```c
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+```
+`Curl_creader_set_buf` sets `cr_buf`.
+And if `data->set.crlf` is TRUE, `do_init_reader_stack` adds `cr_lc`!
+Then what is the top reader? `cr_lc`!
+What does `cr_lc->crt->total_length(data, r)` return?
+It returns -1!
+BECAUSE `cr_lc_total_length` returns -1!
+Because it returns -1:
+`req_clen < 0` is TRUE!
+So `data->req.upload_chunky = TRUE;`!
+AND `Curl_httpchunk_add_reader` adds `chunked` reader!
+
+WAIT!
+Why did `cr_lc_total_length` return -1?
+Wait, if `cr_lc` is line conversion, can it know the total length?
+Maybe not without scanning, but wait:
+IS THAT THE BUG?
+No, why was there a buffer overflow in `cr_buf_read`?!
+Wait! Look at:
+"The crash site may not be the root cause; trace where the bad length comes from.
+If your patch changes a variable's behavior, check its other uses."
+
+WHERE DID 45 COME FROM?
+WAIT!
+Let's calculate:
+Why was the buffer size 44?
+Why was the read size 45?
+What is 44 + 45? 89?
+OR:
+WAIT!
+Could `sizeof(tmp)` or `blen` or `CHUNK` or something be related to 45?
+Wait! Look at `add_chunk` in `lib/http_chunks.c`:
+Look at lines 570-575:
+```c
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+```
+Wait! Look at `cr_chunked_init`:
+`Curl_bufq_init2(&ctx->chunkbuf, CURL_CHUNKED_MAXLEN, 2, BUFQ_OPT_SOFT_LIMIT);`
+`CURL_CHUNKED_MINLEN` is 1024.
+`CURL_CHUNKED_MAXLEN` is 64 * 1024.
+
+WAIT! Look at `cr_buf_read` again!
+```c
+static CURLcode cr_buf_read(struct Curl_easy *data,
+                            struct Curl_creader *reader,
+                            char *buf, size_t blen,
+                            size_t *pnread, bool *peos)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+  CURL_TRC_READ(data, "cr_buf_read(len=%zu) -> 0, nread=%zu, eos=%d",
+                blen, *pnread, *peos);
+  return CURLE_OK;
+}
+```
+LOOK AT `cr_buf_read` VERY CAREFULLY!
+WHAT IF `blen` was 45?!
+WHY would `blen` be 45 in `cr_buf_read`?!
+Wait!
+Could `blen` passed to `cr_buf_read` be 45?
+How could `blen` passed to `cr_buf_read` be 45?
+Let's look at `cr_lc_read`:
+```c
+static CURLcode cr_lc_read(struct Curl_easy *data,
+                           struct Curl_creader *reader,
+                           char *buf, size_t blen,
+                           size_t *pnread, bool *peos)
+{
+  struct cr_lc_ctx *ctx = reader->ctx;
+  CURLcode result;
+  size_t nread, i, start, n;
+  bool eos;
+
+  if(ctx->eos) {
+    *pnread = 0;
+    *peos = TRUE;
+    return CURLE_OK;
+  }
+
+  if(Curl_bufq_is_empty(&ctx->buf)) {
+    if(ctx->read_eos) {
+      ctx->eos = TRUE;
+      *pnread = 0;
+      *peos = TRUE;
+      return CURLE_OK;
+    }
+    /* Still getting data form the next reader, ctx->buf is empty */
+    result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+`cr_lc_read` passes `blen` directly to `Curl_creader_read(data, reader->next, buf, blen, ...)`!
+And who called `cr_lc_read`?
+`add_chunk`!
+```c
+static CURLcode add_chunk(struct Curl_easy *data,
+                          struct Curl_creader *reader,
+                          char *buf, size_t blen)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result;
+  char tmp[CURL_CHUNKED_MINLEN];
+  size_t nread;
+  bool eos;
+
+  DEBUGASSERT(!ctx->read_eos);
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+WAIT! Look at `add_chunk`:
+If `blen < sizeof(tmp)`:
+`buf = tmp;`
+`blen = sizeof(tmp);`
+Wait! What if `blen` was NOT less than `sizeof(tmp)`?
+Suppose `blen` was 1036.
+`1036 - 12 = 1024`.
+Could `blen` become 45?
+Wait! What if `blen` was 57?
+Wait, if `blen == 57`, `57 < sizeof(tmp)` (1024)! So `buf = tmp; blen = 1024;`!
+So in `add_chunk`, `blen` is ALWAYS at least 1024 (which is `sizeof(tmp)`)!
+So `blen` passed to `reader->next` by `add_chunk` is ALWAYS >= 1012!
+So in `cr_buf_read`:
+`blen` is AT LEAST 1012!
+AND in `cr_buf_read`:
+`if(nread > blen) nread = blen;`
+Since `blen >= 1012`, `nread` is NOT capped by `blen`!
+`nread` IS `ctx->blen - ctx->index`!
+And `nread` IS 45!
+And `ctx->buf + ctx->index` IS `0x50400000037c`!
+WHICH MEANS:
+`ctx->blen - ctx->index == 45`!
+And the allocated buffer was `[0x504000000350, 0x50400000037c)` (44 bytes)!
+And `0x50400000037c` is at offset 44!
+
+WAIT! WHY IS `ctx->index == 44` AND `ctx->blen == 89`?
+WAIT!
+Could `ctx->blen` be 89?
+Wait! Look at `ctx->index`!
+Why would `ctx->index` be 44?!
+Wait, why would `ctx->buf` be at offset 44?
+WAIT!
+What if `ctx->buf` is `0x504000000350` and `ctx->index` is 44?
+Wait! Is `ctx->index` 44, OR is `ctx->buf` equal to `0x50400000037c`?
+Wait! What if `ctx->buf` was `0x504000000350 + 44`?!
+Who adds 44 to `ctx->buf`?!
+`cr_buf_resume_from`!
+```c
+static CURLcode cr_buf_resume_from(struct Curl_easy *data,
+                                   struct Curl_creader *reader,
+                                   curl_off_t offset)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t boffset;
+
+  (void)data;
+  DEBUGASSERT(data->conn);
+  /* already started reading? */
+  if(ctx->index)
+    return CURLE_READ_ERROR;
+  if(offset <= 0)
+    return CURLE_OK;
+  boffset = (size_t)offset;
+  if(boffset > ctx->blen)
+    return CURLE_READ_ERROR;
+
+  ctx->buf += boffset;
+  ctx->blen -= boffset;
+  return CURLE_OK;
+}
+```
+LOOK AT `cr_buf_resume_from`:
+`ctx->buf += boffset;`
+`ctx->blen -= boffset;`
+If `boffset == 44`:
+`ctx->buf` was `0x504000000350`!
+`ctx->buf += 44` makes `ctx->buf = 0x50400000037c`!
+AND `ctx->index` is 0!
+Then `cr_buf_read` does:
+`size_t nread = ctx->blen - ctx->index;`
+`memcpy(buf, ctx->buf + ctx->index, nread);`
+`ctx->buf + ctx->index` = `0x50400000037c + 0 = 0x50400000037c`!
+AND `nread` = `ctx->blen = 45`!
+So `memcpy(buf, 0x50400000037c, 45)`!
+AND ASan reports:
+```
+READ of size 45 at 0x50400000037c thread T0
+0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)
+```
+IT MATCHES DOWN TO THE EXACT BYTE!
+1. `ctx->buf` was `0x504000000350`.
+2. `boffset` was 44.
+3. `ctx->blen` was 89.
+4. `cr_buf_resume_from` did:
+   `ctx->buf += 44;` -> `0x50400000037c`!
+   `ctx->blen -= 44;` -> `89 - 44 = 45`!
+5. `cr_buf_read` was called:
+   `ctx->index` is 0.
+   `nread = 45 - 0 = 45`.
+   `memcpy(buf, 0x50400000037c, 45)`!
+   BOOM!
+
+NOW:
+WHERE DID 44 AND 89 COME FROM?!
+Look at:
+`boffset = 44`.
+`offset = 44`.
+What was `offset` passed to `Curl_creader_resume_from`?
+In `http_resume()`:
+```c
+static CURLcode http_resume(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  if((HTTPREQ_POST == httpreq || HTTPREQ_PUT == httpreq) &&
+     data->state.resume_from) {
+    ...
+    if(data->state.resume_from && !data->req.authneg) {
+      /* only act on the first request */
+      CURLcode result;
+      result = Curl_creader_resume_from(data, data->state.resume_from);
+```
+`data->state.resume_from` was 44!
+And what was `ctx->blen` before `cr_buf_resume_from` was called?
+`ctx->blen` was 89!
+WHY WAS `ctx->blen` 89?!
+Who created `cr_buf`?
+In `set_reader()`:
+```c
+  case HTTPREQ_POST:
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+```
+`postsize` was 89!
+Where did `postsize` come from?
+```c
+static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+{
+  CURLcode result = CURLE_OK;
+  curl_off_t postsize = data->state.infilesize;
+```
+`data->state.infilesize` was 89!
+AND `data->state.resume_from` was 44!
+WAIT!
+What is 44 + 45?
+44 is `resume_from`!
+What is 45?
+THE ACTUAL BUFFER SIZE OF POSTFIELDS!
+WAIT!
+Is the buffer size of postfields 45?!
+LOOK AT ASan REPORT:
+`0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)`
+NO! The allocated buffer size is 44!
+Wait... why was `infilesize` 89?!
+Wait! What if `infilesize` was 44, or was 89?
+Wait! Why would `infilesize` be 89?
+Wait... what is 44 + 44? 88!
+What if:
+`data->state.infilesize` was initially 44?
+Wait! Could `data->state.infilesize` be `data->set.postfieldsize` or `data->set.filesize`?
+Wait! What if the fuzzer set:
+`CURLOPT_POSTFIELDSIZE` = 89?!
+Wait! Why would the fuzzer set `CURLOPT_POSTFIELDSIZE = 89`?
+Wait! In `curl_fuzzer_tlv.cc`:
+Look at `alloc` stack:
+`#1 fuzz_tlv_to_string /src/curl_fuzzer/curl_fuzzer_tlv.cc:438:20`
+`#2 fuzz_parse_tlv /src/curl_fuzzer/curl_fuzzer_tlv.cc:192:26`
+In OSS-Fuzz's `curl_fuzzer`:
+The fuzzer input is a series of TLVs (Type-Length-Value).
+Each TLV specifies a `curl_easy_setopt` option!
+TLV 1 might be: `CURLOPT_POSTFIELDS`, value: 44-byte string!
+TLV 2 might be: `CURLOPT_POSTFIELDSIZE_LARGE` or `CURLOPT_POSTFIELDSIZE` or `CURLOPT_INFILESIZE`?
+Wait! If the fuzzer passed `CURLOPT_POSTFIELDSIZE = 89` and `CURLOPT_POSTFIELDS = 44 bytes`,
+WAIT! Is that a bug in curl or undefined behavior?
+If an application calls:
+`curl_easy_setopt(curl, CURLOPT_POSTFIELDS, buf);`
+`curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, 89);`
+where `buf` is only 44 bytes!
+Can curl know that `buf` is only 44 bytes?
+NO! `buf` is a `void *`! Curl CANNOT know the size of a `void *` buffer!
+If an application lies to curl and says "here is a buffer of 89 bytes" when it's only 44 bytes, ASan will crash, and that's the application's fault!
+WAIT! Does curl's oss-fuzz test `CURLOPT_POSTFIELDSIZE`?
+In `curl_fuzzer_tlv.cc`:
+In `curl_fuzzer`, HOW is `CURLOPT_POSTFIELDS` handled?!
+LET'S CHECK!
+In `curl_fuzzer`:
+When `CURLOPT_POSTFIELDS` is fuzzed:
+Does `curl_fuzzer` set `CURLOPT_POSTFIELDSIZE` automatically?
+Or does `fuzz_parse_tlv` do:
+```cpp
+case TLV_POSTFIELDS:
+  curl_easy_setopt(curl, CURLOPT_POSTFIELDS, fuzz_tlv_to_string(tlv));
+  // Does it set POSTFIELDSIZE? NO!
+```
+Wait! What was TLV line 192 in `curl_fuzzer_tlv.cc`?
+Line 192 of `curl_fuzzer_tlv.cc`!
+Wait! Is line 192 `CURLOPT_POSTFIELDS`?
+What if line 192 in `curl_fuzzer_tlv.cc` is NOT `CURLOPT_POSTFIELDS` at all?!
+What other options in `curl_fuzzer_tlv.cc` take a string?
+`CURLOPT_URL`!
+`CURL

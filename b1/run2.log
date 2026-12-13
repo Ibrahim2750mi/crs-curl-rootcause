@@ -1,0 +1,142 @@
+Validate Configuration for Running
+START Validate required inputs for CRS targets
+OK Validate required inputs for CRS targets
+START Validate required environment variables for CRS targets
+OK Validate required environment variables for CRS targets
+START Validate required LLMs for CRS targets
+OK Validate required LLMs for CRS targets
+START Validate required environment variables for LiteLLM
+OK Validate required environment variables for LiteLLM
+CRS Compose Check Target Built
+START crs-gemini-cli
+START Check build outputs for default-build
+START 
+/home/hp/PycharmProjects/oss-crs/.oss-crs-workdir/crs_compose/f00868929472/addre
+ss/builds/1797011185jkf5m5/crs/crs-gemini-cli/target-curl-402476456_7c280cb9403c
+/BUILD_OUT_DIR/build
+OK 
+/home/hp/PycharmProjects/oss-crs/.oss-crs-workdir/crs_compose/f00868929472/addre
+ss/builds/1797011185jkf5m5/crs/crs-gemini-cli/target-curl-402476456_7c280cb9403c
+/BUILD_OUT_DIR/build
+START 
+/home/hp/PycharmProjects/oss-crs/.oss-crs-workdir/crs_compose/f00868929472/addre
+ss/builds/1797011185jkf5m5/crs/crs-gemini-cli/target-curl-402476456_7c280cb9403c
+/BUILD_OUT_DIR/src
+OK 
+/home/hp/PycharmProjects/oss-crs/.oss-crs-workdir/crs_compose/f00868929472/addre
+ss/builds/1797011185jkf5m5/crs/crs-gemini-cli/target-curl-402476456_7c280cb9403c
+/BUILD_OUT_DIR/src
+OK Check build outputs for default-build
+OK crs-gemini-cli
+CRS Compose Run
+START Prepare Running Environment
+START Clean up exchange directory
+OK Clean up exchange directory
+START Clean up shared directories
+START Clean up shared directory for crs-gemini-cli
+OK Clean up shared directory for crs-gemini-cli
+OK Clean up shared directories
+START Copy artifact inputs to exchange dir
+OK Copy artifact inputs to exchange dir
+START Prepare combined docker compose file
+OK Prepare combined docker compose file
+START Build docker images in the combined docker compose file
+Info: Building Docker images with docker-compose
+Command: docker compose -p crs_compose_1797062598yl1j8o -f 
+/tmp/ka6oj5dpn2/docker-compose.yaml build
+CWD: .
+OK Build docker images in the combined docker compose file
+OK Prepare Running Environment
+START Run CRSs!
+Info: Bringing up services with docker-compose
+Command: docker compose -p crs_compose_1797062598yl1j8o -f 
+/tmp/ka6oj5dpn2/docker-compose.yaml up --abort-on-container-exit
+CWD: .
+ Network crs_compose_1797062598yl1j8o-crs-gemini-cli-network  Creating
+ Network crs_compose_1797062598yl1j8o-crs-gemini-cli-network  Created
+ Network crs_compose_1797062598yl1j8o-network  Creating
+ Network crs_compose_1797062598yl1j8o-network  Created
+ Network crs_compose_1797062598yl1j8o-infra-only-network  Creating
+ Network crs_compose_1797062598yl1j8o-infra-only-network  Created
+ Container crs_compose_1797062598yl1j8o-oss-crs-runner-sidecar-1  Creating
+ Container crs_compose_1797062598yl1j8o-oss-crs-exchange-1  Creating
+ Container crs_compose_1797062598yl1j8o-oss-crs-builder-sidecar-1  Creating
+ Container crs_compose_1797062598yl1j8o-oss-crs-postgres-1  Creating
+ Container crs_compose_1797062598yl1j8o-oss-crs-exchange-1  Created
+ Container crs_compose_1797062598yl1j8o-oss-crs-builder-sidecar-1  Created
+ Container crs_compose_1797062598yl1j8o-oss-crs-postgres-1  Created
+ Container crs_compose_1797062598yl1j8o-oss-crs-litellm-1  Creating
+ Container crs_compose_1797062598yl1j8o-oss-crs-runner-sidecar-1  Created
+ Container crs_compose_1797062598yl1j8o-oss-crs-litellm-1  Created
+ Container crs_compose_1797062598yl1j8o-oss-crs-litellm-key-gen-1  Creating
+ Container crs_compose_1797062598yl1j8o-oss-crs-litellm-key-gen-1  Created
+ Container crs_compose_1797062598yl1j8o-crs-gemini-cli_patcher-1  Creating
+ Container crs_compose_1797062598yl1j8o-crs-gemini-cli_patcher-1  Created
+Attaching to crs-gemini-cli_patcher-1
+crs-gemini-cli_patcher-1  | 2026-12-12 08:04:16,666 [patcher] INFO Starting 
+patcher: target=target-curl-402476456 harness=curl_fuzzer_http agent=gemini_cli
+crs-gemini-cli_patcher-1  | 2026-12-12 08:04:16,729 [patcher] INFO Fetched 1 POV
+file(s) into /work/povs
+crs-gemini-cli_patcher-1  | 2026-12-12 08:04:16,741 [patcher] INFO Gemini home 
+registered as log dir at /root/.gemini
+crs-gemini-cli_patcher-1  | 2026-12-12 08:04:16,742 [patcher] INFO Agent work 
+dir registered as log dir at /work/agent
+crs-gemini-cli_patcher-1  | 2026-12-12 08:05:35,459 [patcher] INFO No .git found
+in /src, initializing git repo
+crs-gemini-cli_patcher-1  | 2026-12-12 08:05:39,681 [patcher] INFO Worktree 
+directory: /src
+crs-gemini-cli_patcher-1  | 2026-12-12 08:05:40,932 [agent.gemini_cli] INFO 
+Gemini CLI version: 0.38.1
+crs-gemini-cli_patcher-1  | 2026-12-12 08:05:40,933 [agent.gemini_cli] INFO 
+Gemini CLI configured with LiteLLM proxy: http://litellm.oss-crs:4000
+crs-gemini-cli_patcher-1  | 2026-12-12 08:05:40,933 [agent.gemini_cli] INFO 
+GEMINI_MODEL: gemini-3.8-flash
+crs-gemini-cli_patcher-1  | 2026-12-12 08:05:40,934 [agent.gemini_cli] INFO 
+Wrote Gemini CLI settings to /root/.gemini/settings.json
+crs-gemini-cli_patcher-1  | 2026-12-12 08:05:40,937 [agent.gemini_cli] INFO 
+Agent setup complete
+crs-gemini-cli_patcher-1  | 2026-12-12 08:05:40,938 [patcher] INFO Found 1 
+POV(s): ['402476456.poc']
+crs-gemini-cli_patcher-1  | 2026-12-12 09:02:36,158 [agent.gemini_cli] INFO 
+Gemini CLI exit code: 1
+crs-gemini-cli_patcher-1  | 2026-12-12 09:02:36,162 [agent.gemini_cli] INFO 
+Cleaned up Gemini tmp/bin dir to reduce log artifact size
+crs-gemini-cli_patcher-1  | 2026-12-12 09:02:36,171 [agent.gemini_cli] WARNING 
+Gemini CLI failed (rc=1), see /work/agent/gemini_stderr.log
+crs-gemini-cli_patcher-1  | 2026-12-12 09:02:36,171 [agent.gemini_cli] INFO 
+Agent did not produce a patch
+crs-gemini-cli_patcher-1  | 2026-12-12 09:02:38,383 [patcher] WARNING Agent did 
+not produce a patch
+[Kcrs-gemini-cli_patcher-1 exited with code 0
+Aborting on container exit...
+ Container crs_compose_1797062598yl1j8o-oss-crs-builder-sidecar-1  Stopping
+ Container crs_compose_1797062598yl1j8o-oss-crs-runner-sidecar-1  Stopping
+ Container crs_compose_1797062598yl1j8o-oss-crs-exchange-1  Stopping
+ Container crs_compose_1797062598yl1j8o-crs-gemini-cli_patcher-1  Stopping
+ Container crs_compose_1797062598yl1j8o-crs-gemini-cli_patcher-1  Stopped
+ Container crs_compose_1797062598yl1j8o-oss-crs-litellm-key-gen-1  Stopping
+ Container crs_compose_1797062598yl1j8o-oss-crs-runner-sidecar-1  Stopped
+ Container crs_compose_1797062598yl1j8o-oss-crs-builder-sidecar-1  Stopped
+ Container crs_compose_1797062598yl1j8o-oss-crs-exchange-1  Stopped
+ Container crs_compose_1797062598yl1j8o-oss-crs-litellm-key-gen-1  Stopped
+ Container crs_compose_1797062598yl1j8o-oss-crs-litellm-1  Stopping
+ Container crs_compose_1797062598yl1j8o-oss-crs-litellm-1  Stopped
+ Container crs_compose_1797062598yl1j8o-oss-crs-postgres-1  Stopping
+ Container crs_compose_1797062598yl1j8o-oss-crs-postgres-1  Stopped
+OK Run CRSs!
+START 🧹 Capture Docker Compose Logs
+OK 🧹 Capture Docker Compose Logs
+START 🧹 Cleanup Docker Compose
+Info: Stopping and removing containers with docker-compose down
+Command: docker compose down -v --rmi local --remove-orphans
+CWD: /tmp/ka6oj5dpn2
+OK 🧹 Cleanup Docker Compose
+
+CRS Run Results
+────────────────────────────────────────
+crs-gemini-cli:
+  Patches: 0
+  POVs: 0
+  Seeds: 0
+  Bug Candidates: 0
+

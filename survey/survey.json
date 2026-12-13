@@ -1,0 +1,1049 @@
+[
+ {
+  "id": 42472402,
+  "type": "UNKNOWN READ",
+  "target": "curl_fuzzer_ftp",
+  "heap": false,
+  "crash": {
+   "func": "ftp_disconnect",
+   "file": "lib/ftp.c",
+   "line": 4073
+  },
+  "freed": null,
+  "fix_sha": "f3ce38739fa4",
+  "date": "2018-12-23",
+  "title": "disconnect: set conn->data for protocol disconnect",
+  "files": [
+   "lib/url.c"
+  ],
+  "funcs": [
+   "lib/url.c:Curl_disconnect"
+  ],
+  "crash_vs_fix": "different file",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 1,
+  "crash_stack_curl": [
+   "ftp_disconnect",
+   "Curl_disconnect",
+   "ConnectionExists",
+   "create_conn",
+   "Curl_connect",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42477423,
+  "type": "Negative-size-param",
+  "target": "curl_fuzzer_rtmp",
+  "heap": false,
+  "crash": null,
+  "freed": null,
+  "fix_sha": "65fda739ee35",
+  "date": "2019-08-24",
+  "title": "http: the 'closed' struct field is used by both ngh2 and ngh3",
+  "files": [
+   "lib/http.h",
+   "lib/vquic/ngtcp2.c"
+  ],
+  "funcs": [
+   "lib/vquic/ngtcp2.c:http_request"
+  ],
+  "crash_vs_fix": "no curl frame",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": null,
+  "crash_stack_curl": [],
+  "first_frames_raw": [
+   "__asan_memcpy /src/llvm/projects/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp",
+   "fuzz_tlv_to_string(tlv*) /src/curl_fuzzer/curl_fuzzer_tlv.cc",
+   "LLVMFuzzerTestOneInput /src/curl_fuzzer/curl_fuzzer.cc",
+   "main /src/llvm/projects/compiler-rt/lib/fuzzer/FuzzerMain.cpp"
+  ]
+ },
+ {
+  "id": 42477432,
+  "type": "Negative-size-param",
+  "target": "curl_fuzzer_smtp",
+  "heap": false,
+  "crash": null,
+  "freed": null,
+  "fix_sha": "65fda739ee35",
+  "date": "2019-08-24",
+  "title": "http: the 'closed' struct field is used by both ngh2 and ngh3",
+  "files": [
+   "lib/http.h",
+   "lib/vquic/ngtcp2.c"
+  ],
+  "funcs": [
+   "lib/vquic/ngtcp2.c:http_request"
+  ],
+  "crash_vs_fix": "no curl frame",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": null,
+  "crash_stack_curl": [],
+  "first_frames_raw": [
+   "__asan_memcpy /src/llvm/projects/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp",
+   "fuzz_tlv_to_string(tlv*) /src/curl_fuzzer/curl_fuzzer_tlv.cc",
+   "LLVMFuzzerTestOneInput /src/curl_fuzzer/curl_fuzzer.cc",
+   "main /src/llvm/projects/compiler-rt/lib/fuzzer/FuzzerMain.cpp"
+  ]
+ },
+ {
+  "id": 42477466,
+  "type": "Heap-buffer-overflow READ 1",
+  "target": "curl_fuzzer_smb",
+  "heap": true,
+  "crash": null,
+  "freed": null,
+  "fix_sha": "65fda739ee35",
+  "date": "2019-08-24",
+  "title": "http: the 'closed' struct field is used by both ngh2 and ngh3",
+  "files": [
+   "lib/http.h",
+   "lib/vquic/ngtcp2.c"
+  ],
+  "funcs": [
+   "lib/vquic/ngtcp2.c:http_request"
+  ],
+  "crash_vs_fix": "no curl frame",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": null,
+  "crash_stack_curl": [],
+  "first_frames_raw": [
+   "LLVMFuzzerTestOneInput /src/curl_fuzzer/curl_fuzzer.cc",
+   "main /src/llvm/projects/compiler-rt/lib/fuzzer/FuzzerMain.cpp"
+  ]
+ },
+ {
+  "id": 42478820,
+  "type": "Heap-use-after-free READ 6",
+  "target": "curl_fuzzer_http",
+  "heap": true,
+  "crash": {
+   "func": "seturl",
+   "file": "lib/urlapi.c",
+   "line": 930
+  },
+  "freed": {
+   "func": "seturl",
+   "file": "lib/urlapi.c",
+   "line": 887
+  },
+  "fix_sha": "02c6b984cb7a",
+  "date": "2019-10-03",
+  "title": "urlapi: fix use-after-free bug",
+  "files": [
+   "lib/urlapi.c"
+  ],
+  "funcs": [
+   "lib/urlapi.c:free_urlhandle",
+   "lib/urlapi.c:seturl"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": "same function",
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "seturl",
+   "parseurl",
+   "curl_url_set",
+   "Curl_follow",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42478821,
+  "type": "Heap-use-after-free READ 1",
+  "target": "curl_fuzzer_http",
+  "heap": true,
+  "crash": {
+   "func": "seturl",
+   "file": "lib/urlapi.c",
+   "line": 934
+  },
+  "freed": {
+   "func": "seturl",
+   "file": "lib/urlapi.c",
+   "line": 887
+  },
+  "fix_sha": "02c6b984cb7a",
+  "date": "2019-10-03",
+  "title": "urlapi: fix use-after-free bug",
+  "files": [
+   "lib/urlapi.c"
+  ],
+  "funcs": [
+   "lib/urlapi.c:free_urlhandle",
+   "lib/urlapi.c:seturl"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": "same function",
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "seturl",
+   "parseurl",
+   "curl_url_set",
+   "Curl_follow",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42483351,
+  "type": "UNKNOWN READ",
+  "target": "curl_fuzzer",
+  "heap": false,
+  "crash": {
+   "func": "http2_handle_stream_close",
+   "file": "lib/http2.c",
+   "line": 1429
+  },
+  "freed": null,
+  "fix_sha": "54a2b63c704c",
+  "date": "2020-05-06",
+  "title": "http2: simplify and clean up trailer handling",
+  "files": [
+   "lib/dynbuf.h",
+   "lib/http.h",
+   "lib/http2.c"
+  ],
+  "funcs": [
+   "lib/dynbuf.h:Curl_dyn_len",
+   "lib/http2.c:Curl_dyn_ptr",
+   "lib/http2.c:Curl_http2_done",
+   "lib/http2.c:Curl_http2_setup",
+   "lib/http2.c:http2_handle_stream_close",
+   "lib/http2.c:http2_stream_free",
+   "lib/http2.c:on_header"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "http2_handle_stream_close",
+   "http2_recv",
+   "Curl_read",
+   "readwrite_data",
+   "Curl_readwrite",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42484287,
+  "type": "Stack-buffer-overflow WRITE {*}",
+  "target": "curl_fuzzer_imap",
+  "heap": false,
+  "crash": {
+   "func": "Curl_pp_readresp",
+   "file": "lib/pingpong.c",
+   "line": 310
+  },
+  "freed": null,
+  "fix_sha": "8346c90b789e",
+  "date": "2020-05-31",
+  "title": "conncache: download buffer needs +1 size for trailing zero",
+  "files": [
+   "lib/conncache.c"
+  ],
+  "funcs": [
+   "lib/conncache.c:Curl_conncache_extract_oldest"
+  ],
+  "crash_vs_fix": "different file",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": null,
+  "crash_stack_curl": [
+   "Curl_pp_readresp",
+   "imap_statemach_act",
+   "Curl_pp_statemach",
+   "imap_block_statemach",
+   "imap_disconnect",
+   "Curl_disconnect",
+   "Curl_conncache_close_all_connections",
+   "curl_multi_cleanup"
+  ]
+ },
+ {
+  "id": 42484290,
+  "type": "Stack-buffer-overflow WRITE {*}",
+  "target": "curl_fuzzer_ftp",
+  "heap": false,
+  "crash": {
+   "func": "Curl_pp_readresp",
+   "file": "lib/pingpong.c",
+   "line": 310
+  },
+  "freed": null,
+  "fix_sha": "8346c90b789e",
+  "date": "2020-05-31",
+  "title": "conncache: download buffer needs +1 size for trailing zero",
+  "files": [
+   "lib/conncache.c"
+  ],
+  "funcs": [
+   "lib/conncache.c:Curl_conncache_extract_oldest"
+  ],
+  "crash_vs_fix": "different file",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": null,
+  "crash_stack_curl": [
+   "Curl_pp_readresp",
+   "ftp_readresp",
+   "ftp_statemach_act",
+   "Curl_pp_statemach",
+   "ftp_block_statemach",
+   "ftp_quit",
+   "ftp_disconnect",
+   "Curl_disconnect"
+  ]
+ },
+ {
+  "id": 42490798,
+  "type": "Negative-size-param",
+  "target": "curl_fuzzer",
+  "heap": false,
+  "crash": {
+   "func": "mqtt_publish",
+   "file": "lib/mqtt.c",
+   "line": 354
+  },
+  "freed": null,
+  "fix_sha": "debf23eead5a",
+  "date": "2020-12-17",
+  "title": "mqtt: handle POST/PUBLISH without a set POSTFIELDSIZE",
+  "files": [
+   "lib/mqtt.c"
+  ],
+  "funcs": [
+   "lib/mqtt.c:mqtt_publish"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "mqtt_publish",
+   "mqtt_doing",
+   "protocol_doing",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42496338,
+  "type": "UNKNOWN READ",
+  "target": "curl_fuzzer_pop3",
+  "heap": false,
+  "crash": {
+   "func": "ntlm_decode_type2_target",
+   "file": "lib/vauth/ntlm.c",
+   "line": 193
+  },
+  "freed": null,
+  "fix_sha": "3e820fbf25f3",
+  "date": "2021-04-27",
+  "title": "ntlm: precaution against super huge type2 offsets",
+  "files": [
+   "lib/vauth/ntlm.c"
+  ],
+  "funcs": [
+   "lib/vauth/ntlm.c:ntlm_decode_type2_target"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "ntlm_decode_type2_target",
+   "Curl_auth_decode_ntlm_type2_message",
+   "Curl_sasl_continue",
+   "pop3_state_auth_resp",
+   "pop3_statemachine",
+   "Curl_pp_statemach",
+   "pop3_multi_statemach",
+   "pop3_connect"
+  ]
+ },
+ {
+  "id": 42505099,
+  "type": "Heap-buffer-overflow READ 1",
+  "target": "curl_fuzzer_ftp",
+  "heap": true,
+  "crash": {
+   "func": "setcharset",
+   "file": "lib/curl_fnmatch.c",
+   "line": 135
+  },
+  "freed": null,
+  "fix_sha": "0b664ba96843",
+  "date": "2017-11-10",
+  "title": "wildcardmatch: fix heap buffer overflow in setcharset",
+  "files": [
+   "lib/curl_fnmatch.c"
+  ],
+  "funcs": [
+   "lib/curl_fnmatch.c:setcharset"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "setcharset",
+   "loop",
+   "loop",
+   "ftp_pl_insert_finfo",
+   "Curl_client_chop_write",
+   "readwrite_data",
+   "Curl_readwrite",
+   "multi_runsingle"
+  ]
+ },
+ {
+  "id": 42508326,
+  "type": "Heap-use-after-free READ 4",
+  "target": "curl_fuzzer_http",
+  "heap": true,
+  "crash": {
+   "func": "h2_session_send",
+   "file": "lib/http2.c",
+   "line": 1612
+  },
+  "freed": {
+   "func": "Curl_dyn_free",
+   "file": "lib/dynbuf.c",
+   "line": 58
+  },
+  "fix_sha": "2a1951519e78",
+  "date": "2022-02-09",
+  "title": "http2: fix the array copy to nghttp2_nv",
+  "files": [
+   "lib/http2.c"
+  ],
+  "funcs": [
+   "lib/http2.c:http2_send"
+  ],
+  "crash_vs_fix": "same file, other function",
+  "free_vs_fix": "different file",
+  "fix_depth_in_crash_stack": null,
+  "crash_stack_curl": [
+   "h2_session_send",
+   "h2_process_pending_input",
+   "http2_recv",
+   "Curl_read",
+   "readwrite_data",
+   "Curl_readwrite",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42508327,
+  "type": "Heap-use-after-free READ 3",
+  "target": "curl_fuzzer",
+  "heap": true,
+  "crash": {
+   "func": "h2_session_send",
+   "file": "lib/http2.c",
+   "line": 1612
+  },
+  "freed": {
+   "func": "Curl_dyn_free",
+   "file": "lib/dynbuf.c",
+   "line": 58
+  },
+  "fix_sha": "2a1951519e78",
+  "date": "2022-02-09",
+  "title": "http2: fix the array copy to nghttp2_nv",
+  "files": [
+   "lib/http2.c"
+  ],
+  "funcs": [
+   "lib/http2.c:http2_send"
+  ],
+  "crash_vs_fix": "same file, other function",
+  "free_vs_fix": "different file",
+  "fix_depth_in_crash_stack": null,
+  "crash_stack_curl": [
+   "h2_session_send",
+   "h2_process_pending_input",
+   "http2_recv",
+   "Curl_read",
+   "readwrite_data",
+   "Curl_readwrite",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42512028,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "target": "curl_fuzzer_imap",
+  "heap": true,
+  "crash": {
+   "func": "Curl_fillreadbuffer",
+   "file": "lib/transfer.c",
+   "line": 138
+  },
+  "freed": null,
+  "fix_sha": "b399b04902c4",
+  "date": "2017-12-22",
+  "title": "build: Fixed incorrect script termination from commit ad1dc10e61",
+  "files": [],
+  "funcs": [],
+  "crash_vs_fix": "different file",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": null,
+  "crash_stack_curl": [
+   "Curl_fillreadbuffer",
+   "readwrite_upload",
+   "Curl_readwrite",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42516706,
+  "type": "Heap-buffer-overflow READ 1",
+  "target": "curl_fuzzer_pop3",
+  "heap": true,
+  "crash": {
+   "func": "pop3_get_message",
+   "file": "lib/pop3.c",
+   "line": 256
+  },
+  "freed": null,
+  "fix_sha": "8dd4edeb90ab",
+  "date": "2018-01-13",
+  "title": "smtp/pop3/imap_get_message: decrease the data length too...",
+  "files": [
+   "lib/imap.c",
+   "lib/pop3.c",
+   "lib/smtp.c"
+  ],
+  "funcs": [
+   "lib/imap.c:Copyright",
+   "lib/imap.c:imap_get_message",
+   "lib/pop3.c:Copyright",
+   "lib/pop3.c:pop3_get_message",
+   "lib/smtp.c:Copyright",
+   "lib/smtp.c:smtp_get_message"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "pop3_get_message",
+   "Curl_sasl_continue",
+   "pop3_state_auth_resp",
+   "pop3_statemach_act",
+   "pop3_multi_statemach",
+   "Curl_protocol_connect",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42517205,
+  "type": "Heap-buffer-overflow READ 1",
+  "target": "curl_fuzzer_ftp",
+  "heap": true,
+  "crash": {
+   "func": "loop",
+   "file": "lib/curl_fnmatch.c",
+   "line": 326
+  },
+  "freed": null,
+  "fix_sha": "cb5accab9ee3",
+  "date": "2018-01-13",
+  "title": "ftp-wildcard: fix matching an empty string with \"*[^a]\"",
+  "files": [
+   "lib/curl_fnmatch.c"
+  ],
+  "funcs": [
+   "lib/curl_fnmatch.c:Copyright",
+   "lib/curl_fnmatch.c:loop"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "loop",
+   "loop",
+   "ftp_pl_insert_finfo",
+   "Curl_client_chop_write",
+   "readwrite_data",
+   "Curl_readwrite",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42518826,
+  "type": "Heap-buffer-overflow READ 1",
+  "target": "curl_fuzzer_fnmatch",
+  "heap": true,
+  "crash": {
+   "func": "loop",
+   "file": "lib/curl_fnmatch.c",
+   "line": 339
+  },
+  "freed": null,
+  "fix_sha": "cb5accab9ee3",
+  "date": "2018-01-13",
+  "title": "ftp-wildcard: fix matching an empty string with \"*[^a]\"",
+  "files": [
+   "lib/curl_fnmatch.c"
+  ],
+  "funcs": [
+   "lib/curl_fnmatch.c:Copyright",
+   "lib/curl_fnmatch.c:loop"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "loop"
+  ]
+ },
+ {
+  "id": 42519094,
+  "type": "Heap-buffer-overflow READ 1",
+  "target": "curl_fuzzer_fnmatch",
+  "heap": true,
+  "crash": {
+   "func": "loop",
+   "file": "lib/curl_fnmatch.c",
+   "line": 389
+  },
+  "freed": null,
+  "fix_sha": "cb5accab9ee3",
+  "date": "2018-01-13",
+  "title": "ftp-wildcard: fix matching an empty string with \"*[^a]\"",
+  "files": [
+   "lib/curl_fnmatch.c"
+  ],
+  "funcs": [
+   "lib/curl_fnmatch.c:Copyright",
+   "lib/curl_fnmatch.c:loop"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "loop",
+   "loop",
+   "loop"
+  ]
+ },
+ {
+  "id": 42522403,
+  "type": "Heap-buffer-overflow READ 1",
+  "target": "curl_fuzzer_rtsp",
+  "heap": true,
+  "crash": {
+   "func": "rtsp_rtp_readwrite",
+   "file": "lib/rtsp.c",
+   "line": 683
+  },
+  "freed": null,
+  "fix_sha": "f5e0f52dd3ba",
+  "date": "2023-03-17",
+  "title": "Revert \"rtsp: use dynbuf instead of custom reallocs\"",
+  "files": [
+   "lib/rtsp.c",
+   "lib/rtsp.h"
+  ],
+  "funcs": [
+   "lib/rtsp.c:rtsp_disconnect",
+   "lib/rtsp.c:rtsp_rtp_readwrite",
+   "lib/rtsp.c:rtsp_setup_connection",
+   "lib/rtsp.h:Curl_rtsp_parseheader"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "rtsp_rtp_readwrite",
+   "readwrite_data",
+   "Curl_readwrite",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42527642,
+  "type": "Heap-double-free",
+  "target": "curl_fuzzer_ws",
+  "heap": true,
+  "crash": {
+   "func": "curl_slist_free_all",
+   "file": "lib/slist.c",
+   "line": 142
+  },
+  "freed": {
+   "func": "Curl_output_aws_sigv4",
+   "file": "lib/http_aws_sigv4.c",
+   "line": 643
+  },
+  "fix_sha": "b8dabfb1e1ec",
+  "date": "2023-09-01",
+  "title": "awssiv4: avoid freeing the date pointer on error",
+  "files": [
+   "lib/http_aws_sigv4.c"
+  ],
+  "funcs": [
+   "lib/http_aws_sigv4.c:make_headers"
+  ],
+  "crash_vs_fix": "different file",
+  "free_vs_fix": "same file, other function",
+  "fix_depth_in_crash_stack": null,
+  "crash_stack_curl": [
+   "curl_slist_free_all"
+  ]
+ },
+ {
+  "id": 42527939,
+  "type": "Heap-buffer-overflow READ 1",
+  "target": "curl_fuzzer_http",
+  "heap": true,
+  "crash": {
+   "func": "canon_query",
+   "file": "lib/http_aws_sigv4.c",
+   "line": 426
+  },
+  "freed": null,
+  "fix_sha": "a1532a33b3eb",
+  "date": "2023-09-10",
+  "title": "aws_sigv4: the query canon code miscounted URL encoded input",
+  "files": [
+   "lib/http_aws_sigv4.c"
+  ],
+  "funcs": [
+   "lib/http_aws_sigv4.c:Curl_output_aws_sigv4",
+   "lib/http_aws_sigv4.c:canon_query"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "canon_query",
+   "Curl_output_aws_sigv4",
+   "output_auth_headers",
+   "Curl_http_output_auth",
+   "Curl_http",
+   "multi_do",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42530888,
+  "type": "Heap-buffer-overflow READ {*}",
+  "target": "curl_fuzzer_rtsp",
+  "heap": true,
+  "crash": {
+   "func": "rtsp_rtp_readwrite",
+   "file": "lib/rtsp.c",
+   "line": 716
+  },
+  "freed": null,
+  "fix_sha": "d52dc4760f6d",
+  "date": "2018-03-08",
+  "title": "readwrite: make sure excess reads don't go beyond buffer end",
+  "files": [
+   "lib/transfer.c"
+  ],
+  "funcs": [
+   "lib/transfer.c:readwrite_data"
+  ],
+  "crash_vs_fix": "different file",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 1,
+  "crash_stack_curl": [
+   "rtsp_rtp_readwrite",
+   "readwrite_data",
+   "Curl_readwrite",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42532203,
+  "type": "Heap-use-after-free READ 1",
+  "target": "curl_fuzzer",
+  "heap": true,
+  "crash": {
+   "func": "ftp_endofresp",
+   "file": "lib/ftp.c",
+   "line": 537
+  },
+  "freed": {
+   "func": "multi_done",
+   "file": "lib/multi.c",
+   "line": 787
+  },
+  "fix_sha": "c2d973627bab",
+  "date": "2024-01-21",
+  "title": "pingpong: stop using the download buffer",
+  "files": [
+   "lib/ftp.c",
+   "lib/imap.c",
+   "lib/pingpong.c",
+   "lib/pingpong.h",
+   "lib/pop3.c",
+   "lib/smtp.c"
+  ],
+  "funcs": [
+   "lib/ftp.c:Curl_GetFTPResponse",
+   "lib/ftp.c:ReceivedServerConnect",
+   "lib/ftp.c:ftp_connect",
+   "lib/ftp.c:ftp_readresp",
+   "lib/ftp.c:ftp_state_get_resp",
+   "lib/ftp.c:ftp_state_mdtm_resp",
+   "lib/ftp.c:ftp_state_pasv_resp",
+   "lib/ftp.c:ftp_state_size_resp",
+   "lib/ftp.c:ftp_statemachine",
+   "lib/imap.c:imap_connect",
+   "lib/imap.c:imap_endofresp",
+   "lib/imap.c:imap_state_capability_resp",
+   "lib/imap.c:imap_state_fetch_resp",
+   "lib/imap.c:imap_state_listsearch_resp",
+   "lib/imap.c:imap_state_select_resp",
+   "lib/imap.c:imap_state_starttls_resp",
+   "lib/pingpong.c:Curl_debug",
+   "lib/pingpong.c:Curl_pp_flushsend",
+   "lib/pingpong.c:Curl_pp_init",
+   "lib/pingpong.c:Curl_pp_readresp",
+   "lib/pingpong.c:Curl_pp_sendf",
+   "lib/pingpong.c:Curl_pp_setup",
+   "lib/pingpong.c:Curl_pp_statemach",
+   "lib/pingpong.c:Curl_pp_vsendf",
+   "lib/pingpong.c:DEBUGASSERT",
+   "lib/pingpong.c:DEBUGF",
+   "lib/pingpong.c:infof",
+   "lib/pingpong.c:outside",
+   "lib/pingpong.c:pingpong_read",
+   "lib/pingpong.h:Curl_pp_statemach",
+   "lib/pop3.c:pop3_connect",
+   "lib/pop3.c:pop3_endofresp",
+   "lib/pop3.c:pop3_state_capa_resp",
+   "lib/pop3.c:pop3_state_command_resp",
+   "lib/pop3.c:pop3_state_servergreet_resp",
+   "lib/pop3.c:pop3_state_starttls_resp",
+   "lib/smtp.c:smtp_connect",
+   "lib/smtp.c:smtp_endofresp",
+   "lib/smtp.c:smtp_perform",
+   "lib/smtp.c:smtp_state_command_resp",
+   "lib/smtp.c:smtp_state_ehlo_resp",
+   "lib/smtp.c:smtp_state_starttls_resp"
+  ],
+  "crash_vs_fix": "same file, other function",
+  "free_vs_fix": "different file",
+  "fix_depth_in_crash_stack": 1,
+  "crash_stack_curl": [
+   "ftp_endofresp",
+   "Curl_pp_readresp",
+   "ftp_readresp",
+   "Curl_GetFTPResponse",
+   "ftp_done",
+   "multi_done",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42537800,
+  "type": "Heap-buffer-overflow READ 1",
+  "target": "curl_fuzzer_rtsp",
+  "heap": true,
+  "crash": {
+   "func": "rtsp_rtp_readwrite",
+   "file": "lib/rtsp.c",
+   "line": 704
+  },
+  "freed": null,
+  "fix_sha": "8c7b3737d29e",
+  "date": "2018-03-24",
+  "title": "http: restore buffer pointer when bad response-line is parsed",
+  "files": [
+   "lib/http.c"
+  ],
+  "funcs": [
+   "lib/http.c:Curl_http_readwrite_headers"
+  ],
+  "crash_vs_fix": "different file",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": null,
+  "crash_stack_curl": [
+   "rtsp_rtp_readwrite",
+   "readwrite_data",
+   "Curl_readwrite",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42539525,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "target": "curl_fuzzer_http",
+  "heap": true,
+  "crash": {
+   "func": "addbyter",
+   "file": "lib/mprintf.c",
+   "line": 988
+  },
+  "freed": null,
+  "fix_sha": "3c630f9b0af0",
+  "date": "2018-04-25",
+  "title": "strcpy_url: only %-encode values >= 0x80",
+  "files": [
+   "lib/transfer.c"
+  ],
+  "funcs": [
+   "lib/transfer.c:strcpy_url"
+  ],
+  "crash_vs_fix": "different file",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 4,
+  "crash_stack_curl": [
+   "addbyter",
+   "dprintf_formatf",
+   "curl_mvsnprintf",
+   "curl_msnprintf",
+   "strcpy_url",
+   "Curl_follow",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42539527,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "target": "curl_fuzzer_rtsp",
+  "heap": true,
+  "crash": {
+   "func": "strcpy_url",
+   "file": "lib/transfer.c",
+   "line": 1527
+  },
+  "freed": null,
+  "fix_sha": "3c630f9b0af0",
+  "date": "2018-04-25",
+  "title": "strcpy_url: only %-encode values >= 0x80",
+  "files": [
+   "lib/transfer.c"
+  ],
+  "funcs": [
+   "lib/transfer.c:strcpy_url"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "strcpy_url",
+   "Curl_follow",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42539533,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "target": "curl_fuzzer",
+  "heap": true,
+  "crash": {
+   "func": "strcpy_url",
+   "file": "lib/transfer.c",
+   "line": 1540
+  },
+  "freed": null,
+  "fix_sha": "3c630f9b0af0",
+  "date": "2018-04-25",
+  "title": "strcpy_url: only %-encode values >= 0x80",
+  "files": [
+   "lib/transfer.c"
+  ],
+  "funcs": [
+   "lib/transfer.c:strcpy_url"
+  ],
+  "crash_vs_fix": "same function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 0,
+  "crash_stack_curl": [
+   "strcpy_url",
+   "concat_url",
+   "Curl_follow",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 42539540,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "target": "curl_fuzzer_rtsp",
+  "heap": true,
+  "crash": {
+   "func": "curl_mvsnprintf",
+   "file": "lib/mprintf.c",
+   "line": 1013
+  },
+  "freed": null,
+  "fix_sha": "3c630f9b0af0",
+  "date": "2018-04-25",
+  "title": "strcpy_url: only %-encode values >= 0x80",
+  "files": [
+   "lib/transfer.c"
+  ],
+  "funcs": [
+   "lib/transfer.c:strcpy_url"
+  ],
+  "crash_vs_fix": "different file",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 2,
+  "crash_stack_curl": [
+   "curl_mvsnprintf",
+   "curl_msnprintf",
+   "strcpy_url",
+   "concat_url",
+   "Curl_follow",
+   "multi_runsingle",
+   "curl_multi_perform"
+  ]
+ },
+ {
+  "id": 402476456,
+  "type": "Heap-buffer-overflow READ {*}",
+  "target": "curl_fuzzer_http",
+  "heap": true,
+  "crash": {
+   "func": "cr_buf_read",
+   "file": "lib/sendf.c",
+   "line": 1298
+  },
+  "freed": null,
+  "fix_sha": "3c9a1d3fcf14",
+  "date": "2025-03-12",
+  "title": "sendf: client reader line conversion: do not change data->state.infilesize",
+  "files": [
+   "lib/ftp.c",
+   "lib/sendf.c"
+  ],
+  "funcs": [
+   "lib/ftp.c:ftp_done",
+   "lib/sendf.c:cr_buf_needs_rewind",
+   "lib/sendf.c:cr_buf_rewind",
+   "lib/sendf.c:cr_lc_read"
+  ],
+  "crash_vs_fix": "same file, other function",
+  "free_vs_fix": null,
+  "fix_depth_in_crash_stack": 2,
+  "crash_stack_curl": [
+   "cr_buf_read",
+   "Curl_creader_read",
+   "cr_lc_read",
+   "add_chunk",
+   "cr_chunked_read",
+   "Curl_creader_read",
+   "Curl_client_read",
+   "add_from_client"
+  ]
+ }
+]

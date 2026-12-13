@@ -1,0 +1,15 @@
+You are given an AddressSanitizer crash report from fuzzing curl, and the full source of the curl files that appear in the crash stack trace.
+
+Fix the bug in curl's source code.
+
+Keep in mind:
+- The crash site may not be the root cause; trace where the bad length comes from.
+- If your patch changes a variable's behavior, check its other uses.
+
+Output your fix as a single unified diff (git diff format) against the files below, with paths relative to the curl repository root (for example: a/lib/sendf.c and b/lib/sendf.c). Put the diff in one ```diff code block.
+
+<crash_report>
+{crash_report}
+</crash_report>
+
+{source_files}

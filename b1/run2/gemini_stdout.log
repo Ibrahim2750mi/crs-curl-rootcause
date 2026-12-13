@@ -1,0 +1,92 @@
+I will reproduce the crash with the provided POV input and download the clean source code.
+I will read the crash report from the reproduction run.
+I will display the crash log from the POV reproduction.
+I will inspect `sendf.c` around `cr_buf_read` and `cr_lc_read`.
+I will search for `cr_buf` in `sendf.c`.
+I will read `sendf.c` around `Curl_creader_set_buf` / `cr_buf`.
+I will search for `Curl_creader_set_buf` across the codebase.
+I will read `curl/lib/http.c` around line 2172.
+I will read `curl/lib/http.c` from line 2100 to 2150.
+I will read `sendf.c` around line 1003 (`cr_lc_read`).
+I will read `curl_fuzzer/curl_fuzzer_tlv.cc` around line 192.
+I will grep for POSTFIELD in `curl_fuzzer/curl_fuzzer_tlv.cc`.
+I will search for `CURLOPT_POSTFIELDS` in `curl/lib/setopt.c`.
+I will read `curl/lib/setopt.c` around line 1748.
+I will search for `postfieldsize` in `curl/lib`.
+I will read `curl/lib/transfer.c` around line 588.
+I will read `curl/lib/http_chunks.c` around lines 570-630.
+I will read `sendf.c` lines 975 to 1060.
+I will search for `cr_lc` in `curl/lib/sendf.c`.
+I will read `sendf.c` lines 1110 to 1135.
+I will read `fuzz_tlv_to_string` in `curl_fuzzer/curl_fuzzer_tlv.cc`.
+I will inspect the POV file contents with a quick python script.
+I will search for `TLV_TYPE_` in `curl_fuzzer`.
+I will check how `fuzz_parse_tlv` works.
+I will read `curl_fuzzer.cc` lines 50-100.
+I will grep for `fuzz_get_first_tlv`.
+I will read `curl_fuzzer_tlv.cc` lines 25 to 80.
+I will search for `TLV_RAW` in `curl_fuzzer`.
+I will read `curl_fuzzer.h` lines 315-330.
+I will parse the POV file using the correct TLV_RAW structure.
+I will search for `cr_lc_add` across the codebase.
+I will search for `Curl_creader_add` in `curl/lib/sendf.c`.
+I will search for `cr_chunked` in `curl/lib`.
+I will search for `http_chunked` in `curl/lib`.
+I will read the end of `curl/lib/http_chunks.c`.
+I will search for `Curl_httpchunk_add_reader` in `curl/lib`.
+I will search for curl_fuzzer binaries.
+I will run gdb to inspect the crash state with the POV input.
+I will check if lldb or python can be used.
+I will check recent git commits in clean-src to see context around client readers.
+I will check git log for sendf.c and http_chunks.c.
+I will inspect commit 9e5b11c65.
+I will search git history for creader commits.
+I will view commit 14bcea074.
+I will inspect `Curl_follow` in `curl/lib/transfer.c`.
+I will search for `Curl_follow` in `curl/lib`.
+I will search for `CURL_REDIR_POST_` in `curl/lib`.
+I will read `curl/lib/http.c` around line 1380.
+I will read `curl/lib/http.c` lines 1350 to 1380.
+I will read lines 1320-1350 of `curl/lib/http.c`.
+I will search for `Curl_req_soft_reset` in `curl/lib`.
+I will read `curl/lib/request.c` lines 48-94.
+I will search for `rewind_read` and `Curl_creader_set_rewind` in `curl/lib`.
+I will read `http.c` around line 469 and line 1170.
+I will read `http.c` around line 1170.
+I will run the fuzzer binary directly with ASAN_OPTIONS.
+I will search for CRLF in curl_fuzzer_tlv.cc.
+I will search for 209 in curl_fuzzer.
+I will grep for `CURLOPT_TRANSFERTEXT` in `curl/lib/setopt.c`.
+I will search for prefer_ascii across the curl codebase.
+I will read lines 1110 to 1130 in `curl/lib/sendf.c`.
+I will view commits eeb7c1280 and 7eda757d9.
+I will view commit 7eda757d9.
+I will read `curl/lib/http.c` around line 2040.
+I will check git history of do_init_reader_stack.
+I will search for prefer_ascii and infilesize in transfer.c in commit 9369c30cd~1.
+I will read transfer.c in commit 9369c30cd~1 around prefer_ascii.
+I will inspect lines 715-770 of old transfer.c.
+I will read the documentation for CURLOPT_TRANSFERTEXT.
+I will read docs/libcurl/opts/CURLOPT_TRANSFERTEXT.md.
+I will read docs/libcurl/opts/CURLOPT_CRLF.md.
+I will search for TRANSFERTEXT and HTTP in docs and tests.
+I will read lib549.c.
+I will grep for infilesize in lib/ftp.c.
+I will search for state.infilesize in curl/lib.
+I will search for PROTO_FAMILY_FTP in curl/lib.
+I will check git history of set_reader in http.c.
+I will check http.c before commit 14bcea074.
+I will check how http->postsize was set in 14bcea074~1.
+I will read lines 1070 to 1130 in curl/lib/sendf.c.
+I will search for protocol in sendf.c.
+I will search for conn->handler in sendf.c.
+I will search for PROTO_FAMILY_FTP in the codebase to see how it's usually written.
+I will check the git commits that introduced or modified cr_lc.
+I will read lines 2140 to 2185 of curl/lib/http.c.
+I will check git status in clean-src.
+I will inspect lines 1030-1045 and 1115-1135 in clean-src/lib/sendf.c.
+I will inspect lines 1115-1135 in clean-src/lib/sendf.c.
+I will inspect lines 2160-2185 in clean-src/lib/http.c.
+I will apply the fix in clean-src.
+I will check the git diff in clean-src.
+I will generate the patch diff and run `libCRS apply-patch-build`.

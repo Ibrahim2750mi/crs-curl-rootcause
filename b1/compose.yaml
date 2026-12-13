@@ -1,0 +1,25 @@
+# B1: OSS-CRS's own patching agent (crs-gemini-cli, local copy + 2 generic lines) on ARVO 402476456.
+# Sized for an 8-CPU host with a ~7 GB Docker Desktop VM.
+run_env: local
+docker_registry: local
+
+oss_crs_infra:
+  cpuset: "0-1"
+  memory: "2G"
+
+crs-gemini-cli:
+  source:
+    local_path: /home/hp/PycharmProjects/oss-crs/mentorship/b1/crs-gemini-cli
+  cpuset: "2-5"
+  memory: "4G"
+  llm_budget: 5                 # USD cap enforced by the LiteLLM proxy
+  additional_env:
+    CRS_AGENT: gemini_cli
+    GEMINI_MODEL: gemini-3.8-flash
+    AGENT_TIMEOUT: "3600"       # hard stop after 1 hour
+
+llm_config:
+  litellm:
+    mode: internal
+    internal:
+      config_path: /home/hp/PycharmProjects/oss-crs/mentorship/b1/litellm-config.yaml

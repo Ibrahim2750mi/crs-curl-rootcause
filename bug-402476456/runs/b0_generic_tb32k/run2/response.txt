@@ -1,0 +1,146 @@
+000350, 0x50400000037c)`
+Size of the region = 0x50400000037c - 0x504000000350 = 44 bytes.
+AND the read was:
+READ of size 45 at 0x50400000037c!
+WAIT!
+WHY IS THE READ OF SIZE 45?!
+AND WHY IS IT AT 0x50400000037c?!
+Wait... what if the buffer was SUPPOSED to be 44 + 45 = 89 bytes?
+No, why 45?
+Wait! Look at the shadow bytes around 0x50400000037c:
+```
+Shadow bytes around the buggy address:
+  0x504000000080: fa fa 00 00 00 00 00 00 fa fa 00 00 00 00 00 00
+  0x504000000100: fa fa 00 00 00 00 00 00 fa fa 00 00 00 00 00 00
+  0x504000000180: fa fa 00 00 00 00 00 00 fa fa 00 00 00 00 00 fa
+  0x504000000200: fa fa 00 00 00 00 00 fa fa fa 00 00 00 00 00 00
+  0x504000000280: fa fa 00 00 00 00 00 00 fa fa fd fd fd fd fd fa
+=>0x504000000300: fa fa fd fd fd fd fd fd fa fa 00 00 00 00 00[04]
+  0x504000000380: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x504000000400: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x504000000480: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fd
+  0x504000000500: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+  0x504000000580: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fd
+```
+Look at 0x504000000350:
+It is an allocated region of 44 bytes.
+AND RIGHT BEFORE IT:
+`fa fa fd fd fd fd fd fd fa fa`
+`fd` is a FREED region!
+AND RIGHT AFTER IT:
+`fa fa fd fd fd fd fd fd fa fa`
+`fd` is a FREED region!
+
+Wait!
+Look at the crash report again:
+```
+#1 0x5616d3d75cb3 in cr_buf_read /src/curl/lib/sendf.c:1298:5
+#2 0x5616d3d74fdd in Curl_creader_read /src/curl/lib/sendf.c:542:10
+#3 0x5616d3d74fdd in cr_lc_read /src/curl/lib/sendf.c:1003:14
+#4 0x5616d3e97bff in add_chunk /src/curl/lib/http_chunks.c:577:12
+#5 0x5616d3e97bff in cr_chunked_read /src/curl/lib/http_chunks.c:623:16
+#6 0x5616d3d70403 in Curl_creader_read /src/curl/lib/sendf.c:542:10
+#7 0x5616d3d70403 in Curl_client_read /src/curl/lib/sendf.c:1204:12
+#8 0x5616d3d69225 in add_from_client /src/curl/lib/request.c:359:10
+#9 0x5616d3ddad21 in chunk_slurpn /src/curl/lib/bufq.c:121:11
+#10 0x5616d3ddad21 in Curl_bufq_sipn /src/curl/lib/bufq.c:661:11
+#11 0x5616d3d68276 in Curl_req_send_more /src/curl/lib/request.c:450:21
+#12 0x5616d3d68276 in Curl_req_send /src/curl/lib/request.c:414:12
+#13 0x5616d3e5eb07 in Curl_http /src/curl/lib/http.c:2888:16
+```
+Look at:
+`cr_buf_read /src/curl/lib/sendf.c:1298:5`
+Line 1298 is:
+```c
+    memcpy(buf, ctx->buf + ctx->index, nread);
+```
+Look at `cr_buf_read` again:
+```c
+static CURLcode cr_buf_read(struct Curl_easy *data,
+                            struct Curl_creader *reader,
+                            char *buf, size_t blen,
+                            size_t *pnread, bool *peos)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+  CURL_TRC_READ(data, "cr_buf_read(len=%zu) -> 0, nread=%zu, eos=%d",
+                blen, *pnread, *peos);
+  return CURLE_OK;
+}
+```
+In `cr_buf_read`:
+`size_t nread = ctx->blen - ctx->index;`
+If `!nread || !ctx->buf`, it returns with `*pnread = 0; *peos = TRUE;`.
+Else:
+`if(nread > blen) nread = blen;`
+`memcpy(buf, ctx->buf + ctx->index, nread);`
+
+Now look at the numbers:
+ASan says:
+`memcpy` read 45 bytes (`nread == 45`).
+The address being read is `0x50400000037c`.
+So `ctx->buf + ctx->index == 0x50400000037c`.
+And `ctx->buf` was allocated as 44 bytes at `0x504000000350`.
+
+WAIT!
+Could `ctx->buf` have been allocated as 44 bytes,
+AND `ctx->blen` was 44 + 45 = 89?
+WHY WOULD `ctx->blen` BE 89?!
+Wait! What if `ctx->buf` was NOT 44 bytes?
+Wait, ASan says:
+`0x50400000037c is located 0 bytes after 44-byte region [0x504000000350,0x50400000037c)`
+`allocated by thread T0 here:`
+`#0 malloc`
+`#1 fuzz_tlv_to_string`
+`#2 fuzz_parse_tlv`
+`#3 LLVMFuzzerTestOneInput`
+So the buffer WAS 44 bytes!
+
+Now, WHY did curl pass `blen = 89` to `Curl_creader_set_buf`?
+OR why was `data->state.infilesize` 89?
+Wait! Could `data->state.infilesize` be 89?
+HOW COULD `data->state.infilesize` BE 89?!
+Let's think!
+Where in curl is `data->state.infilesize` set?
+Let's check ALL places in curl where `data->state.infilesize` is assigned!
+In the files we have:
+1) `lib/http.c` line 1845:
+`data->state.infilesize = Curl_creader_total_length(data);`
+2) `lib/http.c` line 1897:
+`data->state.infilesize = 0;`
+3) `lib/sendf.c` line 1029:
+`data->state.infilesize++;`
+
+WAIT!
+WHAT ABOUT OUTSIDE THE FILES WE HAVE?
+Could `data->state.infilesize` be set in `lib/transfer.c` or `lib/setopt.c`?
+In `lib/setopt.c`:
+`data->set.filesize` or `data->set.postfieldsize` is set by the options.
+Wait! Could the fuzzer input specify `CURLOPT_POSTFIELDSIZE` = 89?!
+WAIT!
+Could the fuzzer input specify:
+`CURLOPT_POSTFIELDS` = (44 bytes string)
+`CURLOPT_POSTFIELDSIZE` = 89?
+WAIT A MINUTE!
+WHAT IF THE FUZZER DID NOT SET `CURLOPT_POSTFIELDSIZE` TO 89?!
+WHAT IF THE NUMBER 89 DOES NOT APPEAR IN THE FUZZER INPUT AT ALL?!
+Wait, why did I say 89?
+Look:
+Why would `ctx->buf + ctx->index` be `0x50400000037c`?
+Wait! What if `ctx->buf` is `0x50400000037c` and `ctx->index` is 0?
+Why would `ctx->buf` be `0x50400000037c`?
+Wait! Could `ctx->buf` be `0x5040

@@ -1,0 +1,15 @@
+{
+  "crs": {
+    "crs-gemini-cli": {
+      "completion_tokens": 51115,
+      "credits_used": 1.585337,
+      "prompt_tokens": 6701005
+    }
+  },
+  "totals": {
+    "completion_tokens": 51115,
+    "credits_used": 1.585337,
+    "prompt_tokens": 6701005
+  },
+  "updated_at": 1797066160
+}

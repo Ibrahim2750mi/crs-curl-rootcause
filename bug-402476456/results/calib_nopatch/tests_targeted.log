@@ -1,0 +1,42 @@
+Using curl: ../src/curl
+********* System characteristics ******** 
+* curl 8.13.0-DEV (x86_64-pc-linux-gnu) 
+* libcurl/8.13.0-DEV OpenSSL/3.4.1 zlib/1.4 nghttp2/1.65.0
+* Protocols: dict file ftp ftps gopher gophers http https imap imaps ipfs ipns mqtt pop3 pop3s rtsp smb smbs smtp smtps telnet tftp ws wss
+* Features: alt-svc AsynchDNS Debug HSTS HTTP2 HTTPS-proxy IPv6 Largefile libz NTLM SSL threadsafe TLS-SRP TrackMemory UnixSockets
+* Disabled: 
+* Host: 72319602751b
+* System: Linux 72319602751b 6.10.14-linuxkit #1 SMP PREEMPT_DYNAMIC Tue Apr 15 16:05:22 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+* OS: linux
+* Perl: v5.30.0 (/usr/bin/perl)
+* diff: available
+* Args: -a -p 128 475 476 941
+*
+*** DISABLES TrackMemory (memory tracking) when using threaded resolver
+*
+* Env: 
+* Seed: 225056
+* buildinfo.configure.tool: configure
+* buildinfo.configure.args:  '--prefix=/src/curl_install' '--disable-shared' '--enable-debug' '--enable-maintainer-mode' '--disable-symbol-hiding' '--enable-ipv6' '--enable-websockets' '--without-libpsl' '--with-random=/dev/null' '--with-ssl=/src/curl_install' '--with-nghttp2=/src/curl_install' 'CC=clang' 'CFLAGS=-O1   -fno-omit-frame-pointer   -gline-tables-only   -Wno-error=enum-constexpr-conversion   -Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   -Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   -Wno-error=implicit-int   -Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION -fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link'
+* buildinfo.host: x86_64-pc-linux-gnu
+* buildinfo.host.cpu: x86_64
+* buildinfo.host.os: linux-gnu
+* buildinfo.target: x86_64-pc-linux-gnu
+* buildinfo.target.cpu: x86_64
+* buildinfo.target.os: linux-gnu
+* buildinfo.target.flags: UNIX UNIX
+* buildinfo.compiler: CLANG
+* buildinfo.compiler.version: 18.1
+* buildinfo.sysroot: 
+* Servers: HTTP-IPv6 HTTP-unix FTP-IPv6 
+***************************************** 
+test 0128...[FTP upload with --crlf]
+--p-u--e--- OK (1   out of 4  , remaining: 00:03, took 1.211s, duration: 00:01)
+test 0475...[FTP PASV upload ASCII file]
+--p-u--e--- OK (2   out of 4  , remaining: 00:01, took 0.278s, duration: 00:01)
+test 0476...[FTP PASV upload ASCII file already using CRLF]
+--p-u--e--- OK (3   out of 4  , remaining: 00:00, took 0.287s, duration: 00:01)
+test 0941...[SMTP with --crlf]
+--p-u--e--- OK (4   out of 4  , remaining: 00:00, took 1.176s, duration: 00:02)
+TESTDONE: 4 tests were considered during 3 seconds.
+TESTDONE: 4 tests out of 4 reported OK: 100%

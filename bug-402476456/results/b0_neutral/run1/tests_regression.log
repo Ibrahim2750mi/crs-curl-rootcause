@@ -1,0 +1,635 @@
+Using curl: ../src/curl
+********* System characteristics ******** 
+* curl 8.13.0-DEV (x86_64-pc-linux-gnu) 
+* libcurl/8.13.0-DEV OpenSSL/3.4.1 zlib/1.4 nghttp2/1.65.0
+* Protocols: dict file ftp ftps gopher gophers http https imap imaps ipfs ipns mqtt pop3 pop3s rtsp smb smbs smtp smtps telnet tftp ws wss
+* Features: alt-svc AsynchDNS Debug HSTS HTTP2 HTTPS-proxy IPv6 Largefile libz NTLM SSL threadsafe TLS-SRP TrackMemory UnixSockets
+* Disabled: 
+* Host: 84940a26388b
+* System: Linux 84940a26388b 6.10.14-linuxkit #1 SMP PREEMPT_DYNAMIC Tue Apr 15 16:05:22 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+* OS: linux
+* Perl: v5.30.0 (/usr/bin/perl)
+* diff: available
+* Args: -a -p 1 to 300
+*
+*** DISABLES TrackMemory (memory tracking) when using threaded resolver
+*
+* Env: 
+* Seed: 225056
+* buildinfo.configure.tool: configure
+* buildinfo.configure.args:  '--prefix=/src/curl_install' '--disable-shared' '--enable-debug' '--enable-maintainer-mode' '--disable-symbol-hiding' '--enable-ipv6' '--enable-websockets' '--without-libpsl' '--with-random=/dev/null' '--with-ssl=/src/curl_install' '--with-nghttp2=/src/curl_install' 'CC=clang' 'CFLAGS=-O1   -fno-omit-frame-pointer   -gline-tables-only   -Wno-error=enum-constexpr-conversion   -Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   -Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   -Wno-error=implicit-int   -Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION -fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link'
+* buildinfo.host: x86_64-pc-linux-gnu
+* buildinfo.host.cpu: x86_64
+* buildinfo.host.os: linux-gnu
+* buildinfo.target: x86_64-pc-linux-gnu
+* buildinfo.target.cpu: x86_64
+* buildinfo.target.os: linux-gnu
+* buildinfo.target.flags: UNIX UNIX
+* buildinfo.compiler: CLANG
+* buildinfo.compiler.version: 18.1
+* buildinfo.sysroot: 
+* Servers: HTTP-IPv6 HTTP-unix FTP-IPv6 
+***************************************** 
+test 0096 SKIPPED: curl lacks TrackMemory support
+test 0165 SKIPPED: curl lacks IDN support
+test 0001...[HTTP GET]
+--pd---e--- OK (1   out of 298, remaining: 05:25, took 1.068s, duration: 00:01)
+test 0002...[HTTP GET with user and password]
+--pd---e--- OK (2   out of 298, remaining: 02:59, took 0.116s, duration: 00:01)
+test 0003...[HTTP POST with auth and contents but with content-length set to 0]
+--pd---e--- OK (3   out of 298, remaining: 02:06, took 0.066s, duration: 00:01)
+test 0004...[Replaced internal and added custom HTTP headers]
+--pd---e--- OK (4   out of 298, remaining: 01:47, took 0.173s, duration: 00:01)
+test 0005...[HTTP over proxy]
+--pd---e--- OK (5   out of 298, remaining: 01:32, took 0.119s, duration: 00:01)
+test 0006...[HTTP with simple cookie send]
+--pd---e--- OK (6   out of 298, remaining: 01:22, took 0.118s, duration: 00:01)
+test 0007...[HTTP with cookie parser and header recording]
+--pd--oe--- OK (7   out of 298, remaining: 01:15, took 0.117s, duration: 00:01)
+test 0008...[HTTP with cookie parsing from header file]
+--pd---e--- OK (8   out of 298, remaining: 01:10, took 0.129s, duration: 00:01)
+test 0009...[HTTP RFC1867-type formposting]
+--pd---e--- OK (9   out of 298, remaining: 01:06, took 0.122s, duration: 00:02)
+test 0010...[simple HTTP PUT from file]
+--pd---e--- OK (10  out of 298, remaining: 01:02, took 0.116s, duration: 00:02)
+test 0011...[simple HTTP Location: following]
+--pd---e--- OK (11  out of 298, remaining: 01:01, took 0.173s, duration: 00:02)
+test 0012...[HTTP range support]
+--pd---e--- OK (12  out of 298, remaining: 00:57, took 0.070s, duration: 00:02)
+test 0013...[HTTP custom request 'DELETE']
+--pd---e--- OK (13  out of 298, remaining: 00:54, took 0.065s, duration: 00:02)
+test 0014...[HTTP HEAD with Connection: close]
+--pd---e--- OK (14  out of 298, remaining: 00:51, took 0.065s, duration: 00:02)
+test 0015...[--write-out test]
+s-p----e--- OK (15  out of 298, remaining: 00:49, took 0.066s, duration: 00:02)
+test 0016...[HTTP with proxy authorization]
+--pd---e--- OK (16  out of 298, remaining: 00:47, took 0.067s, duration: 00:02)
+test 0017...[HTTP with config file on stdin]
+--pd---e--- OK (17  out of 298, remaining: 00:45, took 0.065s, duration: 00:02)
+test 0018...[multiple requests using {} in URL]
+s-p----e--- OK (18  out of 298, remaining: 00:44, took 0.072s, duration: 00:02)
+test 0019...[attempt connect to non-listening socket]
+-------e--- OK (19  out of 298, remaining: 00:42, took 0.034s, duration: 00:02)
+test 0020...[attempt connect to non-existing host name]
+-------e--- OK (20  out of 298, remaining: 00:44, took 0.310s, duration: 00:03)
+test 0021...[use curl with multiple request methods]
+-------e--- OK (21  out of 298, remaining: 00:42, took 0.058s, duration: 00:03)
+test 0022...[get HTTP with URL > 10000 bytes]
+--pd---e--- OK (22  out of 298, remaining: 00:41, took 0.068s, duration: 00:03)
+test 0023...[unsupported protocol:// URL]
+-------e--- OK (23  out of 298, remaining: 00:40, took 0.060s, duration: 00:03)
+test 0024...[HTTP GET fail silently on HTTP error return]
+--p---oe--- OK (24  out of 298, remaining: 00:39, took 0.064s, duration: 00:03)
+test 0025...[looping HTTP Location: following with --max-redirs]
+--pd---e--- OK (25  out of 298, remaining: 00:38, took 0.081s, duration: 00:03)
+test 0026...[specify more -o than URLs]
+--pd---e--- OK (26  out of 298, remaining: 00:37, took 0.113s, duration: 00:03)
+test 0027...[Get same cookie page several times]
+--pd---e--- OK (27  out of 298, remaining: 00:38, took 0.223s, duration: 00:03)
+test 0028...[HTTP Location: following with extra spaces in header]
+--pd---e--- OK (28  out of 298, remaining: 00:38, took 0.173s, duration: 00:04)
+test 0029...[HTTP with 2 secs timeout]
+--pd---e--- OK (29  out of 298, remaining: 00:59, took 2.376s, duration: 00:06)
+test 0030...[HTTP with no data in server reply]
+--p----e--- OK (30  out of 298, remaining: 01:07, took 1.117s, duration: 00:07)
+test 0031...[HTTP with weirdly formatted cookies and cookiejar storage]
+--pd--oe--- OK (31  out of 298, remaining: 01:05, took 0.078s, duration: 00:07)
+test 0032...[HTTP with -d and -G]
+--pd---e--- OK (32  out of 298, remaining: 01:03, took 0.067s, duration: 00:07)
+test 0033...[HTTP PUT with resume]
+--pd---e--- OK (33  out of 298, remaining: 01:02, took 0.119s, duration: 00:07)
+test 0034...[HTTP GET with chunked Transfer-Encoding]
+--pd---e--- OK (34  out of 298, remaining: 01:01, took 0.069s, duration: 00:07)
+test 0035...[HTTP POST binary data with embedded NUL]
+--pd---e--- OK (35  out of 298, remaining: 00:59, took 0.117s, duration: 00:07)
+test 0036...[HTTP GET with bad chunked Transfer-Encoding]
+--pd---e--- OK (36  out of 298, remaining: 00:58, took 0.068s, duration: 00:08)
+test 0037...[HTTP GET with nothing returned from server]
+--p----e--- OK (37  out of 298, remaining: 00:57, took 0.117s, duration: 00:08)
+test 0038...[HTTP resume request without server supporting it]
+--p---oe--- OK (38  out of 298, remaining: 00:56, took 0.067s, duration: 00:08)
+test 0039...[HTTP RFC1867-type formposting with filename= and type=]
+--pd---e--- OK (39  out of 298, remaining: 00:55, took 0.076s, duration: 00:08)
+test 0040...[HTTP redirect with whitespace after ? (and conversion)]
+--pd---e--- OK (40  out of 298, remaining: 00:54, took 0.171s, duration: 00:08)
+test 0041...[HTTP formpost with missing file]
+-------e--- OK (41  out of 298, remaining: 00:53, took 0.060s, duration: 00:08)
+test 0042...[HTTP redirect with whitespace in path (and conversion)]
+--pd---e--- OK (42  out of 298, remaining: 00:53, took 0.175s, duration: 00:08)
+test 0043...[HTTP Location: following over HTTP proxy]
+--pd---e--- OK (43  out of 298, remaining: 00:52, took 0.121s, duration: 00:08)
+test 0044...[HTTP RFC1867-type formposting without Expect: header]
+--pd---e--- OK (44  out of 298, remaining: 00:51, took 0.121s, duration: 00:08)
+test 0045...[simple HTTP Location: without protocol in initial URL]
+--pd---e--- OK (45  out of 298, remaining: 00:51, took 0.174s, duration: 00:09)
+test 0046...[HTTP with bad domain name, get cookies and store in cookie jar]
+--pd--oe--- OK (46  out of 298, remaining: 00:50, took 0.074s, duration: 00:09)
+test 0047...[simple HTTP 1.0 GET]
+--pd---e--- OK (47  out of 298, remaining: 00:49, took 0.115s, duration: 00:09)
+test 0048...[HTTP with -d and -G and -I]
+--pd---e--- OK (48  out of 298, remaining: 00:48, took 0.068s, duration: 00:09)
+test 0049...[HTTP follow redirect with ../]
+--pd---e--- OK (49  out of 298, remaining: 00:48, took 0.174s, duration: 00:09)
+test 0050...[HTTP follow redirect with ../../]
+--pd---e--- OK (50  out of 298, remaining: 00:48, took 0.172s, duration: 00:09)
+test 0051...[HTTP follow redirect with excessive ../]
+--pd---e--- OK (51  out of 298, remaining: 00:48, took 0.171s, duration: 00:09)
+test 0052...[HTTP follow redirect with ./-prefix]
+--pd---e--- OK (52  out of 298, remaining: 00:47, took 0.170s, duration: 00:10)
+test 0053...[HTTP, junk session cookies]
+--pd---e--- OK (53  out of 298, remaining: 00:46, took 0.067s, duration: 00:10)
+test 0054...[HTTP with blank Location:]
+--pd---e--- OK (54  out of 298, remaining: 00:46, took 0.116s, duration: 00:10)
+test 0055...[HTTP follow redirect with single slash in path]
+--pd---e--- OK (55  out of 298, remaining: 00:46, took 0.170s, duration: 00:10)
+test 0056...[HTTP POST with *HUGE* request and chunked transfer-encoding]
+--pd---e--- OK (56  out of 298, remaining: 00:45, took 0.159s, duration: 00:10)
+test 0057...[HTTP content-type with spaces in]
+s-p----e--- OK (57  out of 298, remaining: 00:45, took 0.147s, duration: 00:10)
+test 0058...[HTTP PUT from file with weird letters]
+--pd---e--- OK (58  out of 298, remaining: 00:44, took 0.114s, duration: 00:10)
+test 0059...[HTTP URL with slash but with "parameter"]
+--pd---e--- OK (59  out of 298, remaining: 00:44, took 0.115s, duration: 00:10)
+test 0060...[HTTP PUT from stdin with wrong content-length]
+--pd---e--- OK (60  out of 298, remaining: 00:48, took 1.120s, duration: 00:12)
+test 0061...[HTTP with various cookies and custom Host:]
+--pd--oe--- OK (61  out of 298, remaining: 00:47, took 0.069s, duration: 00:12)
+test 0062...[HTTP, send cookies when using custom Host:]
+--pd---e--- OK (62  out of 298, remaining: 00:47, took 0.175s, duration: 00:12)
+test 0063...[HTTP with proxy authorization set in environment]
+--pd---e--- OK (63  out of 298, remaining: 00:46, took 0.117s, duration: 00:12)
+test 0064...[HTTP with Digest authorization]
+--pd---e--- OK (64  out of 298, remaining: 00:46, took 0.172s, duration: 00:12)
+test 0065...[HTTP with Digest authorization with bad password]
+--pd---e--- OK (65  out of 298, remaining: 00:45, took 0.071s, duration: 00:12)
+test 0066...[HTTP GET without headers in the response]
+--pd---e--- OK (66  out of 298, remaining: 00:45, took 0.115s, duration: 00:12)
+test 0067...[HTTP with NTLM authorization]
+--pd---e--- OK (67  out of 298, remaining: 00:44, took 0.124s, duration: 00:12)
+test 0068...[HTTP with NTLM authorization and wrong password]
+--pd---e--- OK (68  out of 298, remaining: 00:44, took 0.073s, duration: 00:13)
+test 0069...[HTTP with NTLM, Basic or Wild-and-crazy authorization]
+--pd---e--- OK (69  out of 298, remaining: 00:43, took 0.179s, duration: 00:13)
+test 0070...[HTTP with Digest *OR* NTLM authorization]
+--pd---e--- OK (70  out of 298, remaining: 00:43, took 0.071s, duration: 00:13)
+test 0071...[HTTP and -F upload in config file]
+--pd---e--- OK (71  out of 298, remaining: 00:42, took 0.123s, duration: 00:13)
+test 0072...[HTTP with Digest *OR* Basic authorization]
+--pd---e--- OK (72  out of 298, remaining: 00:42, took 0.070s, duration: 00:13)
+test 0073...[HTTP, receive cookies when using custom Host:, domain using only two dots]
+--pd--oe--- OK (73  out of 298, remaining: 00:41, took 0.116s, duration: 00:13)
+test 0074...[HTTP, urlglob {}-retrieval and -o #[num] usage]
+--p---oe--- OK (74  out of 298, remaining: 00:41, took 0.121s, duration: 00:13)
+test 0075...[HTTP, urlglob retrieval with bad range]
+s------e--- OK (75  out of 298, remaining: 00:40, took 0.032s, duration: 00:13)
+test 0076...[HTTP with comma-separated WWW-Authenticate header]
+--pd---e--- OK (76  out of 298, remaining: 00:40, took 0.180s, duration: 00:13)
+test 0077...[HTTP with -z "older date"]
+--pd---e--- OK (77  out of 298, remaining: 00:40, took 0.065s, duration: 00:13)
+test 0078...[HTTP with -z "newer date"]
+--pd---e--- OK (78  out of 298, remaining: 00:39, took 0.067s, duration: 00:14)
+test 0079...[FTP over HTTP proxy]
+--pd---e--- OK (79  out of 298, remaining: 00:39, took 0.119s, duration: 00:14)
+test 0080...[HTTP 1.0 CONNECT with proxytunnel and proxy+host Basic authentication]
+--pd-P-e--- OK (80  out of 298, remaining: 00:44, took 2.114s, duration: 00:16)
+test 0081...[HTTP with proxy using NTLM authorization]
+--pd---e--- OK (81  out of 298, remaining: 00:44, took 0.128s, duration: 00:16)
+test 0082...[HTTP with proxy requiring NTLM, but we send Basic]
+--pd---e--- OK (82  out of 298, remaining: 00:43, took 0.067s, duration: 00:16)
+test 0083...[HTTP over proxy-tunnel with site authentication]
+--pd-P-e--- OK (83  out of 298, remaining: 00:45, took 1.165s, duration: 00:17)
+test 0084...[HTTP over proxy with site authentication]
+--pd---e--- OK (84  out of 298, remaining: 00:45, took 0.118s, duration: 00:17)
+test 0085...[HTTP over proxy with site and proxy authentication]
+--pd---e--- OK (85  out of 298, remaining: 00:44, took 0.120s, duration: 00:17)
+test 0086...[HTTP, urlglob []-retrieval and -o #[num] usage]
+--p---oe--- OK (86  out of 298, remaining: 00:44, took 0.233s, duration: 00:18)
+test 0087...[urlglob with out of range -o #[num] usage]
+------oe--- OK (87  out of 298, remaining: 00:44, took 0.069s, duration: 00:18)
+test 0088...[HTTP PUT with Digest authorization]
+--pd---e--- OK (88  out of 298, remaining: 00:43, took 0.176s, duration: 00:18)
+test 0089...[HTTP with NTLM and follow-location]
+--pd---e--- OK (89  out of 298, remaining: 00:43, took 0.185s, duration: 00:18)
+test 0090...[HTTP with NTLM via --anyauth, and then follow-location with NTLM again]
+--pd---e--- OK (90  out of 298, remaining: 00:43, took 0.296s, duration: 00:18)
+test 0091...[HTTP with NTLM/Negotiate/Basic, anyauth and user with domain, with size 0]
+--pd---e--- OK (91  out of 298, remaining: 00:43, took 0.181s, duration: 00:19)
+test 0092...[HTTP resume transfer with the whole file already downloaded]
+--pd---e--- OK (92  out of 298, remaining: 00:42, took 0.067s, duration: 00:19)
+test 0093...[HTTP GET with failed proxy auth]
+--pd---e--- OK (93  out of 298, remaining: 00:42, took 0.118s, duration: 00:19)
+test 0094...[HTTPS GET with failed proxy auth (CONNECT 1.0)]
+--p----e--- OK (94  out of 298, remaining: 00:42, took 0.119s, duration: 00:19)
+test 0095...[HTTP over proxytunnel using POST]
+--pd-P-e--- OK (95  out of 298, remaining: 00:43, took 1.113s, duration: 00:20)
+test 0097...[HTTP POST with custom content-type]
+--pd---e--- OK (96  out of 298, remaining: 00:43, took 0.065s, duration: 00:20)
+test 0098...[HTTP PUT from stdin with set size, disabling chunked transfer-encoding]
+--pd---e--- OK (97  out of 298, remaining: 00:44, took 1.070s, duration: 00:21)
+test 0099...[HTTP GET with large-file resume point and failed resume]
+--pd---e--- OK (98  out of 298, remaining: 00:44, took 0.067s, duration: 00:21)
+test 0100...[FTP dir list PASV]
+--pd---e--- OK (99  out of 298, remaining: 00:45, took 1.175s, duration: 00:22)
+test 0101...[FTP dir list, PORT with specified IP]
+--pd---e--- OK (100 out of 298, remaining: 00:45, took 0.169s, duration: 00:23)
+test 0102...[FTP RETR PASV]
+--pd---e--- OK (101 out of 298, remaining: 00:45, took 0.167s, duration: 00:23)
+test 0103...[FTP RETR PORT with CWD]
+--pd---e--- OK (102 out of 298, remaining: 00:44, took 0.170s, duration: 00:23)
+test 0104...[FTP --head to get file size only]
+--p----e--- OK (103 out of 298, remaining: 00:44, took 0.121s, duration: 00:23)
+test 0105...[FTP user+password in URL and ASCII transfer]
+--pd---e--- OK (104 out of 298, remaining: 00:44, took 0.167s, duration: 00:23)
+test 0106...[FTP GET with type=A style ASCII URL using %20 codes]
+--pd---e--- OK (105 out of 298, remaining: 00:43, took 0.173s, duration: 00:23)
+test 0107...[FTP PASV upload file]
+--p-u--e--- OK (106 out of 298, remaining: 00:43, took 0.168s, duration: 00:23)
+test 0108...[FTP PORT upload with CWD]
+--p-u--e--- OK (107 out of 298, remaining: 00:43, took 0.167s, duration: 00:24)
+test 0109...[FTP PASV upload append]
+--p-u--e--- OK (108 out of 298, remaining: 00:42, took 0.165s, duration: 00:24)
+test 0110...[FTP download resume with set limit]
+--pd---e--- OK (109 out of 298, remaining: 00:42, took 0.173s, duration: 00:24)
+test 0111...[FTP download resume beyond file size]
+--p----e--- OK (110 out of 298, remaining: 00:42, took 0.127s, duration: 00:24)
+test 0112...[FTP PASV upload resume]
+--p-u--e--- OK (111 out of 298, remaining: 00:41, took 0.171s, duration: 00:24)
+test 0113...[FTP download, failed login: USER not valid]
+--p----e--- OK (112 out of 298, remaining: 00:41, took 0.115s, duration: 00:24)
+test 0114...[FTP download, failed login: PASS not valid]
+--p----e--- OK (113 out of 298, remaining: 00:40, took 0.115s, duration: 00:25)
+test 0115...[FTP download, failed PASV]
+--p----e--- OK (114 out of 298, remaining: 00:40, took 0.118s, duration: 00:25)
+test 0116...[FTP download, failed PORT]
+--p----e--- OK (115 out of 298, remaining: 00:40, took 0.119s, duration: 00:25)
+test 0117...[FTP download, failed TYPE]
+--p----e--- OK (116 out of 298, remaining: 00:39, took 0.124s, duration: 00:25)
+test 0118...[FTP download, failed RETR]
+--p----e--- OK (117 out of 298, remaining: 00:39, took 0.137s, duration: 00:25)
+test 0119...[FTP download, failed RETR with PORT]
+--p----e--- OK (118 out of 298, remaining: 00:39, took 0.130s, duration: 00:25)
+test 0120...[ftp download with post-quote delete operation]
+--pd---e--- OK (119 out of 298, remaining: 00:38, took 0.169s, duration: 00:25)
+test 0121...[ftp download with post- and pre-transfer delete operations]
+--pd---e--- OK (120 out of 298, remaining: 00:38, took 0.190s, duration: 00:26)
+test 0122...[FTP download resume with whole file already downloaded]
+--p----e--- OK (121 out of 298, remaining: 00:38, took 0.138s, duration: 00:26)
+test 0123...[FTP upload resume with whole file already downloaded]
+--p----e--- OK (122 out of 298, remaining: 00:37, took 0.123s, duration: 00:26)
+test 0124...[FTP download, failed PWD]
+--pd---e--- OK (123 out of 298, remaining: 00:37, took 0.166s, duration: 00:26)
+test 0125...[FTP download, failed CWD]
+--p----e--- OK (124 out of 298, remaining: 00:37, took 0.114s, duration: 00:26)
+test 0126...[FTP download with multiple replies at once in RETR]
+--pd---e--- OK (125 out of 298, remaining: 00:37, took 0.174s, duration: 00:26)
+test 0127...[FTP --disable-epsv]
+--pd---e--- OK (126 out of 298, remaining: 00:36, took 0.167s, duration: 00:26)
+test 0128...[FTP upload with --crlf]
+--p-u--e--- OK (127 out of 298, remaining: 00:36, took 0.167s, duration: 00:27)
+test 0129...[HTTP/1.2 is rejected]
+--p----e--- OK (128 out of 298, remaining: 00:36, took 0.066s, duration: 00:27)
+test 0130...[FTP (optional .netrc; no user/pass) dir list PASV]
+--pd---e--- OK (129 out of 298, remaining: 00:35, took 0.170s, duration: 00:27)
+test 0131...[FTP (optional .netrc; user/no pass) dir list PASV]
+--pd---e--- OK (130 out of 298, remaining: 00:35, took 0.168s, duration: 00:27)
+test 0132...[FTP (optional .netrc; user/passwd supplied) dir list PASV]
+--pd---e--- OK (131 out of 298, remaining: 00:35, took 0.170s, duration: 00:27)
+test 0133...[FTP compulsory .netrc; ignore passwd in URL]
+--pd---e--- OK (132 out of 298, remaining: 00:35, took 0.168s, duration: 00:27)
+test 0134...[FTP (optional .netrc; programmatic user/passwd) dir list PASV]
+--pd---e--- OK (133 out of 298, remaining: 00:34, took 0.166s, duration: 00:28)
+test 0135...[FTP retrieve a byte-range]
+--pd---e--- OK (134 out of 298, remaining: 00:34, took 0.131s, duration: 00:28)
+test 0136...[FTP with user and no password]
+--pd---e--- OK (135 out of 298, remaining: 00:34, took 0.166s, duration: 00:28)
+test 0137...[FTP download without size in RETR string]
+--pd---e--- OK (136 out of 298, remaining: 00:33, took 0.168s, duration: 00:28)
+test 0138...[FTP download without size in RETR string and no SIZE command]
+--pd---e--- OK (137 out of 298, remaining: 00:33, took 0.167s, duration: 00:28)
+test 0139...[FTP download a newer file with -z]
+--pd---e--- OK (138 out of 298, remaining: 00:33, took 0.169s, duration: 00:28)
+test 0140...[FTP download file with -z, expected to not transfer]
+--p----e--- OK (139 out of 298, remaining: 00:33, took 0.117s, duration: 00:28)
+test 0141...[FTP download info with -I]
+s-p----e--- OK (140 out of 298, remaining: 00:32, took 0.119s, duration: 00:29)
+test 0142...[FTP URL with 150 dir levels]
+--pd---e--- OK (141 out of 298, remaining: 00:32, took 0.224s, duration: 00:29)
+test 0143...[FTP URL with type=a]
+--pd---e--- OK (142 out of 298, remaining: 00:32, took 0.167s, duration: 00:29)
+test 0144...[FTP NLST dir list without contents, using PORT]
+--p----e--- OK (143 out of 298, remaining: 00:32, took 0.125s, duration: 00:29)
+test 0145...[FTP NLST dir list with weird reply code, using PORT]
+--p----e--- OK (144 out of 298, remaining: 00:31, took 0.124s, duration: 00:29)
+test 0146...[persistent FTP with different paths]
+--pd---e--- OK (145 out of 298, remaining: 00:31, took 0.223s, duration: 00:29)
+test 0147...[FTP with --ftp-create-dirs (failing CWD)]
+--pd---e--- OK (146 out of 298, remaining: 00:31, took 0.169s, duration: 00:30)
+test 0148...[FTP with --ftp-create-dirs (failing MKD)]
+--p----e--- OK (147 out of 298, remaining: 00:31, took 0.122s, duration: 00:30)
+test 0149...[FTP with multiple uploads]
+--p---oe--- OK (148 out of 298, remaining: 00:30, took 0.216s, duration: 00:30)
+test 0150...[HTTP with NTLM authorization and --fail]
+--pd---e--- OK (149 out of 298, remaining: 00:30, took 0.125s, duration: 00:30)
+test 0151...[HTTP GET with an error code that might trick authentication]
+--pd---e--- OK (150 out of 298, remaining: 00:30, took 0.116s, duration: 00:30)
+test 0152...[HTTP GET with an error code that might trick authentication and --fail]
+--p----e--- OK (151 out of 298, remaining: 00:29, took 0.117s, duration: 00:30)
+test 0153...[HTTP with Digest authorization with stale=true]
+s-p----e--- OK (152 out of 298, remaining: 00:29, took 0.202s, duration: 00:31)
+test 0154...[HTTP PUT with --anyauth authorization (picking Digest)]
+--pd---e--- OK (153 out of 298, remaining: 00:29, took 0.176s, duration: 00:31)
+test 0155...[HTTP PUT with --anyauth authorization (picking NTLM)]
+--pd---e--- OK (154 out of 298, remaining: 00:29, took 0.182s, duration: 00:31)
+test 0156...[HTTP PUT with --anyauth (when the server requires none)]
+--pd---e--- OK (155 out of 298, remaining: 00:29, took 0.121s, duration: 00:31)
+test 0157...[HTTP GET with --anyauth (when the server requires none)]
+--pd---e--- OK (156 out of 298, remaining: 00:28, took 0.116s, duration: 00:31)
+test 0158...[HTTP multipart formpost with only a 100 reply]
+--pd---e--- OK (157 out of 298, remaining: 00:28, took 0.116s, duration: 00:31)
+test 0159...[HTTP with NTLM authorization when talking HTTP/1.0 (known to fail)]
+--pd---e--- OK (158 out of 298, remaining: 00:28, took 0.069s, duration: 00:31)
+test 0160...[HTTP with delayed close, conn reuse, connection reset and retry]
+s-p----e--- OK (159 out of 298, remaining: 00:29, took 2.181s, duration: 00:33)
+test 0161...[FTP RETR PASV]
+--pd---e--- OK (160 out of 298, remaining: 00:29, took 0.126s, duration: 00:34)
+test 0162...[HTTP GET asking for --proxy-ntlm when some other authentication is required]
+--p----e--- OK (161 out of 298, remaining: 00:29, took 0.119s, duration: 00:34)
+test 0163...[HTTP multipart formpost with contents from a file]
+--pd---e--- OK (162 out of 298, remaining: 00:28, took 0.122s, duration: 00:34)
+test 0164...[HTTP range with multiple ranges]
+--pd---e--- OK (163 out of 298, remaining: 00:28, took 0.118s, duration: 00:34)
+test 0166...[HTTP formpost a file with spaces in name]
+--pd---e--- OK (164 out of 298, remaining: 00:28, took 0.120s, duration: 00:34)
+test 0167...[HTTP with proxy-requiring-Basic to site-requiring-Digest]
+--pd---e--- OK (165 out of 298, remaining: 00:28, took 0.173s, duration: 00:34)
+test 0168...[HTTP with proxy-requiring-Digest to site-requiring-Digest]
+--pd---e--- OK (166 out of 298, remaining: 00:27, took 0.226s, duration: 00:34)
+test 0169...[HTTP with proxy-requiring-NTLM to site-requiring-Digest]
+--pd---e--- OK (167 out of 298, remaining: 00:27, took 0.081s, duration: 00:35)
+test 0170...[HTTP POST with --proxy-ntlm and no SSL with no response]
+--p----e--- OK (168 out of 298, remaining: 00:27, took 0.119s, duration: 00:35)
+test 0171...[HTTP, get cookie with dot prefixed full domain]
+--pd--oe--- OK (169 out of 298, remaining: 00:26, took 0.068s, duration: 00:35)
+test 0172...[HTTP with cookies file and custom added cookie]
+--pd---e--- OK (170 out of 298, remaining: 00:26, took 0.067s, duration: 00:35)
+test 0173...[HTTP RFC1867-formpost a file from stdin with "faked" filename]
+--pd---e--- OK (171 out of 298, remaining: 00:26, took 0.120s, duration: 00:35)
+test 0174...[HTTP POST --anyauth to server not requiring any auth at all]
+--pd---e--- OK (172 out of 298, remaining: 00:26, took 0.117s, duration: 00:35)
+test 0175...[HTTP POST --digest to server not requiring any auth at all]
+--pd---e--- OK (173 out of 298, remaining: 00:25, took 0.178s, duration: 00:35)
+test 0176...[HTTP POST --ntlm to server not requiring any auth at all]
+--pd---e--- OK (174 out of 298, remaining: 00:25, took 0.170s, duration: 00:35)
+test 0177...[HTTP POST --digest to server doing a 302-location response]
+--pd---e--- OK (175 out of 298, remaining: 00:25, took 0.118s, duration: 00:36)
+test 0178...[HTTP response with negative Content-Length]
+--pd---e--- OK (176 out of 298, remaining: 00:25, took 0.117s, duration: 00:36)
+test 0179...[HTTP using proxy and cookies with path checks]
+--pd---e--- OK (177 out of 298, remaining: 00:24, took 0.068s, duration: 00:36)
+test 0180...[HTTP 1.0 PUT]
+--pd---e--- OK (178 out of 298, remaining: 00:24, took 0.118s, duration: 00:36)
+test 0181...[HTTP 1.0 POST]
+--pd---e--- OK (179 out of 298, remaining: 00:24, took 0.117s, duration: 00:36)
+test 0182...[FTP download an empty file]
+--pd---e--- OK (180 out of 298, remaining: 00:24, took 0.165s, duration: 00:36)
+test 0183...[HTTP GET two URLs over a single proxy with persistent connection]
+--pd---e--- OK (181 out of 298, remaining: 00:23, took 0.068s, duration: 00:36)
+test 0184...[HTTP replace Host: when following Location: to new host]
+--pd---e--- OK (182 out of 298, remaining: 00:23, took 0.069s, duration: 00:36)
+test 0185...[HTTP replace Host: when following Location: on the same host]
+--pd---e--- OK (183 out of 298, remaining: 00:23, took 0.069s, duration: 00:36)
+test 0186...[HTTP RFC1867-type formposting with types on text fields]
+--pd---e--- OK (184 out of 298, remaining: 00:22, took 0.120s, duration: 00:36)
+test 0187...[HTTP redirect with bad host name separation and slash in parameters]
+--pd---e--- OK (185 out of 298, remaining: 00:22, took 0.124s, duration: 00:37)
+test 0188...[HTTP GET with resume and redirect]
+--pd---e--- OK (186 out of 298, remaining: 00:22, took 0.071s, duration: 00:37)
+test 0189...[HTTP GET with resume and redirect (to a page that doesn't resume)]
+--pd---e--- OK (187 out of 298, remaining: 00:22, took 0.071s, duration: 00:37)
+test 0190...[FTP download with strict timeout and slow CWD]
+--p----e--- OK (188 out of 298, remaining: 00:27, took 10.182s, duration: 00:47)
+test 0191...[FTP URL with ?-letters in username and password]
+--pd---e--- OK (189 out of 298, remaining: 00:28, took 1.174s, duration: 00:48)
+test 0192...[HTTP GET -w num_connects with one simple connect]
+s-p----e--- OK (190 out of 298, remaining: 00:27, took 0.073s, duration: 00:48)
+test 0193...[HTTP GET -w num_connects with redirected fetch (2 connects)]
+s-p----e--- OK (191 out of 298, remaining: 00:27, took 0.122s, duration: 00:48)
+test 0194...[HTTP resume transfer with the whole file already downloaded and --fail]
+--pd---e--- OK (192 out of 298, remaining: 00:27, took 0.121s, duration: 00:48)
+test 0195...[FTP response 530 after PASS, temporarily not allowed access]
+--p----e--- OK (193 out of 298, remaining: 00:26, took 0.115s, duration: 00:49)
+test 0196...[FTP transient error, retry request once]
+s-p----e--- OK (194 out of 298, remaining: 00:26, took 1.126s, duration: 00:50)
+test 0197...[HTTP GET --retry on 503 error with output to stdout]
+s-p----e--- OK (195 out of 298, remaining: 00:27, took 1.073s, duration: 00:51)
+test 0198...[HTTP GET --retry on 503 error with output to file]
+--pd---e--- OK (196 out of 298, remaining: 00:27, took 1.075s, duration: 00:52)
+test 0199...[HTTP with -d, -G and {}]
+--pd---e--- OK (197 out of 298, remaining: 00:26, took 0.070s, duration: 00:52)
+test 0200...[basic file:// file]
+---d---e--- OK (198 out of 298, remaining: 00:26, took 0.035s, duration: 00:52)
+test 0201...[missing file:// file]
+-------e--- OK (199 out of 298, remaining: 00:26, took 0.034s, duration: 00:52)
+test 0202...[two file:// URLs to stdout]
+s------e--- OK (200 out of 298, remaining: 00:25, took 0.035s, duration: 00:52)
+test 0203...[file:/path URL with a single slash]
+---d---e--- OK (201 out of 298, remaining: 00:25, took 0.035s, duration: 00:52)
+test 0204...["upload" with file://]
+------oe--- OK (202 out of 298, remaining: 00:24, took 0.033s, duration: 00:52)
+test 0205...["upload" nonexisting with file://]
+-------e--- OK (203 out of 298, remaining: 00:24, took 0.036s, duration: 00:52)
+test 0206...[HTTP proxy CONNECT auth Digest]
+--pd---e--- OK (204 out of 298, remaining: 00:24, took 0.078s, duration: 00:52)
+test 0207...[HTTP GET with chunked Transfer-Encoding closed prematurely]
+--pd---e--- OK (205 out of 298, remaining: 00:23, took 0.121s, duration: 00:52)
+test 0208...[HTTP PUT to a FTP URL with username+password - over HTTP proxy]
+--pd---e--- OK (206 out of 298, remaining: 00:23, took 0.121s, duration: 00:52)
+test 0209...[HTTP proxy CONNECT auth NTLM]
+--pd---e--- OK (207 out of 298, remaining: 00:23, took 0.082s, duration: 00:52)
+test 0210...[Get two FTP files from the same remote dir: no second CWD]
+--pd---e--- OK (208 out of 298, remaining: 00:23, took 0.218s, duration: 00:53)
+test 0211...[Get two FTP files with no remote EPSV support]
+--pd---e--- OK (209 out of 298, remaining: 00:22, took 0.217s, duration: 00:53)
+test 0212...[Get two FTP files with no remote EPRT support]
+--pd---e--- OK (210 out of 298, remaining: 00:22, took 0.216s, duration: 00:53)
+test 0213...[HTTP 1.0 proxy CONNECT auth NTLM and then POST]
+--pd---e--- OK (211 out of 298, remaining: 00:22, took 0.081s, duration: 00:53)
+test 0214...[HTTP URL with escaped { and }]
+--pd---e--- OK (212 out of 298, remaining: 00:21, took 0.065s, duration: 00:53)
+test 0215...[Get two FTP dir listings from the same remote dir: no second CWD]
+--pd---e--- OK (213 out of 298, remaining: 00:21, took 0.220s, duration: 00:54)
+test 0216...[FTP upload two files to the same dir]
+--p----e--- OK (214 out of 298, remaining: 00:21, took 0.216s, duration: 00:54)
+test 0217...[HTTP proxy CONNECT to proxy returning 405]
+s-p----e--- OK (215 out of 298, remaining: 00:20, took 0.116s, duration: 00:54)
+test 0218...[HTTP PUT from a file but enforce chunked transfer-encoding]
+--pd---e--- OK (216 out of 298, remaining: 00:20, took 0.069s, duration: 00:54)
+test 0219...[try using proxy with unsupported scheme]
+-------e--- OK (217 out of 298, remaining: 00:20, took 0.034s, duration: 00:54)
+test 0220...[HTTP GET gzip compressed content]
+--pd---e--- OK (218 out of 298, remaining: 00:20, took 0.070s, duration: 00:54)
+test 0221...[HTTP GET gzip compressed content with broken gzip header]
+--pd---e--- OK (219 out of 298, remaining: 00:19, took 0.071s, duration: 00:54)
+test 0222...[HTTP GET deflate compressed content]
+--pd---e--- OK (220 out of 298, remaining: 00:19, took 0.084s, duration: 00:54)
+test 0223...[HTTP GET deflate compressed content with broken deflate header]
+--pd---e--- OK (221 out of 298, remaining: 00:19, took 0.073s, duration: 00:54)
+test 0224...[HTTP GET gzip compressed content with huge comment and extra field]
+--pd---e--- OK (222 out of 298, remaining: 00:18, took 0.073s, duration: 00:54)
+test 0225...[FTP %0a-code in URL's name part]
+-------e--- OK (223 out of 298, remaining: 00:18, took 0.113s, duration: 00:54)
+test 0226...[FTP %0d-code in URL's CWD part]
+-------e--- OK (224 out of 298, remaining: 00:18, took 0.112s, duration: 00:55)
+test 0227...[FTP with quote ops]
+--pd---e--- OK (225 out of 298, remaining: 00:17, took 0.175s, duration: 00:55)
+test 0228...[FTP RETR with ACCT]
+--pd---e--- OK (226 out of 298, remaining: 00:17, took 0.168s, duration: 00:55)
+test 0229...[FTP RETR with bad ACCT]
+--p----e--- OK (227 out of 298, remaining: 00:17, took 0.114s, duration: 00:55)
+test 0230...[HTTP GET multiply compressed content]
+--pd---e--- OK (228 out of 298, remaining: 00:17, took 0.087s, duration: 00:55)
+test 0231...[file:// with resume]
+---d---e--- OK (229 out of 298, remaining: 00:16, took 0.035s, duration: 00:55)
+test 0232...[HTTP GET deflate raw-compressed content]
+--pd---e--- OK (230 out of 298, remaining: 00:16, took 0.085s, duration: 00:55)
+test 0233...[HTTP, proxy, site+proxy auth and Location: to new host]
+--pd---e--- OK (231 out of 298, remaining: 00:16, took 0.176s, duration: 00:55)
+test 0234...[HTTP, proxy, site+proxy auth and Location: to new host using location-trusted]
+--pd---e--- OK (232 out of 298, remaining: 00:15, took 0.176s, duration: 00:56)
+test 0235...[FTP resumed upload but no file present remotely]
+--p-u--e--- OK (233 out of 298, remaining: 00:15, took 0.165s, duration: 00:56)
+test 0236...[FTP resume upload but denied access to remote file]
+--p----e--- OK (234 out of 298, remaining: 00:15, took 0.123s, duration: 00:56)
+test 0237...[FTP getting bad host in 227-response to PASV]
+--p----e--- OK (235 out of 298, remaining: 00:15, took 0.118s, duration: 00:56)
+test 0238...[FTP getting bad port in response to EPSV]
+--p----e--- OK (236 out of 298, remaining: 00:14, took 0.117s, duration: 00:56)
+test 0239...[HTTP proxy-auth NTLM and then POST]
+--pd---e--- OK (237 out of 298, remaining: 00:14, took 0.127s, duration: 00:56)
+test 0240...[HTTP-IPv6 GET]
+--pd---e--- OK (238 out of 298, remaining: 00:14, took 1.070s, duration: 00:57)
+test 0241...[HTTP-IPv6 GET (using ip6-localhost)]
+--pd---e--- OK (239 out of 298, remaining: 00:14, took 0.076s, duration: 00:57)
+test 0242...[HTTP-IPv6 GET with username+password in URL]
+--pd---e--- OK (240 out of 298, remaining: 00:14, took 0.067s, duration: 00:57)
+test 0243...[HTTP POST with --proxy-anyauth, picking NTLM]
+--pd---e--- OK (241 out of 298, remaining: 00:13, took 0.179s, duration: 00:58)
+test 0244...[FTP dir listing with nocwd and URL encoded path]
+--pd---e--- OK (242 out of 298, remaining: 00:13, took 0.167s, duration: 00:58)
+test 0245...[HTTP POST --digest]
+--pd---e--- OK (243 out of 298, remaining: 00:13, took 0.071s, duration: 00:58)
+test 0246...[HTTP POST --digest with server doing a 100 before 401 response]
+--pd---e--- OK (244 out of 298, remaining: 00:12, took 0.074s, duration: 00:58)
+test 0247...[FTP upload time condition evaluates TRUE => skip upload]
+--p----e--- OK (245 out of 298, remaining: 00:12, took 0.114s, duration: 00:58)
+test 0248...[FTP upload time condition evaluates FALSE => upload anyway]
+--p-u--e--- OK (246 out of 298, remaining: 00:12, took 0.166s, duration: 00:58)
+test 0249...[HTTP 304 response with "illegal" Content-Length: header]
+--pd---e--- OK (247 out of 298, remaining: 00:12, took 0.115s, duration: 00:58)
+test 0250...[FTP dir list PASV with slow response]
+--pd---e--- OK (248 out of 298, remaining: 00:13, took 6.257s, duration: 01:05)
+test 0251...[FTP dir list, PORT with specified IP and slow response]
+--pd---e--- OK (249 out of 298, remaining: 00:14, took 6.335s, duration: 01:11)
+test 0252...[FTP IPv6 dir list PASV]
+--pd---e--- OK (250 out of 298, remaining: 00:13, took 1.168s, duration: 01:12)
+test 0253...[FTP IPv6 dir list with EPRT]
+--pd---e--- OK (251 out of 298, remaining: 00:13, took 0.168s, duration: 01:12)
+test 0254...[FTP IPv6 dir list PASV and --disable-epsv]
+--pd---e--- OK (252 out of 298, remaining: 00:13, took 0.168s, duration: 01:12)
+test 0255...[FTP IPv6 dir list with EPRT and --disable-eprt]
+--pd---e--- OK (253 out of 298, remaining: 00:13, took 0.167s, duration: 01:13)
+test 0256...[HTTP resume request over proxy with auth without server supporting it]
+--p---oe--- OK (254 out of 298, remaining: 00:12, took 0.067s, duration: 01:13)
+test 0257...[HTTP Location: following with --netrc-optional]
+--pd---e--- OK (255 out of 298, remaining: 00:12, took 0.229s, duration: 01:13)
+test 0258...[HTTP POST multipart without Expect: header using proxy anyauth (Digest)]
+--pd---e--- OK (256 out of 298, remaining: 00:12, took 0.129s, duration: 01:13)
+test 0259...[HTTP POST multipart with Expect: header using proxy anyauth (Digest)]
+--pd---e--- OK (257 out of 298, remaining: 00:12, took 2.087s, duration: 01:15)
+test 0260...[HTTP GET URL without slash but with questionmark]
+--pd---e--- OK (258 out of 298, remaining: 00:11, took 0.066s, duration: 01:15)
+test 0261...[FTP RETR with 226 response code to TYPE]
+--pd---e--- OK (259 out of 298, remaining: 00:11, took 0.163s, duration: 01:15)
+test 0262...[Reject HTTP response with binary zero in header]
+--p----e--- OK (260 out of 298, remaining: 00:11, took 0.067s, duration: 01:15)
+test 0263...[HTTP-IPv6 GET with proxy specified using IPv6-numerical address]
+--pd---e--- OK (261 out of 298, remaining: 00:10, took 0.067s, duration: 01:15)
+test 0264...[HTTP with proxy string including http:// and user+password]
+--pd---e--- OK (262 out of 298, remaining: 00:10, took 0.124s, duration: 01:16)
+test 0265...[HTTP proxy CONNECT auth NTLM and then POST, response-body in the 407]
+--pd---e--- OK (263 out of 298, remaining: 00:10, took 0.097s, duration: 01:16)
+test 0266...[HTTP GET with chunked Transfer-Encoding and chunked trailer]
+--pd--oe--- OK (264 out of 298, remaining: 00:09, took 0.257s, duration: 01:16)
+test 0267...[HTTP POST with NTLM authorization and added custom headers]
+--pd---e--- OK (265 out of 298, remaining: 00:09, took 0.127s, duration: 01:16)
+test 0268...[JSON encoding of Unicode string]
+--pd---e--- OK (266 out of 298, remaining: 00:09, took 0.066s, duration: 01:16)
+test 0269...[HTTP --ignore-content-length]
+--pd---e--- OK (267 out of 298, remaining: 00:08, took 0.118s, duration: 01:16)
+test 0270...[FTP RETR PASV --ftp-skip-pasv-ip]
+--pd---e--- OK (268 out of 298, remaining: 00:08, took 0.110s, duration: 01:16)
+test 0271...[TFTP retrieve]
+--pd---e--- OK (269 out of 298, remaining: 00:08, took 1.069s, duration: 01:17)
+test 0272...[FTP timed conditioned get file with identical time stamp]
+--p----e--- OK (270 out of 298, remaining: 00:08, took 0.115s, duration: 01:18)
+test 0273...[HTTP with two Digest authorization headers]
+--pd---e--- OK (271 out of 298, remaining: 00:07, took 0.172s, duration: 01:18)
+test 0274...[HTTP Location: following with --max-redirs 0]
+--pd---e--- OK (272 out of 298, remaining: 00:07, took 0.116s, duration: 01:18)
+test 0275...[HTTP CONNECT with proxytunnel getting two URLs from the same host]
+--pd-P-e--- OK (273 out of 298, remaining: 00:07, took 1.120s, duration: 01:19)
+test 0276...[HTTP Location: following with multiple question marks in URLs]
+--pd---e--- OK (274 out of 298, remaining: 00:06, took 0.172s, duration: 01:19)
+test 0277...[HTTP RFC1867-type formposting with custom Content-Type]
+--pd---e--- OK (275 out of 298, remaining: 00:06, took 0.119s, duration: 01:19)
+test 0278...[HTTP with proxy string including http:// and user+empty password]
+--pd---e--- OK (276 out of 298, remaining: 00:06, took 0.114s, duration: 01:19)
+test 0279...[HTTP with proxy string including http:// and user only]
+--pd---e--- OK (277 out of 298, remaining: 00:06, took 0.113s, duration: 01:20)
+test 0280...[FTP --ftp-alternative-to-user on USER failure]
+--pd---e--- OK (278 out of 298, remaining: 00:05, took 0.168s, duration: 01:20)
+test 0281...[HTTP PUT from file with 100 + 401 responses and -f without auth given]
+--pd---e--- OK (279 out of 298, remaining: 00:05, took 0.119s, duration: 01:20)
+test 0282...[HTTP GET with no response body or headers]
+--pd---e--- OK (280 out of 298, remaining: 00:05, took 0.116s, duration: 01:20)
+test 0283...[TFTP retrieve on invalid file]
+--p----e--- OK (281 out of 298, remaining: 00:04, took 0.063s, duration: 01:20)
+test 0284...[TFTP retrieve of boundary case 512 byte file]
+--pd---e--- OK (282 out of 298, remaining: 00:04, took 0.068s, duration: 01:20)
+test 0285...[TFTP send]
+--p-u--e--- OK (283 out of 298, remaining: 00:04, took 5.063s, duration: 01:25)
+test 0286...[TFTP send of boundary case 512 byte file]
+--p-u--e--- OK (284 out of 298, remaining: 00:04, took 5.080s, duration: 01:30)
+test 0287...[HTTP proxy CONNECT with custom User-Agent header]
+s-p----e--- OK (285 out of 298, remaining: 00:04, took 0.118s, duration: 01:30)
+test 0288...[file:// with (unsupported) proxy, authentication and range]
+---d---e--- OK (286 out of 298, remaining: 00:03, took 0.039s, duration: 01:30)
+test 0289...[FTP resume upload but denied access to local file]
+-------e--- OK (287 out of 298, remaining: 00:03, took 0.124s, duration: 01:30)
+test 0290...[FTP download maximum filesize exceeded]
+--p----e--- OK (288 out of 298, remaining: 00:03, took 0.122s, duration: 01:31)
+test 0291...[FTP download maximum filesize not exceeded]
+--pd---e--- OK (289 out of 298, remaining: 00:02, took 0.168s, duration: 01:31)
+test 0292...[HTTP GET with maximum filesize not exceeded]
+--pd---e--- OK (290 out of 298, remaining: 00:02, took 0.066s, duration: 01:31)
+test 0293...[HTTP GET with maximum filesize exceeded]
+--p----e--- OK (291 out of 298, remaining: 00:02, took 0.065s, duration: 01:31)
+test 0294...[FTP --ftp-account on ACCT request]
+--pd---e--- OK (292 out of 298, remaining: 00:01, took 0.170s, duration: 01:31)
+test 0295...[FTP ACCT request without --ftp-account]
+--p----e--- OK (293 out of 298, remaining: 00:01, took 0.115s, duration: 01:31)
+test 0296...[FTP CWD with --ftp-method multicwd]
+--pd---e--- OK (294 out of 298, remaining: 00:01, took 0.166s, duration: 01:31)
+test 0297...[FTP CWD with --ftp-method singlecwd]
+--pd---e--- OK (295 out of 298, remaining: 00:00, took 0.169s, duration: 01:32)
+test 0298...[FTP CWD with --ftp-method nocwd]
+--pd---e--- OK (296 out of 298, remaining: 00:00, took 0.165s, duration: 01:32)
+test 0299...[FTP over HTTP proxy with user:pass not in url]
+--pd---e--- OK (297 out of 298, remaining: 00:00, took 0.116s, duration: 01:32)
+test 0300 SKIPPED: no stunnel
+TESTDONE: 300 tests were considered during 92 seconds.
+TESTINFO: 3 tests were skipped due to these restraints:
+TESTINFO: "curl lacks IDN support" 1 time (165)
+TESTINFO: "curl lacks TrackMemory support" 1 time (96)
+TESTINFO: "no stunnel" 1 time (300)
+TESTDONE: 297 tests out of 297 reported OK: 100%

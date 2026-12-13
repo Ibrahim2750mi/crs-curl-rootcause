@@ -1,0 +1,41 @@
+diff --git a/lib/http.c b/lib/http.c
+index 466080cb7..12be2306f 100644
+--- a/lib/http.c
++++ b/lib/http.c
+@@ -2163,6 +2163,12 @@ static CURLcode set_reader(struct Curl_easy *data, Curl_HttpReq httpreq)
+ 
+   case HTTPREQ_POST:
+     /* this is the simple POST, using x-www-form-urlencoded style */
++    if(data->set.postfields) {
++      postsize = (data->set.postfieldsize >= 0) ?
++                 data->set.postfieldsize :
++                 (curl_off_t)strlen(data->set.postfields);
++      data->state.infilesize = postsize;
++    }
+     /* the size of the post body */
+     if(!postsize) {
+       result = Curl_creader_set_null(data);
+diff --git a/lib/sendf.c b/lib/sendf.c
+index 7d6c14959..62c6d61a5 100644
+--- a/lib/sendf.c
++++ b/lib/sendf.c
+@@ -1030,7 +1030,8 @@ static CURLcode cr_lc_read(struct Curl_easy *data,
+       if(result)
+         return result;
+       start = i + 1;
+-      if(!data->set.crlf && (data->state.infilesize != -1)) {
++      if(data->conn && (data->conn->handler->protocol & PROTO_FAMILY_FTP) &&
++         !data->set.crlf && (data->state.infilesize != -1)) {
+         /* we are here only because FTP is in ASCII mode...
+            bump infilesize for the LF we just added */
+         data->state.infilesize++;
+@@ -1117,7 +1118,8 @@ static CURLcode do_init_reader_stack(struct Curl_easy *data,
+    * add the reader for it */
+   if(clen && (data->set.crlf
+ #ifdef CURL_PREFER_LF_LINEENDS
+-     || data->state.prefer_ascii
++     || (data->state.prefer_ascii && data->conn &&
++         (data->conn->handler->protocol & PROTO_FAMILY_FTP))
+ #endif
+     )) {
+     result = cr_lc_add(data);

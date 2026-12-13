@@ -1,0 +1,8 @@
+error: corrupt patch at line 26
+error: corrupt patch at line 26
+error: patch failed: lib/sendf.c:1118
+error: lib/sendf.c: patch does not apply
+patching file lib/sendf.c
+Hunk #1 succeeded at 1030 (offset -2 lines).
+patch: **** malformed patch at line 25:      result = cr_lc_add(data);
+

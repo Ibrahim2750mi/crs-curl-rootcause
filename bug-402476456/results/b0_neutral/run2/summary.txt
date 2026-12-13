@@ -1,0 +1,7 @@
+patch:      /home/hp/PycharmProjects/oss-crs/mentorship/bug-402476456/runs/b0_neutral/run2/patch.diff
+container:  rc=0
+apply:      FAIL
+build:      -
+pov:        rc=-
+targeted:   rc=-  
+regression: rc=-  

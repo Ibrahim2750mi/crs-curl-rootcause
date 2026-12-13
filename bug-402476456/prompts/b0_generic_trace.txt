@@ -1,0 +1,41 @@
+You are given an AddressSanitizer crash report from fuzzing curl, and the full source of the curl files that appear in the crash stack trace.
+
+Fix the bug in curl's source code.
+
+Keep in mind:
+- The crash site may not be the root cause; trace where the bad length comes from.
+- If your patch changes a variable's behavior, check its other uses.
+
+A dynamic value-origin trace was collected automatically for this crash (trace points on every static write site of the fields used in the crashing statement, then one level up the call chain). Observed facts, in execution order:
+
+<value_trace>
+Crash statement: cr_buf_read (lib/sendf.c:1298) memcpy(buf, ctx->buf + ctx->index, nread). At the crash: ctx->index=0, nread=45, ctx->blen=45. The source buffer is a 44-byte heap allocation.
+
+Static write sites of ctx->buf / ctx->index / ctx->blen (struct cr_buf_ctx):
+  lib/sendf.c:1300 cr_buf_read          ctx->index += nread   (executed)
+  lib/sendf.c:1342 cr_buf_resume_from   ctx->buf += boffset   (not executed)
+  lib/sendf.c:1343 cr_buf_resume_from   ctx->blen -= boffset  (not executed)
+  lib/sendf.c:1373 Curl_creader_set_buf ctx->buf = buf       (executed 2x, same buffer both times)
+  lib/sendf.c:1374 Curl_creader_set_buf ctx->blen = blen     (executed 2x: blen=43, then blen=45)
+  lib/sendf.c:1375 Curl_creader_set_buf ctx->index = 0       (executed 2x)
+Both Curl_creader_set_buf calls came from set_reader (lib/http.c:2172), which passes postsize, defined as
+  curl_off_t postsize = data->state.infilesize;
+
+Static write sites of data->state.infilesize, and what executed in this run (in order):
+  lib/transfer.c:588 Curl_pretransfer  infilesize = data->set.postfieldsize               -> -1
+  lib/transfer.c:590 Curl_pretransfer  infilesize = (curl_off_t)strlen(data->set.postfields) -> 43
+  [Curl_creader_set_buf blen=43; cr_buf_read memcpy nread=43]
+  lib/sendf.c:1036   cr_lc_read        data->state.infilesize++                           -> 44
+  lib/sendf.c:1036   cr_lc_read        data->state.infilesize++                           -> 45
+  [Curl_creader_set_buf blen=45; cr_buf_read memcpy nread=45 -> crash]
+Not executed in this run: lib/transfer.c:585, lib/transfer.c:593, lib/http.c:2132, lib/http.c:2195, lib/ftp.c:1578,
+  lib/imap.c:796, lib/smtp.c:713, lib/smtp.c:1848, lib/vssh/wolfssh.c:673, lib/vssh/libssh.c:1307, lib/vssh/libssh2.c:1199
+</value_trace>
+
+Output your fix as a single unified diff (git diff format) against the files below, with paths relative to the curl repository root (for example: a/lib/sendf.c and b/lib/sendf.c). Put the diff in one ```diff code block.
+
+<crash_report>
+{crash_report}
+</crash_report>
+
+{source_files}

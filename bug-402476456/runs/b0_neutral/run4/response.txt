@@ -1,0 +1,234 @@
+thought
+WAIT!
+Read that again!
+If the fuzzer set `CURLOPT_POSTFIELDSIZE` to 45, and `CURLOPT_POSTFIELDS` to a 44-byte buffer:
+If the bug was just in `postsize = data->set.postfieldsize`, then setting `postsize = data->set.postfieldsize` would NOT prevent the crash if `data->set.postfieldsize` is 45!
+Wait! Why would `postsize` be 45 if the fuzzer didn't set it to 45?
+WAIT!
+What if `fuzz_tlv_to_string` DOES NOT allocate 44 bytes for a string of length 44?
+Wait! What does `fuzz_tlv_to_string` do?
+Line 438 of `curl_fuzzer_tlv.cc`:
+`fuzz_tlv_to_string` was allocating a 44-byte region!
+`malloc` returned a 44-byte region: `[0x504000000350, 0x50400000037c)`.
+Why 44 bytes?
+Because `tlv->length` was 44!
+Wait, if `tlv->length` is 44:
+And it has NO null terminator?
+Wait, if `t->value` has NO null terminator:
+Wait! What does `strlen` do on a buffer that has no null terminator within its 44 bytes?!
+IT READS PAST THE END OF THE 44-BYTE BUFFER!
+Wait, but the crash was NOT in `strlen`! The crash was in `memcpy` in `cr_buf_read`!
+
+Wait, why was `postsize` 45?
+Think:
+Why 44 and 45?
+Difference: 45 - 44 = 1!
+ONE! Exactly 1 byte!
+Why would the size be off by EXACTLY 1 BYTE?!
+44 vs 45!
+Where in the code does a `+ 1` or increment happen?
+1) `data->state.infilesize++` (adds 1 for each \n!)
+2) What else adds 1?
+Wait! Look at `cr_lc_read` in `lib/sendf.c`!
+```c
+      if(!data->set.crlf && (data->state.infilesize != -1)) {
+        /* we are here only because FTP is in ASCII mode...
+           bump infilesize for the LF we just added */
+        data->state.infilesize++;
+        /* comment: this might work for FTP, but in HTTP we could not change
+         * the content length after having started the request... */
+      }
+```
+WAIT!
+Could `data->state.infilesize++` be it?
+Wait! If `data->state.infilesize` was 44.
+And `data->state.infilesize++` bumped it to 45!
+Then on the next request, `data->state.infilesize` is 45!
+Wait, but if `postsize` in `set_reader` is `data->state.infilesize`:
+Then in the second request, `postsize` is 45!
+AND `Curl_creader_set_buf(data, data->set.postfields, 45)`!
+Which is 45 bytes on a 44-byte buffer! Off by EXACTLY 1 BYTE!
+
+WAIT! Is there another place?
+What about in `http_chunks.c`?
+Look at `add_chunk`:
+```c
+static CURLcode add_chunk(struct Curl_easy *data,
+                          struct Curl_creader *reader,
+                          char *buf, size_t blen)
+{
+...
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+```
+Wait! Look at `add_chunk`:
+`blen` here is the buffer to write the raw chunk data into!
+Wait! `add_chunk` is called from `cr_chunked_read`:
+```c
+static CURLcode cr_chunked_read(struct Curl_easy *data,
+                                struct Curl_creader *reader,
+                                char *buf, size_t blen,
+                                size_t *pnread, bool *peos)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result = CURLE_READ_ERROR;
+
+  *pnread = 0;
+  *peos = ctx->eos;
+
+  if(!ctx->eos) {
+    if(!ctx->read_eos && Curl_bufq_is_empty(&ctx->chunkbuf)) {
+      /* Still getting data form the next reader, buffer is empty */
+      result = add_chunk(data, reader, buf, blen);
+      if(result)
+        return result;
+    }
+```
+Wait, in `cr_chunked_read`, what are `buf` and `blen`?
+`buf` and `blen` are the buffer of the CALLER (the next layer up, `Curl_client_read`).
+In `add_chunk`:
+If `blen < sizeof(tmp)` (1024):
+`buf = tmp;`
+`blen = sizeof(tmp);` (1024).
+Otherwise:
+`blen -= 12;`
+And then:
+`Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);`
+It reads from `reader->next` into `buf` (which is `tmp`, size 1024)!
+And then it wraps `buf[0..nread]` into `ctx->chunkbuf` (a bufq)!
+And then `cr_chunked_read` reads from `ctx->chunkbuf` into the caller's `buf`!
+So `add_chunk` does not cause a buffer overflow on `ctx->buf`.
+
+Wait! Look at `cr_buf_read`:
+```c
+static CURLcode cr_buf_read(struct Curl_easy *data,
+                            struct Curl_creader *reader,
+                            char *buf, size_t blen,
+                            size_t *pnread, bool *peos)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+  CURL_TRC_READ(data, "cr_buf_read(len=%zu) -> 0, nread=%zu, eos=%d",
+                blen, *pnread, *peos);
+  return CURLE_OK;
+}
+```
+
+Wait! Look at `cr_buf_ctx`:
+```c
+struct cr_buf_ctx {
+  struct Curl_creader super;
+  const char *buf;
+  size_t blen;
+  size_t index;
+};
+```
+Where is `cr_buf_ctx` initialized?
+In `Curl_creader_set_buf`:
+```c
+CURLcode Curl_creader_set_buf(struct Curl_easy *data,
+                               const char *buf, size_t blen)
+{
+  CURLcode result;
+  struct Curl_creader *r;
+  struct cr_buf_ctx *ctx;
+
+  result = Curl_creader_create(&r, data, &cr_buf, CURL_CR_CLIENT);
+  if(result)
+    goto out;
+  ctx = r->ctx;
+  ctx->buf = buf;
+  ctx->blen = blen;
+  ctx->index = 0;
+
+  cl_reset_reader(data);
+  result = do_init_reader_stack(data, r);
+out:
+  CURL_TRC_READ(data, "add buf reader, len=%zu -> %d", blen, result);
+  return result;
+}
+```
+
+Now look at:
+```c
+static const struct Curl_crtype cr_buf = {
+  "cr-buf",
+  Curl_creader_def_init,
+  cr_buf_read,
+  Curl_creader_def_close,
+  cr_buf_needs_rewind,
+  cr_buf_total_length,
+  cr_buf_resume_from,
+  Curl_creader_def_rewind,
+  Curl_creader_def_unpause,
+  Curl_creader_def_is_paused,
+  Curl_creader_def_done,
+  sizeof(struct cr_buf_ctx)
+};
+```
+WAIT! Look at `cr_buf_needs_rewind`:
+```c
+static bool cr_buf_needs_rewind(struct Curl_easy *data,
+                                struct Curl_creader *reader)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  (void)data;
+  return ctx->index > 0;
+}
+```
+Wait! What happens when `Curl_creader_rewind` is called on `cr_buf`?
+`cr_buf` uses `Curl_creader_def_rewind`!
+```c
+CURLcode Curl_creader_def_rewind(struct Curl_easy *data,
+                                 struct Curl_creader *reader)
+{
+  (void)data;
+  (void)reader;
+  return CURLE_OK;
+}
+```
+WAIT!
+Does `cr_buf` have a `rewind` function?
+NO!
+If `cr_buf` needs rewind (`ctx->index > 0`), and rewind is called:
+`Curl_creader_def_rewind` is called!
+It does NOT reset `ctx->index` to 0!
+WAIT! What SHOULD `cr_buf_rewind` do?
+Wait, if `cr_buf` is rewound, shouldn't `ctx->index = 0`?!
+Wait! Let's check:
+If `cr_buf` had:
+```c
+static CURLcode cr_buf_rewind(struct Curl_easy *data,
+                              struct Curl_creader *reader)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  (void)data;
+  ctx->index = 0;
+  return CURLE_OK;
+}
+```
+Wait! Why does `cr_buf` NOT have `

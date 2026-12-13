@@ -1,0 +1,200 @@
+ FTP is in ASCII mode...
+           bump infilesize for the LF we just added */
+        data->state.infilesize++;
+        /* comment: this might work for FTP, but in HTTP we could not change
+         * the content length after having started the request... */
+      }
+```
+- `Curl_creader_add`:
+```c
+  if(!*anchor) {
+    result = Curl_creader_set_fread(data, data->state.infilesize);
+    if(result)
+      return result;
+  }
+```
+- `Curl_client_read`:
+```c
+  if(!data->req.reader_stack) {
+    result = Curl_creader_set_fread(data, data->state.infilesize);
+    if(result)
+      return result;
+    DEBUGASSERT(data->req.reader_stack);
+  }
+```
+
+WAIT! LOOK AT `Curl_client_read` and `Curl_creader_add` in `lib/sendf.c`!
+Wait, but is `infilesize` the variable?
+What if the variable is NOT `infilesize`?
+What OTHER variables could it be?
+
+Let's look at `lib/http_chunks.c`!
+Let's check `lib/http_chunks.c`!
+Are there lengths in `lib/http_chunks.c`?
+Look at `add_chunk`:
+```c
+static CURLcode add_chunk(struct Curl_easy *data,
+                          struct Curl_creader *reader,
+                          char *buf, size_t blen)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result;
+  char tmp[CURL_CHUNKED_MINLEN];
+  size_t nread;
+  bool eos;
+
+  DEBUGASSERT(!ctx->read_eos);
+  blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN); /* respect our buffer pref */
+  if(blen < sizeof(tmp)) {
+    /* small read, make a chunk of decent size */
+    buf = tmp;
+    blen = sizeof(tmp);
+  }
+  else {
+    /* larger read, make a chunk that will fit when read back */
+    blen -= (8 + 2 + 2); /* deduct max overhead, 8 hex + 2*crlf */
+  }
+
+  result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);
+...
+```
+WAIT! Look at `add_chunk`!
+Look at what `add_chunk` does with `buf` and `blen`!
+`blen = CURLMIN(blen, CURL_CHUNKED_MAXLEN);`
+`if(blen < sizeof(tmp)) { buf = tmp; blen = sizeof(tmp); }`
+`else { blen -= (8 + 2 + 2); }`
+`result = Curl_creader_read(data, reader->next, buf, blen, &nread, &eos);`
+Wait! `add_chunk` passes `buf` and `blen` down to `reader->next` (`cr_lc` -> `cr_buf`)!
+In `cr_buf_read`:
+`blen` is `sizeof(tmp)` (which is 1024) or `blen - 12`!
+Wait, `buf` here is `tmp` (a stack buffer of size 1024) or the buffer passed from `cr_chunked_read`.
+`cr_chunked_read` received `buf` from `Curl_client_read`, which received it from `add_from_client`, which received it from `chunk_slurpn`, which is `tail->x.data + tail->w_offset`!
+
+Wait, what does `cr_chunked` do?
+`cr_chunked` reads from `reader->next` into `buf`, and then:
+```c
+    hdlen = msnprintf(hd, sizeof(hd), "%zx\r\n", nread);
+    if(hdlen <= 0)
+      return CURLE_READ_ERROR;
+    /* On a soft-limited bufq, we do not need to check that all was written */
+    result = Curl_bufq_cwrite(&ctx->chunkbuf, hd, hdlen, &n);
+    if(!result)
+      result = Curl_bufq_cwrite(&ctx->chunkbuf, buf, nread, &n);
+    if(!result)
+      result = Curl_bufq_cwrite(&ctx->chunkbuf, "\r\n", 2, &n);
+```
+And then in `cr_chunked_read`:
+```c
+    if(!Curl_bufq_is_empty(&ctx->chunkbuf)) {
+      result = Curl_bufq_cread(&ctx->chunkbuf, buf, blen, pnread);
+      if(!result && ctx->read_eos && Curl_bufq_is_empty(&ctx->chunkbuf)) {
+        /* no more data, read all, done. */
+        ctx->eos = TRUE;
+        *peos = TRUE;
+      }
+      return result;
+    }
+```
+WAIT!
+Look at `add_chunk` and `cr_chunked_read`!
+In `cr_chunked_read`:
+```c
+static CURLcode cr_chunked_read(struct Curl_easy *data,
+                                struct Curl_creader *reader,
+                                char *buf, size_t blen,
+                                size_t *pnread, bool *peos)
+{
+  struct chunked_reader *ctx = reader->ctx;
+  CURLcode result = CURLE_READ_ERROR;
+
+  *pnread = 0;
+  *peos = ctx->eos;
+
+  if(!ctx->eos) {
+    if(!ctx->read_eos && Curl_bufq_is_empty(&ctx->chunkbuf)) {
+      /* Still getting data form the next reader, buffer is empty */
+      result = add_chunk(data, reader, buf, blen);
+      if(result)
+        return result;
+    }
+
+    if(!Curl_bufq_is_empty(&ctx->chunkbuf)) {
+      result = Curl_bufq_cread(&ctx->chunkbuf, buf, blen, pnread);
+...
+```
+Wait! Look at `add_chunk(data, reader, buf, blen);`:
+If `blen >= sizeof(tmp)`, it uses `buf`!
+It passes `buf` to `Curl_creader_read(data, reader->next, buf, blen, ...)`!
+AND THEN:
+`add_chunk` writes into `ctx->chunkbuf`:
+`result = Curl_bufq_cwrite(&ctx->chunkbuf, buf, nread, &n);`
+AND THEN:
+`cr_chunked_read` calls:
+`result = Curl_bufq_cread(&ctx->chunkbuf, buf, blen, pnread);`
+It reads from `ctx->chunkbuf` into `buf`!
+Notice that `buf` was overwritten by `add_chunk` (with raw chunk data), and then `Curl_bufq_cread` writes the chunk-framed data into `buf`!
+Wait, but if `buf` was `tmp`, it didn't even use caller's `buf`.
+And the crash didn't happen in `cr_chunked`!
+The crash happened in `cr_buf_read`:
+`memcpy(buf, ctx->buf + ctx->index, nread);`
+where `ctx->buf + ctx->index` was 0x50400000037c!
+The read was from `ctx->buf + ctx->index`, which was heap memory, and caused a heap buffer overflow!
+The read from `ctx->buf` overflowed!
+
+Now, WHY did reading from `ctx->buf` overflow?!
+Let's look at `cr_buf_read` again:
+```c
+static CURLcode cr_buf_read(struct Curl_easy *data,
+                            struct Curl_creader *reader,
+                            char *buf, size_t blen,
+                            size_t *pnread, bool *peos)
+{
+  struct cr_buf_ctx *ctx = reader->ctx;
+  size_t nread = ctx->blen - ctx->index;
+
+  (void)data;
+  if(!nread || !ctx->buf) {
+    *pnread = 0;
+    *peos = TRUE;
+  }
+  else {
+    if(nread > blen)
+      nread = blen;
+    memcpy(buf, ctx->buf + ctx->index, nread);
+    *pnread = nread;
+    ctx->index += nread;
+    *peos = (ctx->index == ctx->blen);
+  }
+  CURL_TRC_READ(data, "cr_buf_read(len=%zu) -> 0, nread=%zu, eos=%d",
+                blen, *pnread, *peos);
+  return CURLE_OK;
+}
+```
+Look at `cr_buf_read`:
+`size_t nread = ctx->blen - ctx->index;`
+If `ctx->buf` has 44 bytes.
+Why would `ctx->blen` be greater than 44?
+OR why would `ctx->buf` have 44 bytes, but `ctx->blen` is 89?
+WAIT!
+Could `ctx->blen` NOT be 89?
+Wait, why did I say 89 earlier?
+Let's re-evaluate:
+Address: 0x50400000037c.
+Size: 45.
+Allocated buffer: [0x504000000350, 0x50400000037c).
+Size of allocated buffer: 0x2c = 44 bytes.
+The read was AT address 0x50400000037c.
+That is, `ctx->buf + ctx->index` == 0x50400000037c.
+And the read was of size 45.
+That is, `nread` == 45.
+Therefore, `ctx->buf + ctx->index + nread` would be `0x50400000037c + 45`.
+And `ctx->buf` was 0x504000000350.
+So `ctx->buf + ctx->index` = 0x504000000350 + `ctx->index` = 0x50400000037c.
+This means `ctx->index` = 44!
+And `nread` = 45.
+Since `nread = ctx->blen - ctx->index` (assuming `ctx->blen - ctx->index <= blen`),
+`ctx->blen = ctx->index + nread = 44 + 45 = 89`!
+Wait! What if `ctx->blen` was even bigger than 89, say 1000, and `blen` was 45?!
+WAIT!
+COULD `blen` BE 45?!
+WHERE COULD `bl

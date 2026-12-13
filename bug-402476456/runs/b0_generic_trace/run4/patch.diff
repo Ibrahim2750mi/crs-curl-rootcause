@@ -1,0 +1,25 @@
+--- a/lib/sendf.c
++++ b/lib/sendf.c
+@@ -1033,7 +1033,9 @@ static CURLcode cr_lc_read(struct Curl_easy *data,
+       if(result)
+         return result;
+       start = i + 1;
+-      if(!data->set.crlf && (data->state.infilesize != -1)) {
++      if(!data->set.crlf && (data->state.infilesize != -1) &&
++         data->conn &&
++         (data->conn->handler->protocol & (CURLPROTO_FTP | CURLPROTO_FTPS))) {
+         /* we are here only because FTP is in ASCII mode...
+            bump infilesize for the LF we just added */
+         data->state.infilesize++;
+@@ -1118,7 +1120,8 @@ static CURLcode do_init_reader_stack(struct Curl_easy *data,
+   /* if we do not have 0 length init, and crlf conversion is wanted,
+    * add the reader for it */
+   if(clen && (data->set.crlf
+-#ifdef CURL_PREFER_LF_LINEENDS
++#if defined(CURL_PREFER_LF_LINEENDS)
++     || (data->state.prefer_ascii && data->conn &&
++         (data->conn->handler->protocol & (CURLPROTO_FTP | CURLPROTO_FTPS)))
+-     || data->state.prefer_ascii
+ #endif
+     )) {
+     result = cr_lc_add(data);

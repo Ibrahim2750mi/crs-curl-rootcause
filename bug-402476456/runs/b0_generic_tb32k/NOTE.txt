@@ -1,0 +1,3 @@
+INVALID AS A "32K THINKING CAP" CONDITION: gemini-3.8-flash accepted thinkingBudget=32768 but ignored it
+(runs used 62,912 / 62,915 thinking tokens, same as no cap). Both runs hit the 65,536 outputTokenLimit with no diff.
+Effectively these are 2 extra runs of b0_generic (generic prompt, default thinking = medium).

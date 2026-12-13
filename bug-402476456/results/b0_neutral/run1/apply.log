@@ -1,0 +1,2 @@
+error: patch fragment without header at line 14: @@ -1102,7 +1103,8 @@ static CURLcode do_init_reader_stack(struct Curl_easy *data,
+error: patch fragment without header at line 14: @@ -1102,7 +1103,8 @@ static CURLcode do_init_reader_stack(struct Curl_easy *data,

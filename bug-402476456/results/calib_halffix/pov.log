@@ -1,0 +1,11 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3533424347
+INFO: Loaded 1 modules   (136201 inline 8-bit counters): 136201 [0x560ef4349778, 0x560ef436ab81), 
+INFO: Loaded 1 PC tables (136201 PCs): 136201 [0x560ef436ab88,0x560ef457ec18), 
+/out/curl_fuzzer_http: Running 1 inputs 1 time(s) each.
+Running: /tmp/poc
+Executed /tmp/poc in 8 ms
+***
+*** NOTE: fuzzing was not performed, you have only
+***       executed the target code on a fixed set of inputs.
+***

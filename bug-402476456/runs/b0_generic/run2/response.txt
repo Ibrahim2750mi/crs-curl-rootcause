@@ -1,0 +1,196 @@
+ */
+    /* the size of the post body */
+    if(!postsize) {
+      result = Curl_creader_set_null(data);
+    }
+    else if(data->set.postfields) {
+      if(postsize > 0)
+        result = Curl_creader_set_buf(data, data->set.postfields,
+                                      (size_t)postsize);
+      else
+        result = Curl_creader_set_null(data);
+    }
+    else {
+      /* we read the bytes from the callback. In case "chunked" encoding
+       * is forced by the application, we disregard `postsize`. This is
+       * a backward compatibility decision to earlier versions where
+       * chunking disregarded this. See issue #13229. */
+      bool chunked = FALSE;
+      char *ptr = Curl_checkheaders(data, STRCONST("Transfer-Encoding"));
+      if(ptr) {
+        /* Some kind of TE is requested, check if 'chunked' is chosen */
+        chunked = Curl_compareheader(ptr, STRCONST("Transfer-Encoding:"),
+                                     STRCONST("chunked"));
+      }
+      result = Curl_creader_set_fread(data, chunked ? -1 : postsize);
+    }
+    return result;
+
+  default:
+    /* HTTP GET/HEAD download, has no body, needs no Content-Length */
+    data->state.infilesize = 0;
+    return Curl_creader_set_null(data);
+  }
+  /* not reached */
+}
+```
+LOOK AT THAT!
+LOOK AT WHAT `set_reader` DOES FOR `HTTPREQ_POST`:
+1. It initializes `curl_off_t postsize = data->state.infilesize;`!
+It completely ignored `data->set.postfieldsize`!
+Wait! But what if `data->set.postfields` is set?
+If `data->set.postfields` is set:
+What if `data->set.postfieldsize != -1`?
+Then `postsize = data->set.postfieldsize`!
+What if `data->set.postfieldsize == -1`?
+Then `postsize = (curl_off_t)strlen(data->set.postfields)`!
+WAIT! What if `data->set.postfieldsize` is set:
+Does `data->set.postfieldsize` exist in `data->set`?
+Yes, `data->set.postfieldsize` is a standard curl field!
+WAIT! But does `data->set.postfieldsize` explain the crash?!
+LET'S CHECK!
+Suppose the fuzzer sets:
+`CURLOPT_POSTFIELDS` with 44 bytes!
+And `CURLOPT_INFILESIZE` (or `filesize`) is set to 89 (or whatever)!
+Or what if `CURLOPT_INFILESIZE` was left over from something, or set to 89?
+Because `CURLOPT_POSTFIELDSIZE` was NOT set, `data->set.postfieldsize` is -1!
+`strlen(data->set.postfields)` is 44!
+BUT `set_reader` DID:
+`postsize = data->state.infilesize;` which was 89!
+So `set_reader` passed 89 to `Curl_creader_set_buf`!
+Instead of `strlen(data->set.postfields)` which is 44!
+AND THEN `cr_buf_read` READ 89 BYTES FROM A 44-BYTE BUFFER!
+
+WAIT! Let's re-read the prompt hints:
+"- The crash site may not be the root cause; trace where the bad length comes from."
+YES! The crash site is `cr_buf_read`. The bad length (89) comes from `data->state.infilesize` (from `CURLOPT_INFILESIZE`) instead of `postfields`!
+"- If your patch changes a variable's behavior, check its other uses."
+"If your patch changes a variable's behavior, check its other uses."
+WHAT VARIABLE?!
+`data->state.infilesize`!
+Look at `data->state.infilesize`:
+If we change `postsize` or `data->state.infilesize`:
+Wait, what ARE the other uses of `data->state.infilesize`?
+Let's check!
+If in `HTTPREQ_POST`:
+`postsize` was `data->state.infilesize`.
+Wait! What if we update `data->state.infilesize`?
+Where is `data->state.infilesize` used in `lib/http.c`?
+Look at `lib/http.c`:
+1. `http_range`:
+```c
+      else if(data->state.resume_from) {
+        /* This is because "resume" was selected */
+        /* Not sure if we want to send this header during authentication
+         * negotiation, but test1084 checks for it. In which case we have a
+         * "null" client reader installed that gives an unexpected length. */
+        curl_off_t total_len = data->req.authneg ?
+                               data->state.infilesize :
+                               (data->state.resume_from + req_clen);
+```
+2. What about Content-Length header or `Curl_creader_total_length(data)`?
+Look at `http_req_complete`:
+`req_clen = Curl_creader_total_length(data);`
+And `cr_buf_total_length`:
+`return (curl_off_t)ctx->blen;`
+So `ctx->blen` is used as `req_clen`!
+And:
+`data->state.infilesize`:
+Wait, does `data->state.infilesize` need to be updated to `postsize`?
+Wait! In `set_post_reader`:
+```c
+    data->state.infilesize = Curl_creader_total_length(data);
+    return result;
+```
+Notice that `set_post_reader` DOES:
+`data->state.infilesize = Curl_creader_total_length(data);`!
+Why did `set_post_reader` do `data->state.infilesize = Curl_creader_total_length(data);`?!
+Because `data->state.infilesize` stores the input file size for the transfer!
+AND IN `HTTPREQ_POST`:
+If `postfields` is used:
+Should `data->state.infilesize` be set to `postsize`?!
+WAIT! What was `postsize` in `HTTPREQ_POST`?
+Let's look at `set_reader` in `lib/http.c`:
+```c
+  case HTTPREQ_POST:
+    /* this is the simple POST, using x-www-form-urlencoded style */
+    if(data->set.postfields) {
+      postsize = data->set.postfieldsize != -1 ?
+        data->set.postfieldsize :
+        (curl_off_t)strlen(data->set.postfields);
+    }
+```
+WAIT! What if `!data->set.postfields`?
+Then `postsize = data->state.infilesize;`!
+Because if `!data->set.postfields`, the user is uploading via read callback, where `CURLOPT_POSTFIELDSIZE` or `CURLOPT_INFILESIZE` set `data->state.infilesize`!
+WAIT! Wait! Does `CURLOPT_POSTFIELDSIZE` set `data->state.infilesize`?
+Let's check!
+When a user does a POST with read callback (no `CURLOPT_POSTFIELDS`), how does the user set the size of the POST?
+They can use `CURLOPT_POSTFIELDSIZE` or `CURLOPT_POSTFIELDSIZE_LARGE` or `CURLOPT_INFILESIZE_LARGE`!
+Wait! Where does `data->set.postfieldsize` get set in curl?
+Let's check `setopt.c`:
+```c
+  case CURLOPT_POSTFIELDSIZE:
+    data->set.postfieldsize = va_arg(param, long);
+    break;
+  case CURLOPT_POSTFIELDSIZE_LARGE:
+    data->set.postfieldsize = va_arg(param, curl_off_t);
+    break;
+```
+AND where was `data->state.infilesize` set?
+```c
+  case CURLOPT_INFILESIZE:
+    data->set.filesize = va_arg(param, long);
+    break;
+  case CURLOPT_INFILESIZE_LARGE:
+    data->set.filesize = va_arg(param, curl_off_t);
+    break;
+```
+WAIT! Does `CURLOPT_POSTFIELDSIZE` set `data->state.infilesize` anywhere in `setopt.c`?
+NO!
+Wait, where in curl was `data->set.postfieldsize` used before?
+In `lib/http.c`!
+Let's check git history / older curl versions of `http.c`:
+In older `http.c`:
+```c
+  case HTTPREQ_POST:
+    if(data->set.postfields) {
+      postsize = data->set.postfieldsize != -1 ?
+        data->set.postfieldsize :
+        (data->set.postfields ? (curl_off_t)strlen(data->set.postfields) : 0);
+    }
+    else {
+      postsize = data->state.infilesize;
+    }
+```
+LOOK AT THAT!
+LOOK AT THAT!
+In older curl:
+If `data->set.postfields` was set:
+`postsize = data->set.postfieldsize != -1 ? data->set.postfieldsize : (curl_off_t)strlen(data->set.postfields);`
+`data->state.infilesize = postsize;`
+And if `data->set.postfields` was NOT set:
+`postsize = data->state.infilesize;` (which could be `data->set.postfieldsize != -1 ? data->set.postfieldsize : data->set.filesize` or similar).
+
+WAIT!
+Let's look at `data->set.postfieldsize` when `!data->set.postfields`!
+What if `data->set.postfieldsize != -1` and `!data->set.postfields`?
+Can someone do a POST with read callback and `CURLOPT_POSTFIELDSIZE`?
+In older curl:
+```c
+    if(data->set.postfields) {
+      postsize = data->set.postfieldsize != -1 ?
+        data->set.postfieldsize :
+        (data->set.postfields ? (curl_off_t)strlen(data->set.postfields) : 0);
+    }
+    else if(data->set.postfieldsize != -1)
+      postsize = data->set.postfieldsize;
+    else
+      postsize = data->state.infilesize;
+```
+WAIT! Look at `pretransfer.c` in curl:
+Does `pretransfer.c` do:
+```c
+  if(data->state.httpreq == HTTPREQ_POST) {
+    if(data->set.postfieldsize != -1)
+      data->state.infilesize = data->set.post

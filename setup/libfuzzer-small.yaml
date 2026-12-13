@@ -1,0 +1,11 @@
+# Copy of example/crs-libfuzzer/compose.yaml sized for a 16 GB laptop / 8-CPU Docker Desktop VM
+run_env: local
+docker_registry: local
+
+oss_crs_infra:
+  cpuset: "0-1"
+  memory: "2G"
+
+crs-libfuzzer:
+  cpuset: "2-5"
+  memory: "4G"

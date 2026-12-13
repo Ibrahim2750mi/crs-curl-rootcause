@@ -1,0 +1,7 @@
+patch:      /home/hp/PycharmProjects/oss-crs/mentorship/bug-402476456/runs/b0_neutral/run3/patch.diff
+container:  rc=0
+apply:      recount
+build:      ok
+pov:        no crash (fixed)
+targeted:   rc=1  TESTDONE: 4 tests were considered during 3 seconds. TESTDONE: 3 tests out of 4 reported OK: 75% TESTFAIL: These test cases failed: 475 
+regression: rc=0  TESTDONE: 300 tests were considered during 93 seconds. TESTDONE: 297 tests out of 297 reported OK: 100% 

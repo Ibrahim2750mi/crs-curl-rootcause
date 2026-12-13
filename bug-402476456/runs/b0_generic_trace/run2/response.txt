@@ -1,0 +1,28 @@
+An analysis of the crash and the execution trace reveals the root cause:
+
+In `cr_lc_read` (`lib/sendf.c`), when converting line endings (`\n` to `\r\n`), `data->state.infilesize` was incremented for each LF converted (`data->state.infilesize++`).
+
+`data->state.infilesize` represents the size of the underlying raw input buffer or file before line conversion. Mutating `data->state.infilesize` during reading corrupts this value. When a request is repeated (such as during HTTP authentication negotiation, rewind, or redirect), `set_reader` in `lib/http.c` re-initializes the client reader using `data->state.infilesize` as the buffer length for `data->set.postfields`. Because `data->state.infilesize` was incremented beyond the allocated size of `data->set.postfields`, subsequent reads in `cr_buf_read` overflowed the heap buffer.
+
+The line end converter reader (`cr_lc`) already returns `-1` (indeterminate) for `total_length` and tracks EOF via the reader chain. `data->state.infilesize` must not be incremented during stream reading.
+
+Here is the fix:
+
+```diff
+--- a/lib/sendf.c
++++ b/lib/sendf.c
+@@ -1033,12 +1033,6 @@ static CURLcode cr_lc_read(struct Curl_easy *data,
+       if(result)
+         return result;
+       start = i + 1;
+-      if(!data->set.crlf && (data->state.infilesize != -1)) {
+-        /* we are here only because FTP is in ASCII mode...
+-           bump infilesize for the LF we just added */
+-        data->state.infilesize++;
+-        /* comment: this might work for FTP, but in HTTP we could not change
+-         * the content length after having started the request... */
+-      }
+     }
+ 
+     if(start < i) { /* leftover */
+```

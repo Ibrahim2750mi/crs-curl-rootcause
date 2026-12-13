@@ -1,0 +1,31 @@
+{
+  "model": "gemini-3.8-flash",
+  "prompt_file": "prompts/b0_generic_trace.txt",
+  "files_given": [
+    "lib/sendf.c",
+    "lib/http_chunks.c",
+    "lib/request.c",
+    "lib/bufq.c",
+    "lib/http.c",
+    "lib/multi.c"
+  ],
+  "time_utc": "2026-12-11T16:45:58.623276+00:00",
+  "seconds": 349.7,
+  "usage": {
+    "promptTokenCount": 117466,
+    "candidatesTokenCount": 749,
+    "totalTokenCount": 166233,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 117466
+      }
+    ],
+    "thoughtsTokenCount": 48018,
+    "serviceTier": "standard"
+  },
+  "finish_reason": "STOP",
+  "settings": "API defaults (no temperature/top_p set)",
+  "thinking_budget": null,
+  "thinking_level": "API default (medium for gemini-3.8-flash)"
+}

@@ -1,0 +1,16 @@
+--- a/lib/sendf.c
++++ b/lib/sendf.c
+@@ -1033,12 +1033,6 @@ static CURLcode cr_lc_read(struct Curl_easy *data,
+       if(result)
+         return result;
+       start = i + 1;
+-      if(!data->set.crlf && (data->state.infilesize != -1)) {
+-        /* we are here only because FTP is in ASCII mode...
+-           bump infilesize for the LF we just added */
+-        data->state.infilesize++;
+-        /* comment: this might work for FTP, but in HTTP we could not change
+-         * the content length after having started the request... */
+-      }
+     }
+ 
+     if(start < i) { /* leftover */

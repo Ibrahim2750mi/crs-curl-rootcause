@@ -1,0 +1,12 @@
+# Same model as the B0/trace experiments. 4 deployments of one model name = LiteLLM spreads requests across keys.
+model_list:
+- model_name: gemini-3.8-flash
+  litellm_params: {model: gemini/gemini-3.8-flash, api_key: os.environ/GEMINI_API_KEY}
+- model_name: gemini-3.8-flash
+  litellm_params: {model: gemini/gemini-3.8-flash, api_key: os.environ/GEMINI_API_KEY_BACKUP}
+- model_name: gemini-3.8-flash
+  litellm_params: {model: gemini/gemini-3.8-flash, api_key: os.environ/GEMINI_API_KEY_2}
+- model_name: gemini-3.8-flash
+  litellm_params: {model: gemini/gemini-3.8-flash, api_key: os.environ/GEMINI_API_KEY_3}
+- model_name: gemini-3.8-flash
+  litellm_params: {model: gemini/gemini-3.8-flash, api_key: os.environ/GEMINI_API_KEY_4}

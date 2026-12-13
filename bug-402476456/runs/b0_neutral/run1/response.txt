@@ -1,0 +1,32 @@
+An issue in `do_init_reader_stack()` caused the line-end conversion reader (`cr_lc`) to be installed for HTTP transfers whenever `CURLOPT_TRANSFERTEXT` was set (which sets `data->state.prefer_ascii` on systems with `CURL_PREFER_LF_LINEENDS` enabled). Furthermore, in `cr_lc_read()`, encountering a newline character caused `data->state.infilesize` to be incremented based on the assumption that only FTP ASCII mode would reach that code path.
+
+When an HTTP request body (such as POST fields with fixed length) was read, this erroneously modified `data->state.infilesize`. On any subsequent request or rewind, `set_reader()` used the enlarged `infilesize` to configure `cr_buf`, causing it to read past the end of the postfields buffer.
+
+We fix this by ensuring that `prefer_ascii` CRLF conversion in `do_init_reader_stack()` and the `infilesize` adjustment in `cr_lc_read()` only apply when the transfer protocol is actually FTP.
+
+```diff
+--- a/lib/sendf.c
++++ b/lib/sendf.c
+@@ -1023,7 +1023,8 @@ static CURLcode cr_lc_read(struct Curl_easy *data,
+         result = Curl_bufq_cwrite(&ctx->buf, STRCONST("\r\n"), &n);
+       if(result)
+         return result;
+       start = i + 1;
+-      if(!data->set.crlf && (data->state.infilesize != -1)) {
++      if(!data->set.crlf && (data->state.infilesize != -1) &&
++         data->conn && (data->conn->handler->protocol & PROTO_FAMILY_FTP)) {
+         /* we are here only because FTP is in ASCII mode...
+            bump infilesize for the LF we just added */
+         data->state.infilesize++;
+@@ -1102,7 +1103,8 @@ static CURLcode do_init_reader_stack(struct Curl_easy *data,
+   /* if we do not have 0 length init, and crlf conversion is wanted,
+    * add the reader for it */
+   if(clen && (data->set.crlf
+ #ifdef CURL_PREFER_LF_LINEENDS
+-     || data->state.prefer_ascii
++     || (data->state.prefer_ascii &&
++         data->conn && (data->conn->handler->protocol & PROTO_FAMILY_FTP))
+ #endif
+     )) {
+     result = cr_lc_add(data);
+```

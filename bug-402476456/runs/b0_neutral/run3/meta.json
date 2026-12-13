@@ -1,0 +1,28 @@
+{
+  "model": "gemini-3.8-flash",
+  "prompt_file": "prompts/b0_neutral.txt",
+  "files_given": [
+    "lib/sendf.c",
+    "lib/http_chunks.c",
+    "lib/request.c",
+    "lib/bufq.c",
+    "lib/http.c",
+    "lib/multi.c"
+  ],
+  "time_utc": "2026-12-11T14:25:19.987080+00:00",
+  "seconds": 436.0,
+  "usage": {
+    "promptTokenCount": 116642,
+    "candidatesTokenCount": 360,
+    "totalTokenCount": 199758,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 116642
+      }
+    ],
+    "thoughtsTokenCount": 82756,
+    "serviceTier": "standard"
+  },
+  "settings": "API defaults (no temperature/top_p set)"
+}

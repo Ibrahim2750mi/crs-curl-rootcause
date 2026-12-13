@@ -1,0 +1,23 @@
+diff --git a/agents/gemini_cli.md b/agents/gemini_cli.md
+index 75bd708..356a0d7 100644
+--- a/agents/gemini_cli.md
++++ b/agents/gemini_cli.md
+@@ -13,6 +13,8 @@ You are fixing a **{sanitizer}** vulnerability in a {language} project.
+ - Boot-time input paths are fixed for this run. No new POVs, bug-candidates, diff files, or seed files will appear after startup.
+ - If your fix doesn't work, re-check the available evidence and reconsider the root cause.
+ - Your patch must be semantically correct — fix the root cause, not just the symptom. Write code that a maintainer would accept upstream.
++- The crash site may not be the root cause; trace where the bad length comes from.
++- If your patch changes a variable's behavior, check its other uses.
+ 
+ {workflow_section}
+ {pov_section}
+diff --git a/oss-crs/crs.yaml b/oss-crs/crs.yaml
+index 003bb0c..3ce4498 100644
+--- a/oss-crs/crs.yaml
++++ b/oss-crs/crs.yaml
+@@ -38,4 +38,4 @@ supported_target:
+     - x86_64
+ 
+ required_llms:
+-  - gemini-3-pro-preview
++  - gemini-3.8-flash  # was gemini-3-pro-preview; set to the model used in all our experiments

@@ -1,0 +1,577 @@
+YOLO mode is enabled. All tool calls will be automatically approved.
+YOLO mode is enabled. All tool calls will be automatically approved.
+Attempt 1 failed with status 503. Retrying with backoff... _ApiError: {"error":{"message":"litellm.ServiceUnavailableError: GeminiException - {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"internal_server_error","param":null,"code":"503"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 503
+}
+Attempt 2 failed with status 503. Retrying with backoff... _ApiError: {"error":{"message":"litellm.ServiceUnavailableError: GeminiException - {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"internal_server_error","param":null,"code":"503"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 503
+}
+Error executing tool read_file: Path not in workspace: Attempted path "/work/agent/pov_base/stderr.log" resolves outside the allowed workspace directories: /src or the project temp directory: /root/.gemini/tmp/src
+Error generating content via API. Full report available at: /tmp/gemini-client-error-generateJson-api-2026-12-12T08-16-31-481Z.json _ApiError: {"error":{"message":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key.","type":"invalid_request_error","param":null,"code":"400","provider_specific_fields":{"error":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key."}}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35929:7
+    at async Models.generateContent (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36988:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278082:26
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async BaseLlmClient._generateWithRetry (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275339:14)
+    at async BaseLlmClient.generateJson (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275246:21)
+    at async LoopDetectionService.queryLoopDetectionModel (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:313641:23) {
+  status: 400
+}
+Error generating content via API. Full report available at: /tmp/gemini-client-error-generateJson-api-2026-12-12T08-19-13-398Z.json _ApiError: {"error":{"message":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key.","type":"invalid_request_error","param":null,"code":"400","provider_specific_fields":{"error":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key."}}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35929:7
+    at async Models.generateContent (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36988:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278082:26
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async BaseLlmClient._generateWithRetry (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275339:14)
+    at async BaseLlmClient.generateJson (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275246:21)
+    at async LoopDetectionService.queryLoopDetectionModel (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:313641:23) {
+  status: 400
+}
+Error generating content via API. Full report available at: /tmp/gemini-client-error-generateJson-api-2026-12-12T08-23-31-052Z.json _ApiError: {"error":{"message":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key.","type":"invalid_request_error","param":null,"code":"400","provider_specific_fields":{"error":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key."}}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35929:7
+    at async Models.generateContent (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36988:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278082:26
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async BaseLlmClient._generateWithRetry (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275339:14)
+    at async BaseLlmClient.generateJson (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275246:21)
+    at async LoopDetectionService.queryLoopDetectionModel (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:313641:23) {
+  status: 400
+}
+Error generating content via API. Full report available at: /tmp/gemini-client-error-generateJson-api-2026-12-12T08-27-41-724Z.json _ApiError: {"error":{"message":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key.","type":"invalid_request_error","param":null,"code":"400","provider_specific_fields":{"error":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key."}}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35929:7
+    at async Models.generateContent (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36988:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278082:26
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async BaseLlmClient._generateWithRetry (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275339:14)
+    at async BaseLlmClient.generateJson (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275246:21)
+    at async LoopDetectionService.queryLoopDetectionModel (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:313641:23) {
+  status: 400
+}
+Error generating content via API. Full report available at: /tmp/gemini-client-error-generateJson-api-2026-12-12T08-35-19-552Z.json _ApiError: {"error":{"message":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key.","type":"invalid_request_error","param":null,"code":"400","provider_specific_fields":{"error":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key."}}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35929:7
+    at async Models.generateContent (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36988:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278082:26
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async BaseLlmClient._generateWithRetry (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275339:14)
+    at async BaseLlmClient.generateJson (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275246:21)
+    at async LoopDetectionService.queryLoopDetectionModel (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:313641:23) {
+  status: 400
+}
+Attempt 1 failed with status 503. Retrying with backoff... _ApiError: {"error":{"message":"litellm.ServiceUnavailableError: GeminiException - {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"internal_server_error","param":null,"code":"503"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 503
+}
+Attempt 1 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h18m57.258611158s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83937s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Error generating content via API. Full report available at: /tmp/gemini-client-error-generateJson-api-2026-12-12T08-44-28-553Z.json _ApiError: {"error":{"message":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key.","type":"invalid_request_error","param":null,"code":"400","provider_specific_fields":{"error":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key."}}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35929:7
+    at async Models.generateContent (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36988:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278082:26
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async BaseLlmClient._generateWithRetry (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275339:14)
+    at async BaseLlmClient.generateJson (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275246:21)
+    at async LoopDetectionService.queryLoopDetectionModel (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:313641:23) {
+  status: 400
+}
+Attempt 1 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h15m29.091229468s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83729s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 2 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h15m20.518236143s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83720s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 3 failed with status 503. Retrying with backoff... _ApiError: {"error":{"message":"litellm.ServiceUnavailableError: GeminiException - {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"internal_server_error","param":null,"code":"503"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 503
+}
+Attempt 1 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h13m28.926586973s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83608s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 2 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h13m20.695410845s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83600s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 1 failed with status 503. Retrying with backoff... _ApiError: {"error":{"message":"litellm.ServiceUnavailableError: GeminiException - {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"internal_server_error","param":null,"code":"503"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 503
+}
+Attempt 2 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h11m42.921524928s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83502s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 1 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h9m3.819997249s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83343s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 2 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h8m54.842332105s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83334s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 3 failed: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.8-flash, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 40.044934285s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://aistudio.google.com/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "description": "Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count",
+            "quotaId": "GenerateContentInputTokensPerModelPerMinute-FreeTier",
+            "quotaDimensions": {
+              "model": "gemini-3.8-flash",
+              "location": "global"
+            },
+            "quotaValue": "250000"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "40s"
+      }
+    ]
+  }
+}
+
+
+LiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.. Retrying after 47014ms...
+Attempt 1 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h7m33.631607396s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83253s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Error generating content via API. Full report available at: /tmp/gemini-client-error-generateJson-api-2026-12-12T08-53-46-708Z.json _ApiError: {"error":{"message":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key.","type":"invalid_request_error","param":null,"code":"400","provider_specific_fields":{"error":"agenerate_content: Invalid model name passed in model=gemini-3-flash-preview. Call `/v1/models` to view available models for your key."}}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35929:7
+    at async Models.generateContent (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36988:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278082:26
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async BaseLlmClient._generateWithRetry (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275339:14)
+    at async BaseLlmClient.generateJson (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275246:21)
+    at async LoopDetectionService.queryLoopDetectionModel (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:313641:23) {
+  status: 400
+}
+Attempt 1 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h6m10.656540827s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83170s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 2 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h6m1.866912975s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83161s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 3 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h5m48.563856341s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83148s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 1 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h5m6.366530061s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83106s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 2 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h4m57.964128636s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83097s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 3 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h4m45.292513926s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83085s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 4 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h4m15.399365513s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83055s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 5 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h3m33.389583726s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"83013s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 6 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h2m53.593740342s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"82973s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 1 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h2m7.961344837s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"82927s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 1 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h1m55.288802281s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"82915s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 2 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h1m48.116828773s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"82908s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 3 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h1m34.565908811s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"82894s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 4 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h1m6.138843339s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"82866s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 5 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23h26.446222016s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"82826s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 6 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h59m43.497494507s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"82783s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 7 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h59m10.009192903s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"82750s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 8 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h58m37.620275078s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"82717s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Attempt 9 failed with status 429. Retrying with backoff... _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h58m3.864554673s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"82683s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+Error when talking to Gemini API Full report available at: /tmp/gemini-client-error-Turn.run-sendMessageStream-2026-12-12T09-02-36-067Z.json _ApiError: {"error":{"message":"litellm.RateLimitError: litellm.RateLimitError: geminiException - {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h57m24.090874957s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"82644s\"\n      }\n    ]\n  }\n}\n\n\nLiteLLM: model group 'gemini-3.8-flash' failed with the error above. No fallback was attempted.","type":"throttling_error","param":null,"code":"429"}}
+    at throwErrorIfNotOK (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:36178:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:35941:7
+    at async Models.generateContentStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ETUADTWF.js:37037:16)
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:278125:19
+    at async file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:255118:23
+    at async retryWithBackoff (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:275082:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310999:28)
+    at async GeminiChat.streamWithRetries (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:310837:29)
+    at async Turn.run (file:///usr/lib/node_modules/@google/gemini-cli/bundle/chunk-ZTFHMKKJ.js:311329:24) {
+  status: 429
+}
+An unexpected critical error occurred:[object Object]

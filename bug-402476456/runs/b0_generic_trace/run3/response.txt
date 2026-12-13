@@ -1,0 +1,29 @@
+An analysis of the value trace and crash stack reveals the following:
+
+1. During `Curl_pretransfer()`, `data->state.infilesize` was initialized to the length of `data->set.postfields` (43 bytes).
+2. During the first request, `cr_lc_read()` performed line-end conversion (`\n` to `\r\n`) and executed `data->state.infilesize++` for each newline converted, erroneously mutating `data->state.infilesize` from 43 to 45.
+3. When the request was retried/rewound, `set_reader()` was called again and initialized the buffer reader using `data->state.infilesize` (now 45) as `ctx->blen`.
+4. `cr_buf_read()` subsequently attempted to `memcpy` 45 bytes from `data->set.postfields`, overflowing the 44-byte heap buffer.
+
+`data->state.infilesize` represents the size of the underlying input data before transformation and is used when initializing or resetting input readers. It must not be incremented during stream reading in `cr_lc_read()`.
+
+Here is the diff that removes the invalid `data->state.infilesize` increment:
+
+```diff
+--- a/lib/sendf.c
++++ b/lib/sendf.c
+@@ -1033,12 +1033,6 @@ static CURLcode cr_lc_read(struct Curl_easy *data,
+       if(result)
+         return result;
+       start = i + 1;
+-      if(!data->set.crlf && (data->state.infilesize != -1)) {
+-        /* we are here only because FTP is in ASCII mode...
+-           bump infilesize for the LF we just added */
+-        data->state.infilesize++;
+-        /* comment: this might work for FTP, but in HTTP we could not change
+-         * the content length after having started the request... */
+-      }
+     }
+ 
+     if(start < i) { /* leftover */
+```

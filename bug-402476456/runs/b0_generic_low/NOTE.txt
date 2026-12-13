@@ -1,0 +1,4 @@
+run1 (thinking_level=low): hidden thinking 0 (thoughtsTokenCount absent), but VISIBLE output 65,532 tokens of
+out-loud reasoning ("WAIT! ...") -> hit the 65,536 outputTokenLimit, no diff. Low thinking moved the reasoning
+into the visible answer instead of shortening it. Stopped after run1 as instructed (no output -> report).
+A run2 was started by mistake (extractor bug treated the monologue as a diff) and killed before it returned.

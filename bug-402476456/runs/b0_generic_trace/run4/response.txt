@@ -1,0 +1,43 @@
+An AddressSanitizer heap-buffer-overflow was triggered in `cr_buf_read` when reading from `data->set.postfields`.
+
+### Root Cause
+1. In `do_init_reader_stack` (`lib/sendf.c`), line-end conversion (`cr_lc`) was added to the reader stack if `data->set.crlf` was set or if `data->state.prefer_ascii` was true (when `CURL_PREFER_LF_LINEENDS` is defined). However, `data->state.prefer_ascii` is set by `CURLOPT_TRANSFERTEXT`, which is only applicable to FTP ASCII transfers and should have no effect on HTTP.
+2. Because `cr_lc` was added to an HTTP transfer, each newline read during the transfer resulted in `cr_lc_read` executing:
+   ```c
+   if(!data->set.crlf && (data->state.infilesize != -1)) {
+     data->state.infilesize++;
+   }
+   ```
+   under the assumption that `!data->set.crlf` only happens in FTP ASCII mode.
+3. This incremented `data->state.infilesize` beyond the actual allocation size of `data->set.postfields`. On a subsequent request (e.g. redirect or auth retry), `set_reader` in `lib/http.c` initialized `Curl_creader_set_buf` using the corrupted `data->state.infilesize`, causing `cr_buf_read` to read past the end of the heap-allocated buffer.
+
+### Fix
+Ensure line conversion via `data->state.prefer_ascii` in `do_init_reader_stack` and the `infilesize` increment in `cr_lc_read` are only performed for FTP/FTPS transfers.
+
+```diff
+--- a/lib/sendf.c
++++ b/lib/sendf.c
+@@ -1033,7 +1033,9 @@ static CURLcode cr_lc_read(struct Curl_easy *data,
+       if(result)
+         return result;
+       start = i + 1;
+-      if(!data->set.crlf && (data->state.infilesize != -1)) {
++      if(!data->set.crlf && (data->state.infilesize != -1) &&
++         data->conn &&
++         (data->conn->handler->protocol & (CURLPROTO_FTP | CURLPROTO_FTPS))) {
+         /* we are here only because FTP is in ASCII mode...
+            bump infilesize for the LF we just added */
+         data->state.infilesize++;
+@@ -1118,7 +1120,8 @@ static CURLcode do_init_reader_stack(struct Curl_easy *data,
+   /* if we do not have 0 length init, and crlf conversion is wanted,
+    * add the reader for it */
+   if(clen && (data->set.crlf
+-#ifdef CURL_PREFER_LF_LINEENDS
++#if defined(CURL_PREFER_LF_LINEENDS)
++     || (data->state.prefer_ascii && data->conn &&
++         (data->conn->handler->protocol & (CURLPROTO_FTP | CURLPROTO_FTPS)))
+-     || data->state.prefer_ascii
+ #endif
+     )) {
+     result = cr_lc_add(data);
+```

@@ -1,0 +1,34 @@
+An analysis of the crash and value trace reveals the following:
+
+1. In `do_init_reader_stack()` (`lib/sendf.c`), `cr_lc_add()` (line-end conversion reader) was being added whenever `data->state.prefer_ascii` was true (set via `CURLOPT_TRANSFERTEXT`) on platforms defining `CURL_PREFER_LF_LINEENDS`, regardless of whether the connection was FTP or HTTP.
+2. `CURLOPT_TRANSFERTEXT` / `data->state.prefer_ascii` is only intended for FTP ASCII transfer mode. For HTTP uploads, line conversion should only happen if `data->set.crlf` (`CURLOPT_CRLF`) is set.
+3. In `cr_lc_read()`, whenever an LF was converted to CRLF, it assumed that `!data->set.crlf` implied FTP ASCII mode (`/* we are here only because FTP is in ASCII mode... */`) and incremented `data->state.infilesize`.
+4. As a result, during an HTTP POST transfer with `prefer_ascii` enabled, `data->state.infilesize` was incremented beyond the actual size of `data->set.postfields`. On a subsequent request (e.g., following a redirect, retry, or authentication round-trip), `set_reader()` read the inflated `data->state.infilesize` and called `Curl_creader_set_buf()` with a length greater than the allocated buffer, causing a heap-buffer-overflow in `cr_buf_read()` when copying data.
+
+The fix ensures that `data->state.prefer_ascii` triggers line conversion only for FTP/FTPS connections in `do_init_reader_stack()`, and that `cr_lc_read()` only increments `infilesize` for FTP/FTPS connections.
+
+```diff
+--- a/lib/sendf.c
++++ b/lib/sendf.c
+@@ -1033,7 +1033,8 @@ static CURLcode cr_lc_read(struct Curl_easy *data,
+       if(result)
+         return result;
+       start = i + 1;
+-      if(!data->set.crlf && (data->state.infilesize != -1)) {
++      if(!data->set.crlf && (data->state.infilesize != -1) &&
++         data->conn && (data->conn->handler->protocol & PROTO_FAMILY_FTP)) {
+         /* we are here only because FTP is in ASCII mode...
+            bump infilesize for the LF we just added */
+         data->state.infilesize++;
+@@ -1120,7 +1121,8 @@ static CURLcode do_init_reader_stack(struct Curl_easy *data,
+   /* if we do not have 0 length init, and crlf conversion is wanted,
+    * add the reader for it */
+   if(clen && (data->set.crlf
+ #ifdef CURL_PREFER_LF_LINEENDS
+-     || data->state.prefer_ascii
++     || (data->state.prefer_ascii && data->conn &&
++         (data->conn->handler->protocol & PROTO_FAMILY_FTP))
+ #endif
+     )) {
+     result = cr_lc_add(data);
+```
