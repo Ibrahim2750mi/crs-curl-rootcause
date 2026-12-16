@@ -1,0 +1,521 @@
+[
+ {
+  "id": 42477466,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "65fda739ee35",
+  "crash": null,
+  "fix": {
+   "date": "2019-08-24",
+   "title": "http: the 'closed' struct field is used by both ngh2 and ngh3",
+   "files": [
+    "lib/http.h",
+    "lib/vquic/ngtcp2.c"
+   ],
+   "funcs": [
+    "http_request"
+   ]
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42478820,
+  "type": "Heap-use-after-free READ 6",
+  "sha": "02c6b984cb7a",
+  "crash": {
+   "func": "seturl",
+   "file": "lib/urlapi.c",
+   "line": 930
+  },
+  "fix": {
+   "date": "2019-10-03",
+   "title": "urlapi: fix use-after-free bug",
+   "files": [
+    "lib/urlapi.c"
+   ],
+   "funcs": [
+    "free_urlhandle",
+    "seturl"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42478821,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "02c6b984cb7a",
+  "crash": {
+   "func": "seturl",
+   "file": "lib/urlapi.c",
+   "line": 934
+  },
+  "fix": {
+   "date": "2019-10-03",
+   "title": "urlapi: fix use-after-free bug",
+   "files": [
+    "lib/urlapi.c"
+   ],
+   "funcs": [
+    "free_urlhandle",
+    "seturl"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42505099,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "0b664ba96843",
+  "crash": {
+   "func": "setcharset",
+   "file": "lib/curl_fnmatch.c",
+   "line": 135
+  },
+  "fix": {
+   "date": "2017-11-10",
+   "title": "wildcardmatch: fix heap buffer overflow in setcharset",
+   "files": [
+    "lib/curl_fnmatch.c"
+   ],
+   "funcs": [
+    "setcharset"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42508326,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "2a1951519e78",
+  "crash": {
+   "func": "h2_session_send",
+   "file": "lib/http2.c",
+   "line": 1612
+  },
+  "fix": {
+   "date": "2022-02-09",
+   "title": "http2: fix the array copy to nghttp2_nv",
+   "files": [
+    "lib/http2.c"
+   ],
+   "funcs": [
+    "http2_send"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42508327,
+  "type": "Heap-use-after-free READ 3",
+  "sha": "2a1951519e78",
+  "crash": {
+   "func": "h2_session_send",
+   "file": "lib/http2.c",
+   "line": 1612
+  },
+  "fix": {
+   "date": "2022-02-09",
+   "title": "http2: fix the array copy to nghttp2_nv",
+   "files": [
+    "lib/http2.c"
+   ],
+   "funcs": [
+    "http2_send"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42512028,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "b399b04902c4",
+  "crash": {
+   "func": "Curl_fillreadbuffer",
+   "file": "lib/transfer.c",
+   "line": 138
+  },
+  "fix": {
+   "date": "2017-12-22",
+   "title": "build: Fixed incorrect script termination from commit ad1dc10e61",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42516706,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "8dd4edeb90ab",
+  "crash": {
+   "func": "pop3_get_message",
+   "file": "lib/pop3.c",
+   "line": 256
+  },
+  "fix": {
+   "date": "2018-01-13",
+   "title": "smtp/pop3/imap_get_message: decrease the data length too...",
+   "files": [
+    "lib/imap.c",
+    "lib/pop3.c",
+    "lib/smtp.c"
+   ],
+   "funcs": [
+    "Copyright",
+    "imap_get_message",
+    "pop3_get_message",
+    "smtp_get_message"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42517205,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "cb5accab9ee3",
+  "crash": {
+   "func": "loop",
+   "file": "lib/curl_fnmatch.c",
+   "line": 326
+  },
+  "fix": {
+   "date": "2018-01-13",
+   "title": "ftp-wildcard: fix matching an empty string with \"*[^a]\"",
+   "files": [
+    "lib/curl_fnmatch.c"
+   ],
+   "funcs": [
+    "Copyright",
+    "loop"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42518826,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "cb5accab9ee3",
+  "crash": {
+   "func": "loop",
+   "file": "lib/curl_fnmatch.c",
+   "line": 339
+  },
+  "fix": {
+   "date": "2018-01-13",
+   "title": "ftp-wildcard: fix matching an empty string with \"*[^a]\"",
+   "files": [
+    "lib/curl_fnmatch.c"
+   ],
+   "funcs": [
+    "Copyright",
+    "loop"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42519094,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "cb5accab9ee3",
+  "crash": {
+   "func": "loop",
+   "file": "lib/curl_fnmatch.c",
+   "line": 389
+  },
+  "fix": {
+   "date": "2018-01-13",
+   "title": "ftp-wildcard: fix matching an empty string with \"*[^a]\"",
+   "files": [
+    "lib/curl_fnmatch.c"
+   ],
+   "funcs": [
+    "Copyright",
+    "loop"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42522403,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f5e0f52dd3ba",
+  "crash": {
+   "func": "rtsp_rtp_readwrite",
+   "file": "lib/rtsp.c",
+   "line": 683
+  },
+  "fix": {
+   "date": "2023-03-17",
+   "title": "Revert \"rtsp: use dynbuf instead of custom reallocs\"",
+   "files": [
+    "lib/rtsp.c",
+    "lib/rtsp.h"
+   ],
+   "funcs": [
+    "Curl_rtsp_parseheader",
+    "rtsp_disconnect",
+    "rtsp_rtp_readwrite",
+    "rtsp_setup_connection"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42527642,
+  "type": "Heap-double-free",
+  "sha": "b8dabfb1e1ec",
+  "crash": {
+   "func": "curl_slist_free_all",
+   "file": "lib/slist.c",
+   "line": 142
+  },
+  "fix": {
+   "date": "2023-09-01",
+   "title": "awssiv4: avoid freeing the date pointer on error",
+   "files": [
+    "lib/http_aws_sigv4.c"
+   ],
+   "funcs": [
+    "make_headers"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42527939,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "a1532a33b3eb",
+  "crash": {
+   "func": "canon_query",
+   "file": "lib/http_aws_sigv4.c",
+   "line": 426
+  },
+  "fix": {
+   "date": "2023-09-10",
+   "title": "aws_sigv4: the query canon code miscounted URL encoded input",
+   "files": [
+    "lib/http_aws_sigv4.c"
+   ],
+   "funcs": [
+    "Curl_output_aws_sigv4",
+    "canon_query"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42530888,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "d52dc4760f6d",
+  "crash": {
+   "func": "rtsp_rtp_readwrite",
+   "file": "lib/rtsp.c",
+   "line": 716
+  },
+  "fix": {
+   "date": "2018-03-08",
+   "title": "readwrite: make sure excess reads don't go beyond buffer end",
+   "files": [
+    "lib/transfer.c"
+   ],
+   "funcs": [
+    "readwrite_data"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42532203,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "c2d973627bab",
+  "crash": {
+   "func": "ftp_endofresp",
+   "file": "lib/ftp.c",
+   "line": 537
+  },
+  "fix": {
+   "date": "2024-01-21",
+   "title": "pingpong: stop using the download buffer",
+   "files": [
+    "lib/ftp.c",
+    "lib/imap.c",
+    "lib/pingpong.c",
+    "lib/pingpong.h",
+    "lib/pop3.c",
+    "lib/smtp.c"
+   ],
+   "funcs": [
+    "Curl_GetFTPResponse",
+    "Curl_debug",
+    "Curl_pp_flushsend",
+    "Curl_pp_init",
+    "Curl_pp_readresp",
+    "Curl_pp_sendf",
+    "Curl_pp_setup",
+    "Curl_pp_statemach",
+    "Curl_pp_vsendf",
+    "DEBUGASSERT",
+    "DEBUGF",
+    "ReceivedServerConnect",
+    "ftp_connect",
+    "ftp_readresp",
+    "ftp_state_get_resp",
+    "ftp_state_mdtm_resp",
+    "ftp_state_pasv_resp",
+    "ftp_state_size_resp",
+    "ftp_statemachine",
+    "imap_connect",
+    "imap_endofresp",
+    "imap_state_capability_resp",
+    "imap_state_fetch_resp",
+    "imap_state_listsearch_resp",
+    "imap_state_select_resp",
+    "imap_state_starttls_resp",
+    "infof",
+    "outside",
+    "pingpong_read",
+    "pop3_connect",
+    "pop3_endofresp",
+    "pop3_state_capa_resp",
+    "pop3_state_command_resp",
+    "pop3_state_servergreet_resp",
+    "pop3_state_starttls_resp",
+    "smtp_connect",
+    "smtp_endofresp",
+    "smtp_perform",
+    "smtp_state_command_resp",
+    "smtp_state_ehlo_resp",
+    "smtp_state_starttls_resp"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42537800,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "8c7b3737d29e",
+  "crash": {
+   "func": "rtsp_rtp_readwrite",
+   "file": "lib/rtsp.c",
+   "line": 704
+  },
+  "fix": {
+   "date": "2018-03-24",
+   "title": "http: restore buffer pointer when bad response-line is parsed",
+   "files": [
+    "lib/http.c"
+   ],
+   "funcs": [
+    "Curl_http_readwrite_headers"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42539525,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "3c630f9b0af0",
+  "crash": {
+   "func": "addbyter",
+   "file": "lib/mprintf.c",
+   "line": 988
+  },
+  "fix": {
+   "date": "2018-04-25",
+   "title": "strcpy_url: only %-encode values >= 0x80",
+   "files": [
+    "lib/transfer.c"
+   ],
+   "funcs": [
+    "strcpy_url"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42539527,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "3c630f9b0af0",
+  "crash": {
+   "func": "strcpy_url",
+   "file": "lib/transfer.c",
+   "line": 1527
+  },
+  "fix": {
+   "date": "2018-04-25",
+   "title": "strcpy_url: only %-encode values >= 0x80",
+   "files": [
+    "lib/transfer.c"
+   ],
+   "funcs": [
+    "strcpy_url"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42539533,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "3c630f9b0af0",
+  "crash": {
+   "func": "strcpy_url",
+   "file": "lib/transfer.c",
+   "line": 1540
+  },
+  "fix": {
+   "date": "2018-04-25",
+   "title": "strcpy_url: only %-encode values >= 0x80",
+   "files": [
+    "lib/transfer.c"
+   ],
+   "funcs": [
+    "strcpy_url"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42539540,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "3c630f9b0af0",
+  "crash": {
+   "func": "curl_mvsnprintf",
+   "file": "lib/mprintf.c",
+   "line": 1013
+  },
+  "fix": {
+   "date": "2018-04-25",
+   "title": "strcpy_url: only %-encode values >= 0x80",
+   "files": [
+    "lib/transfer.c"
+   ],
+   "funcs": [
+    "strcpy_url"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 402476456,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "3c9a1d3fcf14",
+  "crash": {
+   "func": "cr_buf_read",
+   "file": "lib/sendf.c",
+   "line": 1298
+  },
+  "fix": {
+   "date": "2025-03-12",
+   "title": "sendf: client reader line conversion: do not change data->state.infilesize",
+   "files": [
+    "lib/ftp.c",
+    "lib/sendf.c"
+   ],
+   "funcs": [
+    "cr_buf_needs_rewind",
+    "cr_buf_rewind",
+    "cr_lc_read",
+    "ftp_done"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ }
+]

@@ -41,7 +41,8 @@ One bug, small N (≤5 runs per setup), one model, free-tier API. 304 of curl's 
   value trace (`trace/`, `TRACE_PROCEDURE.md`), maintainers' fix (`reference/`).
 - `b1/` — OSS-CRS setup for crs-gemini-cli: target from the ARVO image, compose + LiteLLM config (key names only),
   `crs-gemini-cli.patch` (2 prompt lines + `required_llms`, on Team-Atlanta/crs-gemini-cli@23d9bb4), run logs.
-- `survey/` — where curl's ARVO heap bugs were fixed relative to the crash ([SURVEY.md](survey/SURVEY.md)).
+- `survey/` — where curl's ARVO heap bugs were fixed relative to the crash ([SURVEY.md](survey/SURVEY.md), hand-checked),
+  and the same check run automatically on libxml2, Ghostscript and others ([SURVEY2_OTHER_PROJECTS.md](survey/SURVEY2_OTHER_PROJECTS.md)).
 - `docs/` — curl CVE survey, ARVO curl bug list, notes on crs-vincent.
 - `setup/` — OSS-CRS local setup notes and the libxml2 crs-libfuzzer run.
 

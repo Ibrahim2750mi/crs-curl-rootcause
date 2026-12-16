@@ -1,0 +1,1202 @@
+[
+ {
+  "id": 42470093,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "2dde6c803a9e",
+  "crash": {
+   "func": "hb_ot_layout_lookups_substitute_closure",
+   "file": "src/hb-ot-layout.cc",
+   "line": 972
+  },
+  "fix": {
+   "date": "2018-08-28",
+   "title": "Explicitly pass reference in hb_auto_t constructor",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42470096,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "2dde6c803a9e",
+  "crash": {
+   "func": "hb_ot_layout_lookups_substitute_closure",
+   "file": "src/hb-ot-layout.cc",
+   "line": 972
+  },
+  "fix": {
+   "date": "2018-08-28",
+   "title": "Explicitly pass reference in hb_auto_t constructor",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42470379,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "67449c39331b",
+  "crash": {
+   "func": "hb_face_create",
+   "file": "src/hb-face.cc",
+   "line": 196
+  },
+  "fix": {
+   "date": "2018-09-14",
+   "title": "Don't dereference offset before check_struct()",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42470383,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "f8ccb545c47a",
+  "crash": {
+   "func": "OT::cmap::accelerator_t::init(hb_face_t*)",
+   "file": "src/./hb-ot-cmap-table.hh",
+   "line": 1027
+  },
+  "fix": {
+   "date": "2018-09-14",
+   "title": "[dfont] Disable null-processsing for offsets",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42470395,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f8ccb545c47a",
+  "crash": {
+   "func": "hb_font_create",
+   "file": "src/hb-font.cc",
+   "line": 1282
+  },
+  "fix": {
+   "date": "2018-09-14",
+   "title": "[dfont] Disable null-processsing for offsets",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42470972,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "210f899acad1",
+  "crash": {
+   "func": "hb_ot_layout_has_kerning(hb_face_t*)",
+   "file": "src/hb-ot-layout.cc",
+   "line": 99
+  },
+  "fix": {
+   "date": "2018-10-10",
+   "title": "[kern] Sanitize 4 bytes, not 2",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42470989,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "e940530c9723",
+  "crash": {
+   "func": "hb_aat_layout_has_positioning(hb_face_t*)",
+   "file": "src/hb-aat-layout.cc",
+   "line": 95
+  },
+  "fix": {
+   "date": "2018-10-11",
+   "title": "[aat] Fix mul overflow",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42470991,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "2c824d3644e1",
+  "crash": {
+   "func": "hb_ot_shape_internal(hb_ot_shape_context_t*)",
+   "file": "src/hb-ot-shape.cc",
+   "line": 953
+  },
+  "fix": {
+   "date": "2018-10-11",
+   "title": "[aat] Fix two wrongs that made a right before!",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42471044,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "40f2b9355cf8",
+  "crash": {
+   "func": "hb_ot_shape_internal(hb_ot_shape_context_t*)",
+   "file": "src/hb-ot-shape.cc",
+   "line": 959
+  },
+  "fix": {
+   "date": "2018-10-14",
+   "title": "[kerx] Fix Format1 sanitize",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42471086,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "2c824d3644e1",
+  "crash": {
+   "func": "hb_ot_shape_internal(hb_ot_shape_context_t*)",
+   "file": "src/hb-ot-shape.cc",
+   "line": 953
+  },
+  "fix": {
+   "date": "2018-10-11",
+   "title": "[aat] Fix two wrongs that made a right before!",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42471105,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "4c27da7638f6",
+  "crash": null,
+  "fix": {
+   "date": "2018-10-16",
+   "title": "[CBDT] Fix more offsetting",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42471140,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "68b705076808",
+  "crash": {
+   "func": "hb_aat_layout_has_positioning(hb_face_t*)",
+   "file": "src/hb-aat-layout.cc",
+   "line": 208
+  },
+  "fix": {
+   "date": "2018-10-20",
+   "title": "[kerx] Fix sanitize of KerxSubtableFormat2::array read",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42471169,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "00fdbca4f6a5",
+  "crash": {
+   "func": "hb_aat_layout_has_positioning(hb_face_t*)",
+   "file": "src/hb-aat-layout.cc",
+   "line": 208
+  },
+  "fix": {
+   "date": "2018-10-20",
+   "title": "[aat] Fix LookupFormat10 sanitize",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42471184,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "00fdbca4f6a5",
+  "crash": {
+   "func": "hb_aat_layout_has_positioning(hb_face_t*)",
+   "file": "src/hb-aat-layout.cc",
+   "line": 208
+  },
+  "fix": {
+   "date": "2018-10-20",
+   "title": "[aat] Fix LookupFormat10 sanitize",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42471192,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "aa5af8d04152",
+  "crash": {
+   "func": "hb_subset",
+   "file": "src/hb-subset.cc",
+   "line": 271
+  },
+  "fix": {
+   "date": "2018-10-23",
+   "title": "Fix size calculation in DEFINE_SIZE_ARRAY_SIZED.",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42471374,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "8d98c51d133b",
+  "crash": {
+   "func": "hb_ot_shape_internal(hb_ot_shape_context_t*)",
+   "file": "src/hb-ot-shape.cc",
+   "line": 991
+  },
+  "fix": {
+   "date": "2018-11-03",
+   "title": "[kern] Third try fix access violation in Format3",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42471394,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "6482fda519ca",
+  "crash": null,
+  "fix": {
+   "date": "2018-11-05",
+   "title": "[fuzzing] Fuzz glyph-id etc in test-ot-face",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42471424,
+  "type": "Heap-buffer-overflow READ 5",
+  "sha": "64f0becd89cc",
+  "crash": null,
+  "fix": {
+   "date": "2018-11-07",
+   "title": "[post] Fix bound checking",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42471681,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "8dcc1913a167",
+  "crash": {
+   "func": "hb_ot_layout_has_kerning(hb_face_t*)",
+   "file": "src/hb-ot-layout.cc",
+   "line": 65
+  },
+  "fix": {
+   "date": "2018-11-24",
+   "title": "[kerx/morx] Make sure object length is sanitized before accessing it",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42471685,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "8dcc1913a167",
+  "crash": {
+   "func": "hb_ot_layout_has_kerning(hb_face_t*)",
+   "file": "src/hb-ot-layout.cc",
+   "line": 65
+  },
+  "fix": {
+   "date": "2018-11-24",
+   "title": "[kerx/morx] Make sure object length is sanitized before accessing it",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42471829,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "010e2ddb384b",
+  "crash": {
+   "func": "hb_ot_shape_internal(hb_ot_shape_context_t*)",
+   "file": "src/hb-ot-shape.cc",
+   "line": 975
+  },
+  "fix": {
+   "date": "2018-12-05",
+   "title": "minimized test case for oss-fuzz issue 11674",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42471892,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "c31092ab3464",
+  "crash": {
+   "func": "hb_subset",
+   "file": "src/hb-subset.cc",
+   "line": 282
+  },
+  "fix": {
+   "date": "2018-12-06",
+   "title": "sanitize variationStore in CFF2 against its size",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42472478,
+  "type": "Heap-double-free",
+  "sha": "3b81442cd5c1",
+  "crash": {
+   "func": "hb_subset",
+   "file": "src/hb-subset.cc",
+   "line": 266
+  },
+  "fix": {
+   "date": "2018-12-24",
+   "title": "[vector] Change pre-alloced count from 8 to 2",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42472557,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "7a6686a589ed",
+  "crash": {
+   "func": "hb_ot_shape_internal(hb_ot_shape_context_t*)",
+   "file": "src/hb-ot-shape.cc",
+   "line": 974
+  },
+  "fix": {
+   "date": "2019-01-14",
+   "title": "[AAT] Fix mort ContextualSubtable offset access",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42472801,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "cc8e9a436fa4",
+  "crash": {
+   "func": "hb_ot_shape_internal(hb_ot_shape_context_t*)",
+   "file": "src/hb-ot-shape.cc",
+   "line": 975
+  },
+  "fix": {
+   "date": "2019-01-17",
+   "title": "[AAT] Fully sanitize ankr table at sanitize time",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42474135,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "bcb4e505d6ff",
+  "crash": {
+   "func": "hb_subset",
+   "file": "src/hb-subset.cc",
+   "line": 285
+  },
+  "fix": {
+   "date": "2019-03-15",
+   "title": "cff2 subset fuzzer issues (#1619)",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42475136,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "503748d8a80d",
+  "crash": {
+   "func": "hb_subset",
+   "file": "src/hb-subset.cc",
+   "line": 309
+  },
+  "fix": {
+   "date": "2019-05-08",
+   "title": "[name] Sanitize records for reals",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42475345,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "3efb7af7e280",
+  "crash": {
+   "func": "hb_subset",
+   "file": "src/hb-subset.cc",
+   "line": 296
+  },
+  "fix": {
+   "date": "2019-05-20",
+   "title": "[STAT] Fix sanitize condition",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42475449,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "993d81b9c57f",
+  "crash": {
+   "func": "hb_subset",
+   "file": "src/hb-subset.cc",
+   "line": 296
+  },
+  "fix": {
+   "date": "2019-05-14",
+   "title": "[subset] Add one ttf file with fvar/STAT tables to integration test",
+   "files": [
+    "src/hb-subset-input.cc",
+    "src/hb-subset-plan.cc",
+    "util/options-subset.cc"
+   ],
+   "funcs": [
+    "hb_subset_input_create_or_fail",
+    "hb_subset_plan_create",
+    "parse_nameids"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42479432,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "b2fcca6e14af",
+  "crash": {
+   "func": "hb_subset",
+   "file": "src/hb-subset.cc",
+   "line": 301
+  },
+  "fix": {
+   "date": "2019-10-24",
+   "title": " fuzzer crash fix",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42479443,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "defe9b6da018",
+  "crash": {
+   "func": "_ZN22hb_serialize_context_t5_copyIN2OT14UnsizedArrayOfINS1_7IntTypeItLj2EEEEEJRjEEEN10_hb_head_tIPT_JDTcldtfp_4copyfpTspcl10hb_forwardIT0_Efp1_EEEEE4typeERKS8_11hb_priorityILj1EEDpOSA_",
+   "file": "src/./hb-serialize.hh",
+   "line": 369
+  },
+  "fix": {
+   "date": "2019-10-25",
+   "title": "crash fix : Heap-buffer-overflow READ 2",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42479445,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "b2fcca6e14af",
+  "crash": {
+   "func": "_ZN19hb_subset_context_t9_dispatchIN2OT9ChainRuleEJRPK8hb_map_tS6_S6_EEEDTcldtfp_6subsetfpTspcl10hb_forwardIT0_Efp1_EEERKT_11hb_priorityILj1EEDpOS7_",
+   "file": "src/./hb-subset.hh",
+   "line": 47
+  },
+  "fix": {
+   "date": "2019-10-24",
+   "title": " fuzzer crash fix",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481044,
+  "type": "Heap-buffer-overflow READ 12",
+  "sha": "257a197ae723",
+  "crash": {
+   "func": "hb_subset",
+   "file": "src/hb-subset.cc",
+   "line": 312
+  },
+  "fix": {
+   "date": "2020-01-09",
+   "title": "Fail serialize when map has incorrect value",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481119,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "a32ecc15aec6",
+  "crash": {
+   "func": "hb_ot_layout_collect_lookups",
+   "file": "src/hb-ot-layout.cc",
+   "line": 1195
+  },
+  "fix": {
+   "date": "2020-01-11",
+   "title": "Fix collect lookups logic of FeatureVariationRecord",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481120,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "a32ecc15aec6",
+  "crash": {
+   "func": "hb_ot_layout_collect_lookups",
+   "file": "src/hb-ot-layout.cc",
+   "line": 1195
+  },
+  "fix": {
+   "date": "2020-01-11",
+   "title": "Fix collect lookups logic of FeatureVariationRecord",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481135,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "a32ecc15aec6",
+  "crash": {
+   "func": "hb_ot_layout_collect_lookups",
+   "file": "src/hb-ot-layout.cc",
+   "line": 1195
+  },
+  "fix": {
+   "date": "2020-01-11",
+   "title": "Fix collect lookups logic of FeatureVariationRecord",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481330,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "684ff3e0cd77",
+  "crash": {
+   "func": "_ZN19hb_subset_context_t9_dispatchIN2OT7PairSetEJRA2_KNS1_11ValueFormatEEEEDTcldtfp_6subsetfpTspcl10hb_forwardIT0_Efp1_EEERKT_11hb_priorityILj1EEDpOS7_",
+   "file": "src/./hb-subset.hh",
+   "line": 47
+  },
+  "fix": {
+   "date": "2020-01-23",
+   "title": "[ot-glyph] noop->nil, fix close path",
+   "files": [
+    "src/hb-ot-cff1-table.cc",
+    "src/hb-ot-cff2-table.cc",
+    "src/hb-ot-glyph.cc"
+   ],
+   "funcs": [
+    "_get_path",
+    "cff1_path_param_t",
+    "cff2_path_param_t",
+    "get_extents",
+    "get_path",
+    "hb_ot_glyph_decompose_funcs_create",
+    "hb_ot_glyph_decompose_funcs_set_close_path_func",
+    "init"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42481371,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "8614a30bc976",
+  "crash": {
+   "func": "hb_subset",
+   "file": "src/hb-subset.cc",
+   "line": 316
+  },
+  "fix": {
+   "date": "2020-01-21",
+   "title": "[subset] Fix sbix fuzz problem",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481822,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "97229244ebd2",
+  "crash": null,
+  "fix": {
+   "date": "2020-02-12",
+   "title": "[fuzzer] Fix hb-set-fuzzer minor overflow issue",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42482101,
+  "type": "Heap-use-after-free READ 2",
+  "sha": "8eba66c1c6d1",
+  "crash": {
+   "func": "hb_font_draw_glyph",
+   "file": "src/hb-draw.cc",
+   "line": 250
+  },
+  "fix": {
+   "date": "2020-02-27",
+   "title": "[gvar] Fix invalid memory access by refactoring GlyphVarData fetch logic",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42482121,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "61208401f41f",
+  "crash": {
+   "func": "hb_font_draw_glyph",
+   "file": "src/hb-draw.cc",
+   "line": 250
+  },
+  "fix": {
+   "date": "2020-02-28",
+   "title": "[gvar] Use hb_bytes_t.check_range instead having in house one",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42482143,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "758fda728ba5",
+  "crash": {
+   "func": "hb_font_draw_glyph",
+   "file": "src/hb-draw.cc",
+   "line": 250
+  },
+  "fix": {
+   "date": "2020-02-28",
+   "title": "[glyf] Don't accept gids higher than maxp's glyphs number",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42482235,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "99b5b3f1b125",
+  "crash": {
+   "func": "hb_font_draw_glyph",
+   "file": "src/hb-draw.cc",
+   "line": 250
+  },
+  "fix": {
+   "date": "2020-03-04",
+   "title": "[gvar] Make sure TupleVarHeader has the needed size",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42482308,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "0d729b4b7237",
+  "crash": {
+   "func": "hb_font_set_var_coords_normalized",
+   "file": "src/hb-font.cc",
+   "line": 2009
+  },
+  "fix": {
+   "date": "2020-03-07",
+   "title": "[avar] Fix out-of-bound read when input is bigger than all the coords",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42482850,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "57b7de032f60",
+  "crash": {
+   "func": "_ZN19hb_subset_context_t9_dispatchIN2OT8ClassDefEJEEEDTcldtfp_6subsetfpTspcl10hb_forwardIT0_Efp1_EEERKT_11hb_priorityILj1EEDpOS3_",
+   "file": "src/./hb-subset.hh",
+   "line": 47
+  },
+  "fix": {
+   "date": "2020-04-05",
+   "title": "[subset] Fail ClassDefFormat1 serialization if no space available",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42493112,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "5ca353a2d026",
+  "crash": null,
+  "fix": {
+   "date": "2021-02-12",
+   "title": "[subset] fix heap buffer overflow found by fuzzer.",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42493213,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "5ca353a2d026",
+  "crash": null,
+  "fix": {
+   "date": "2021-02-12",
+   "title": "[subset] fix heap buffer overflow found by fuzzer.",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42495043,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "adca4ce071d1",
+  "crash": null,
+  "fix": {
+   "date": "2021-03-30",
+   "title": "[subset] fixes https://oss-fuzz.com/testcase-detail/6173520787800064.",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42495573,
+  "type": "Heap-buffer-overflow READ 6",
+  "sha": "9dc9f0385dce",
+  "crash": null,
+  "fix": {
+   "date": "2021-04-08",
+   "title": "[subset] fix for fuzzer testcase: https://oss-fuzz.com/testcase-detail/5858518134554624",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42498506,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "7416faceeb7a",
+  "crash": null,
+  "fix": {
+   "date": "2021-07-07",
+   "title": "[subset] fuzzer fix: https://oss-fuzz.com/testcase-detail/5715464591376384",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42500367,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "34e0b28faef0",
+  "crash": null,
+  "fix": {
+   "date": "2021-08-19",
+   "title": "[subset] make glyph-names option match fonttools behavior",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42501484,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "a75b96f7e583",
+  "crash": null,
+  "fix": {
+   "date": "2021-11-16",
+   "title": "[sanitize] In lookup sanitize don't try to access subtable 0 if it isn't there.",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42502063,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "74f96d9d4b35",
+  "crash": null,
+  "fix": {
+   "date": "2021-09-17",
+   "title": "[repacker] fix heap use after free in repacker.",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42502435,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "794b00db4b63",
+  "crash": null,
+  "fix": {
+   "date": "2021-09-28",
+   "title": "[subset] fuzzer fix: https://oss-fuzz.com/testcase-detail/6616166961905664",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42502450,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "6f1909439862",
+  "crash": null,
+  "fix": null,
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42507972,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "4e2f409bce77",
+  "crash": null,
+  "fix": {
+   "date": "2022-01-31",
+   "title": "[subset] Don't hold references to members of the active_glyph_stack.",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42507989,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "1bf8fa2f1f67",
+  "crash": null,
+  "fix": {
+   "date": "2022-07-08",
+   "title": "[>64k:layout:(Chain)Context] Implement format 4",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42508038,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "4e2f409bce77",
+  "crash": null,
+  "fix": {
+   "date": "2022-01-31",
+   "title": "[subset] Don't hold references to members of the active_glyph_stack.",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42508045,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "4e2f409bce77",
+  "crash": null,
+  "fix": {
+   "date": "2022-01-31",
+   "title": "[subset] Don't hold references to members of the active_glyph_stack.",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42511962,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "b59e25f25ef2",
+  "crash": null,
+  "fix": {
+   "date": "2022-06-07",
+   "title": "[cff] Try fixing Heap-buffer-overflow in CFF::Charset::collect_glyph_to_sid_map",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42513514,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "f3151b6582a3",
+  "crash": null,
+  "fix": {
+   "date": "2022-07-17",
+   "title": "[ArrayOf family] Use memory barrier before accessing array",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42518543,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "4c49daf7cd96",
+  "crash": null,
+  "fix": {
+   "date": "2022-11-23",
+   "title": "[subset] actually use the preprocessed face in hb-subset.",
+   "files": [
+    "src/hb-subset-input.cc",
+    "util/hb-subset.cc"
+   ],
+   "funcs": [
+    "hb_set_clear",
+    "hb_set_invert",
+    "hb_subset_preprocess"
+   ]
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42518552,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "4c49daf7cd96",
+  "crash": null,
+  "fix": {
+   "date": "2022-11-23",
+   "title": "[subset] actually use the preprocessed face in hb-subset.",
+   "files": [
+    "src/hb-subset-input.cc",
+    "util/hb-subset.cc"
+   ],
+   "funcs": [
+    "hb_set_clear",
+    "hb_set_invert",
+    "hb_subset_preprocess"
+   ]
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42519396,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "40342c943771",
+  "crash": null,
+  "fix": {
+   "date": "2022-12-21",
+   "title": "[subset] check for addition overflow in hdmx size calculation.",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42520290,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "b63159e8bf57",
+  "crash": null,
+  "fix": {
+   "date": "2023-01-21",
+   "title": "[PairPosFormat1] Fix stride",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42521586,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "2d33a6b4dfdc",
+  "crash": null,
+  "fix": {
+   "date": "2023-02-28",
+   "title": "[subset-fuzzer] Protect against overflow",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42521648,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "08784baf101a",
+  "crash": null,
+  "fix": {
+   "date": "2023-03-02",
+   "title": "[GSUB/GPOS] Fix sanitization in Format1",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42522572,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "be872001063d",
+  "crash": null,
+  "fix": {
+   "date": "2023-03-24",
+   "title": "[subset] fix buffer overflow fuzzer reported issue.",
+   "files": [
+    "src/hb-subset-plan.cc"
+   ],
+   "funcs": [
+    "_normalize_axes_location"
+   ]
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42523382,
+  "type": "Heap-buffer-overflow WRITE 2",
+  "sha": "647b024784e1",
+  "crash": null,
+  "fix": {
+   "date": "2023-04-17",
+   "title": "[subset] Fix fuzzer issue https://oss-fuzz.com/testcase-detail/6521393809588224",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42524037,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "86658df5d293",
+  "crash": null,
+  "fix": {
+   "date": "2023-05-05",
+   "title": "[ClassDef] Fix a fuzzer issue",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42526043,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "f60dbd906a4b",
+  "crash": null,
+  "fix": {
+   "date": "2023-07-08",
+   "title": "Fix thinko",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42526052,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "f60dbd906a4b",
+  "crash": null,
+  "fix": {
+   "date": "2023-07-08",
+   "title": "Fix thinko",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42528604,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "9ceb800ac26f",
+  "crash": null,
+  "fix": {
+   "date": "2023-09-28",
+   "title": "fuzzer fix https://oss-fuzz.com/testcase-detail/5842152921628672",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42530920,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "5b325c0ae9cd",
+  "crash": null,
+  "fix": {
+   "date": "2023-12-13",
+   "title": "[cff] Fix late sanitize",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42537566,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "07851aae9d28",
+  "crash": {
+   "func": "hb_subset",
+   "file": "src/hb-subset.cc",
+   "line": 361
+  },
+  "fix": {
+   "date": "2018-03-27",
+   "title": "[subset] Couple of fixes for fuzzer discovered issues. (#924)",
+   "files": [
+    "src/hb-subset-glyf.cc",
+    "src/hb-subset.cc"
+   ],
+   "funcs": [
+    "_subset",
+    "_write_glyf_and_loca_prime"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 394371778,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "601dd1a7483c",
+  "crash": null,
+  "fix": {
+   "date": "2025-02-05",
+   "title": "[face-builder] Fix an OOM issue",
+   "files": [
+    "src/hb-face.cc"
+   ],
+   "funcs": [
+    "hb_face_set_get_table_tags_func"
+   ]
+  },
+  "verdict": "no project frame"
+ }
+]

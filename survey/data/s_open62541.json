@@ -1,0 +1,643 @@
+[
+ {
+  "id": 42470745,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "21771329dd2f",
+  "crash": {
+   "func": "UA_WorkQueue_manuallyProcessDelayed",
+   "file": "src/ua_workqueue.c",
+   "line": 251
+  },
+  "fix": {
+   "date": "2018-10-06",
+   "title": "Subscription: Close subscriptions before closing the SecureChannel",
+   "files": [
+    "src/server/ua_session.c",
+    "src/server/ua_session_manager.c"
+   ],
+   "funcs": [
+    "LIST_FOREACH_SAFE",
+    "UA_SessionManager_deleteMembers",
+    "UA_SessionManager_init",
+    "UA_Session_deleteMembersCleanup",
+    "removeSession",
+    "removeSessionCallback"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42471639,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "f4f8cdc4c344",
+  "crash": {
+   "func": "Variant_clear",
+   "file": "src/ua_types.c",
+   "line": 405
+  },
+  "fix": {
+   "date": "2018-11-28",
+   "title": "Stack: Fix heap use after free",
+   "files": [
+    "src/ua_types.c"
+   ],
+   "funcs": [
+    "Variant_clear"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42474969,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "b9225f9f936a",
+  "crash": {
+   "func": "String_clear",
+   "file": "src/ua_types.c",
+   "line": 136
+  },
+  "fix": {
+   "date": "2019-04-30",
+   "title": "Historizing: Add minimal nodeset required for historizing",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42475058,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "dee5006b3da3",
+  "crash": {
+   "func": "String_clear",
+   "file": "src/ua_types.c",
+   "line": 140
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42475116,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "e1cdb1dd75ea",
+  "crash": {
+   "func": "searchObjectForKeyRec",
+   "file": "src/ua_types_encoding_json.c",
+   "line": 2296
+  },
+  "fix": {
+   "date": "2019-08-21",
+   "title": "JSON: Fix an out-of-bounds access uncovered by oss-fuzz",
+   "files": [
+    "src/ua_types_encoding_json.c"
+   ],
+   "funcs": [
+    "searchObjectForKeyRec"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42475119,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "fb4a98f65505",
+  "crash": {
+   "func": "UA_unbase64",
+   "file": "deps/base64.c",
+   "line": 167
+  },
+  "fix": {
+   "date": "2019-08-27",
+   "title": "JSON: Switch to another base64 implementation after oss-fuzz problems",
+   "files": [
+    "deps/base64.c",
+    "deps/base64.h",
+    "src/ua_types_encoding_json.c",
+    "src/ua_util.c"
+   ],
+   "funcs": [
+    "Copyright",
+    "DECODE_JSON",
+    "ENCODE_JSON",
+    "UA_ByteString_toBase64String",
+    "UA_base64",
+    "UA_unbase64"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42475709,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "054f460d6e9e",
+  "crash": {
+   "func": "UA_copy",
+   "file": "src/ua_types.c",
+   "line": 1012
+  },
+  "fix": {
+   "date": "2019-06-22",
+   "title": "View: Handle an edge-case where malloc fails during Browse",
+   "files": [
+    "src/server/ua_services_view.c"
+   ],
+   "funcs": [
+    "Operation_Browse",
+    "RefTree_clear"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42479160,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "cc7d2558ff2f",
+  "crash": {
+   "func": "Variant_decodeJson",
+   "file": "src/ua_types_encoding_json.c",
+   "line": 2632
+  },
+  "fix": {
+   "date": "2019-10-14",
+   "title": "fix: Use-of-uninitialized-value in json decode",
+   "files": [
+    "src/ua_types_encoding_json.c"
+   ],
+   "funcs": [
+    "searchObjectForKeyRec"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42481163,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "5caf5e4314ba",
+  "crash": {
+   "func": "String_clear",
+   "file": "src/ua_types.c",
+   "line": 140
+  },
+  "fix": {
+   "date": "2020-05-27",
+   "title": "fix(ci): Don't reinstall existing packages on Azure",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481164,
+  "type": "Heap-double-free",
+  "sha": "5caf5e4314ba",
+  "crash": {
+   "func": "UA_Array_delete",
+   "file": "src/ua_types.c",
+   "line": 1112
+  },
+  "fix": {
+   "date": "2020-05-27",
+   "title": "fix(ci): Don't reinstall existing packages on Azure",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481580,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "5caf5e4314ba",
+  "crash": {
+   "func": "String_clear",
+   "file": "src/ua_types.c",
+   "line": 140
+  },
+  "fix": {
+   "date": "2020-05-27",
+   "title": "fix(ci): Don't reinstall existing packages on Azure",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42482721,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "5caf5e4314ba",
+  "crash": {
+   "func": "NodeId_clear",
+   "file": "src/ua_types.c",
+   "line": 236
+  },
+  "fix": {
+   "date": "2020-05-27",
+   "title": "fix(ci): Don't reinstall existing packages on Azure",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42486724,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "46a618acfbb3",
+  "crash": {
+   "func": "UA_NodeMap_delete",
+   "file": "plugins/ua_nodestore_hashmap.c",
+   "line": 447
+  },
+  "fix": {
+   "date": "2020-08-24",
+   "title": "refactor(server): Reset the original configuration in UA_Server_newWithConfig",
+   "files": [
+    "include/open62541/server.h",
+    "plugins/ua_config_default.c",
+    "src/server/ua_server.c"
+   ],
+   "funcs": [
+    "UA_ServerConfig_setCustomHostname",
+    "UA_Server_init",
+    "UA_Server_new"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42500380,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "3455a82ddb78",
+  "crash": {
+   "func": "Service_FindServers",
+   "file": "src/server/ua_services_discovery.c",
+   "line": 136
+  },
+  "fix": {
+   "date": "2017-11-02",
+   "title": "Check for duplicate entry in filter list.",
+   "files": [
+    "src/server/ua_services_discovery.c"
+   ],
+   "funcs": [
+    "Service_FindServers"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42503022,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "9e0d1ac7d752",
+  "crash": null,
+  "fix": {
+   "date": "2021-10-31",
+   "title": "fix(core): Fix a pointer dereference in UA_order",
+   "files": [
+    "src/ua_types.c"
+   ],
+   "funcs": [
+    "structureOrder"
+   ]
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42504387,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "d9208207e458",
+  "crash": {
+   "func": "UA_Subscription_answerPublishRequestsNoSubscription",
+   "file": "src/server/ua_subscription.c",
+   "line": 372
+  },
+  "fix": {
+   "date": "2017-11-09",
+   "title": "Fix #1331 heap use after free",
+   "files": [
+    "src/server/ua_services_subscription.c"
+   ],
+   "funcs": [
+    "Service_DeleteSubscriptions",
+    "UA_Server_delayedCallback"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42506598,
+  "type": "Heap-double-free",
+  "sha": "9165b056a95f",
+  "crash": {
+   "func": "String_deleteMembers",
+   "file": "src/ua_types.c",
+   "line": 91
+  },
+  "fix": {
+   "date": "2017-11-19",
+   "title": "Fix double free of node id",
+   "files": [
+    "src/ua_types_encoding_binary.c"
+   ],
+   "funcs": [
+    "ExtensionObject_decodeBinaryContent"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42506644,
+  "type": "Heap-use-after-free READ {*}",
+  "sha": "9165b056a95f",
+  "crash": {
+   "func": "UA_Array_copy",
+   "file": "src/ua_types.c",
+   "line": 1036
+  },
+  "fix": {
+   "date": "2017-11-19",
+   "title": "Fix double free of node id",
+   "files": [
+    "src/ua_types_encoding_binary.c"
+   ],
+   "funcs": [
+    "ExtensionObject_decodeBinaryContent"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42507143,
+  "type": "Heap-double-free",
+  "sha": "9165b056a95f",
+  "crash": {
+   "func": "String_deleteMembers",
+   "file": "src/ua_types.c",
+   "line": 91
+  },
+  "fix": {
+   "date": "2017-11-19",
+   "title": "Fix double free of node id",
+   "files": [
+    "src/ua_types_encoding_binary.c"
+   ],
+   "funcs": [
+    "ExtensionObject_decodeBinaryContent"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42507154,
+  "type": "Heap-use-after-free READ 2",
+  "sha": "9165b056a95f",
+  "crash": {
+   "func": "UA_Array_copy",
+   "file": "src/ua_types.c",
+   "line": 1036
+  },
+  "fix": {
+   "date": "2017-11-19",
+   "title": "Fix double free of node id",
+   "files": [
+    "src/ua_types_encoding_binary.c"
+   ],
+   "funcs": [
+    "ExtensionObject_decodeBinaryContent"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42508235,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "eca1796f2d33",
+  "crash": {
+   "func": "UA_ServerConfig_clean",
+   "file": "src/server/ua_server_config.c",
+   "line": 33
+  },
+  "fix": {
+   "date": "2022-02-16",
+   "title": "feat(server) automatic copy applicationdescription to the endpoints",
+   "files": [
+    "src/server/ua_server.c",
+    "src/server/ua_services_discovery.c"
+   ],
+   "funcs": [
+    "Service_GetEndpoints",
+    "UA_ApplicationDescription_copy",
+    "UA_Server_run_startup"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42508445,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "727bee44a7e4",
+  "crash": {
+   "func": "extensionObjectOrder",
+   "file": "src/ua_types.c",
+   "line": 1376
+  },
+  "fix": {
+   "date": "2022-02-18",
+   "title": "refactor(core): Unify code paths for jumping over JSON objects",
+   "files": [
+    "src/ua_types_encoding_json.c"
+   ],
+   "funcs": [
+    "DECODE_JSON",
+    "lookAheadForKey"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42511795,
+  "type": "Heap-use-after-free WRITE 4",
+  "sha": "6f689994e1e5",
+  "crash": {
+   "func": "UInt32_encodeBinary",
+   "file": "src/ua_types_encoding_binary.c",
+   "line": 236
+  },
+  "fix": {
+   "date": "2018-01-01",
+   "title": "use connection->releaseSendBuffer everywhere",
+   "files": [
+    "src/ua_securechannel.c"
+   ],
+   "funcs": [
+    "UA_MessageContext_finish"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42514618,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "68bdf5e9a9bf",
+  "crash": {
+   "func": "Variant_setRange",
+   "file": "src/ua_types.c",
+   "line": 716
+  },
+  "fix": {
+   "date": "2018-01-16",
+   "title": "fix a oss-fuzz issue for writing with ranges",
+   "files": [
+    "src/server/ua_services_attribute.c"
+   ],
+   "funcs": [
+    "writeValueAttribute",
+    "writeValueAttributeWithRange"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42519959,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "a6d732b4050e",
+  "crash": {
+   "func": "UA_SecureChannel_deleteMembersCleanup",
+   "file": "src/ua_securechannel.c",
+   "line": 84
+  },
+  "fix": {
+   "date": "2018-01-20",
+   "title": "fix oss-fuzz issue in session cleanup",
+   "files": [
+    "src/server/ua_session_manager.c"
+   ],
+   "funcs": [
+    "removeSession",
+    "removeSessionCallback"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42520016,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "a6d732b4050e",
+  "crash": {
+   "func": "UA_SecureChannel_deleteMembersCleanup",
+   "file": "src/ua_securechannel.c",
+   "line": 84
+  },
+  "fix": {
+   "date": "2018-01-20",
+   "title": "fix oss-fuzz issue in session cleanup",
+   "files": [
+    "src/server/ua_session_manager.c"
+   ],
+   "funcs": [
+    "removeSession",
+    "removeSessionCallback"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42520826,
+  "type": "Heap-use-after-free WRITE 8",
+  "sha": "a6d732b4050e",
+  "crash": {
+   "func": "UA_Session_detachFromSecureChannel",
+   "file": "src/server/ua_session.c",
+   "line": 87
+  },
+  "fix": {
+   "date": "2018-01-20",
+   "title": "fix oss-fuzz issue in session cleanup",
+   "files": [
+    "src/server/ua_session_manager.c"
+   ],
+   "funcs": [
+    "removeSession",
+    "removeSessionCallback"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42521658,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "3d4b8666b02e",
+  "crash": {
+   "func": "UA_SecureChannel_deleteMembersCleanup",
+   "file": "src/ua_securechannel.c",
+   "line": 84
+  },
+  "fix": {
+   "date": "2018-01-23",
+   "title": "Do not allow to activate session multiple times",
+   "files": [
+    "src/server/ua_services_session.c"
+   ],
+   "funcs": [
+    "Service_ActivateSession",
+    "UA_LOG_INFO_SESSION"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42533411,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "71a2d50101e6",
+  "crash": {
+   "func": "NodeId_deleteMembers",
+   "file": "src/ua_types.c",
+   "line": 238
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 376331507,
+  "type": "Heap-double-free",
+  "sha": "83ad60c1030f",
+  "crash": {
+   "func": "clearStructure",
+   "file": "src/ua_types.c",
+   "line": 1389
+  },
+  "fix": {
+   "date": "2024-12-31",
+   "title": "refactor(core): Update RelativePath browsing for the new QualifiedName format",
+   "files": [
+    "src/util/ua_types_lex.c"
+   ],
+   "funcs": [
+    "parse_qn",
+    "relativepath_addelem"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 412393092,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "d97206301f98",
+  "crash": {
+   "func": "removeFieldFromEncoding",
+   "file": "src/ua_types_encoding_json_105.c",
+   "line": 2024
+  },
+  "fix": {
+   "date": "2025-06-15",
+   "title": "fix(core): Fix decoding of unknown JSON structures in ExtensionObjects",
+   "files": [
+    "src/ua_types_encoding_json_105.c"
+   ],
+   "funcs": [
+    "DECODE_JSON",
+    "removeFieldFromEncoding",
+    "tokenToByteString"
+   ]
+  },
+  "verdict": "at crash site"
+ }
+]

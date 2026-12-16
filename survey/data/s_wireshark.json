@@ -1,0 +1,1118 @@
+[
+ {
+  "id": 42470183,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "38657fad5803",
+  "crash": {
+   "func": "detect_trailing_stray_characters",
+   "file": "epan/proto.c",
+   "line": 2267
+  },
+  "fix": {
+   "date": "2018-09-04",
+   "title": "epan: Restrict detect trailing stray characters in strings",
+   "files": [
+    "epan/proto.c"
+   ],
+   "funcs": [
+    "proto_tree_add_item_ret_string_and_length",
+    "proto_tree_new_item",
+    "test_length"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42470194,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "38657fad5803",
+  "crash": {
+   "func": "detect_trailing_stray_characters",
+   "file": "epan/proto.c",
+   "line": 2267
+  },
+  "fix": {
+   "date": "2018-09-04",
+   "title": "epan: Restrict detect trailing stray characters in strings",
+   "files": [
+    "epan/proto.c"
+   ],
+   "funcs": [
+    "proto_tree_add_item_ret_string_and_length",
+    "proto_tree_new_item",
+    "test_length"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42472609,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6fdf8eb5a92d",
+  "crash": {
+   "func": "OALMarshal_UncompressValue",
+   "file": "epan/dissectors/packet-dof.c",
+   "line": 3899
+  },
+  "fix": {
+   "date": "2017-04-22",
+   "title": "DOF: Fix buffer overflow (read)",
+   "files": [
+    "epan/dissectors/packet-dof.c"
+   ],
+   "funcs": [
+    "DOFObjectID_GetClassSize",
+    "DOFObjectID_GetClassSize_Bytes",
+    "OALMarshal_UncompressValue"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42473020,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "508bec78a39f",
+  "crash": {
+   "func": "dissect_packetcable_bsdpd_vendor_info_heur",
+   "file": "epan/dissectors/packet-bootp.c",
+   "line": 4043
+  },
+  "fix": {
+   "date": "2017-05-04",
+   "title": "bootp: fix potential buffer overflow (read)",
+   "files": [
+    "epan/dissectors/packet-bootp.c"
+   ],
+   "funcs": [
+    "bootp_option",
+    "tvb_get_string_enc"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42473037,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "8f15ebed65ce",
+  "crash": {
+   "func": "unicode_to_bytes",
+   "file": "epan/dissectors/packet-srvloc.c",
+   "line": 451
+  },
+  "fix": {
+   "date": "2019-03-01",
+   "title": "srvloc: check buffer index to prevent heap overflow.",
+   "files": [
+    "epan/dissectors/packet-srvloc.c"
+   ],
+   "funcs": [
+    "unicode_to_bytes"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42475786,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "45a3d0787f3c",
+  "crash": {
+   "func": "dissect_ber_real",
+   "file": "epan/dissectors/packet-ber.c",
+   "line": 2091
+  },
+  "fix": {
+   "date": "2019-06-24",
+   "title": "asn1: don't increment a buffer beyond its end.",
+   "files": [
+    "epan/asn1.c"
+   ],
+   "funcs": [
+    "asn1_get_real"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42478101,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "7d874e2d3caf",
+  "crash": {
+   "func": "wmem_strbuf_get_str",
+   "file": "epan/wmem/wmem_strbuf.c",
+   "line": 258
+  },
+  "fix": {
+   "date": "2019-09-22",
+   "title": "RRC: do not use a freed wmem_strbuf structure",
+   "files": [
+    "epan/dissectors/packet-rrc.c"
+   ],
+   "funcs": [
+    "dissect_rrc_PLMN_IdentityWithOptionalMCC_r6"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42480062,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f17f1277607e",
+  "crash": {
+   "func": "bytes_to_hexstr_punct",
+   "file": "epan/to_str.c",
+   "line": 168
+  },
+  "fix": {
+   "date": "2019-11-30",
+   "title": "ieee1722: use payload_length only when it's valid.",
+   "files": [
+    "epan/dissectors/packet-ieee1722.c"
+   ],
+   "funcs": [
+    "dissect_1722_acf_lin"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42480457,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "c247a8351f4d",
+  "crash": {
+   "func": "tvb_memcpy",
+   "file": "epan/tvbuff.c",
+   "line": 844
+  },
+  "fix": {
+   "date": "2019-12-15",
+   "title": "wcp: skip buffer too long.",
+   "files": [
+    "epan/dissectors/packet-wcp.c"
+   ],
+   "funcs": [
+    "dissect_wcp",
+    "dissect_wcp_reset",
+    "proto_register_wcp",
+    "tvb_memcpy",
+    "wcp_save_data"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42488817,
+  "type": "Heap-double-free",
+  "sha": "29f2177222f8",
+  "crash": {
+   "func": "wmem_simple_free_all",
+   "file": "epan/wmem/wmem_allocator_simple.c",
+   "line": 95
+  },
+  "fix": {
+   "date": "2020-11-15",
+   "title": "rtps: don't free wmem addresses with g_free.",
+   "files": [
+    "epan/dissectors/packet-rtps.c"
+   ],
+   "funcs": [
+    "dissect_rtps"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42490194,
+  "type": "Heap-buffer-overflow READ 6",
+  "sha": "ca46d11c08a4",
+  "crash": {
+   "func": "ieee1905_fragment_hash",
+   "file": "epan/dissectors/packet-ieee1905.c",
+   "line": 8329
+  },
+  "fix": {
+   "date": "2020-12-30",
+   "title": "ieee1905: don't assume the address size in reassembly.",
+   "files": [
+    "epan/dissectors/packet-ieee1905.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42490793,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "a2bc5b53570b",
+  "crash": {
+   "func": "dissect_idn_dimmer_level_subset",
+   "file": "epan/dissectors/packet-idn.c",
+   "line": 689
+  },
+  "fix": {
+   "date": "2020-12-20",
+   "title": "idn: prevent heap buffer overflow.",
+   "files": [
+    "epan/dissectors/packet-idn.c"
+   ],
+   "funcs": [
+    "dissect_idn_dmx_dictionary"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42493451,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "72c9b4b1e8e9",
+  "crash": {
+   "func": "dissect_vjc_uncomp",
+   "file": "epan/dissectors/packet-vj-comp.c",
+   "line": 305
+  },
+  "fix": {
+   "date": "2021-02-19",
+   "title": "Add bounds checks to VJ compression [#17243]",
+   "files": [
+    "epan/dissectors/packet-vj-comp.c"
+   ],
+   "funcs": [
+    "dissect_vjc_comp",
+    "dissect_vjc_uncomp",
+    "proto_register_vjc",
+    "proto_tree_add_expert_format",
+    "proto_tree_add_item_ret_uint"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42498325,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "38810b763bf6",
+  "crash": {
+   "func": "bytes_to_hexstr",
+   "file": "epan/to_str.c",
+   "line": 145
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42498787,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "1f12e1d26707",
+  "crash": {
+   "func": "json_string_unescape",
+   "file": "epan/dissectors/packet-json.c",
+   "line": 358
+  },
+  "fix": {
+   "date": "2021-07-16",
+   "title": "json: fix buffer overflow in string_unescape()",
+   "files": [
+    "epan/dissectors/packet-json.c"
+   ],
+   "funcs": [
+    "after_member",
+    "after_value",
+    "before_member",
+    "json_key_lookup",
+    "json_object_add_key"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42515629,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "af0b20a9692c",
+  "crash": {
+   "func": "get_utf_8_string",
+   "file": "epan/charsets.c",
+   "line": 118
+  },
+  "fix": {
+   "date": "2022-09-09",
+   "title": "http-urlencoded: Pass the correct string length to get_utf_8_string",
+   "files": [
+    "epan/dissectors/packet-http-urlencoded.c"
+   ],
+   "funcs": [
+    "dissect_form_urlencoded"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42517523,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "d46e7f90f2dc",
+  "crash": {
+   "func": "_strbuf_vsnprintf",
+   "file": "wsutil/wmem/wmem_strbuf.c",
+   "line": 173
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42517524,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "d46e7f90f2dc",
+  "crash": {
+   "func": "dissect_dcm_assoc_header",
+   "file": "epan/dissectors/packet-dcm.c",
+   "line": 1494
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42517543,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "d46e7f90f2dc",
+  "crash": {
+   "func": "expert_set_info_vformat",
+   "file": "epan/expert.c",
+   "line": 568
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42518200,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "b9a4bf297ece",
+  "crash": {
+   "func": "fragment_defragment_and_free",
+   "file": "epan/reassemble.c",
+   "line": 1772
+  },
+  "fix": {
+   "date": "2022-11-15",
+   "title": "reassembly: Fix update to the fragment_add_single functions",
+   "files": [
+    "epan/reassemble.c"
+   ],
+   "funcs": [
+    "fragment_add_seq_single_work"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42519519,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6c8cdebe8751",
+  "crash": {
+   "func": "utf_8_validate",
+   "file": "epan/charsets.c",
+   "line": 112
+  },
+  "fix": {
+   "date": "2022-12-26",
+   "title": "epan: Add a bounds check to get_utf_8_string",
+   "files": [
+    "epan/charsets.c"
+   ],
+   "funcs": [
+    "get_utf_8_string"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42519520,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6c8cdebe8751",
+  "crash": {
+   "func": "utf_8_validate",
+   "file": "epan/charsets.c",
+   "line": 112
+  },
+  "fix": {
+   "date": "2022-12-26",
+   "title": "epan: Add a bounds check to get_utf_8_string",
+   "files": [
+    "epan/charsets.c"
+   ],
+   "funcs": [
+    "get_utf_8_string"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42519521,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6c8cdebe8751",
+  "crash": {
+   "func": "utf_8_validate",
+   "file": "epan/charsets.c",
+   "line": 112
+  },
+  "fix": {
+   "date": "2022-12-26",
+   "title": "epan: Add a bounds check to get_utf_8_string",
+   "files": [
+    "epan/charsets.c"
+   ],
+   "funcs": [
+    "get_utf_8_string"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42519523,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6c8cdebe8751",
+  "crash": {
+   "func": "utf_8_validate",
+   "file": "epan/charsets.c",
+   "line": 112
+  },
+  "fix": {
+   "date": "2022-12-26",
+   "title": "epan: Add a bounds check to get_utf_8_string",
+   "files": [
+    "epan/charsets.c"
+   ],
+   "funcs": [
+    "get_utf_8_string"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42519525,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6c8cdebe8751",
+  "crash": {
+   "func": "utf_8_validate",
+   "file": "epan/charsets.c",
+   "line": 112
+  },
+  "fix": {
+   "date": "2022-12-26",
+   "title": "epan: Add a bounds check to get_utf_8_string",
+   "files": [
+    "epan/charsets.c"
+   ],
+   "funcs": [
+    "get_utf_8_string"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42519529,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6c8cdebe8751",
+  "crash": {
+   "func": "utf_8_validate",
+   "file": "epan/charsets.c",
+   "line": 112
+  },
+  "fix": {
+   "date": "2022-12-26",
+   "title": "epan: Add a bounds check to get_utf_8_string",
+   "files": [
+    "epan/charsets.c"
+   ],
+   "funcs": [
+    "get_utf_8_string"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42519531,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6c8cdebe8751",
+  "crash": {
+   "func": "utf_8_validate",
+   "file": "epan/charsets.c",
+   "line": 112
+  },
+  "fix": {
+   "date": "2022-12-26",
+   "title": "epan: Add a bounds check to get_utf_8_string",
+   "files": [
+    "epan/charsets.c"
+   ],
+   "funcs": [
+    "get_utf_8_string"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42519534,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6c8cdebe8751",
+  "crash": {
+   "func": "utf_8_validate",
+   "file": "epan/charsets.c",
+   "line": 112
+  },
+  "fix": {
+   "date": "2022-12-26",
+   "title": "epan: Add a bounds check to get_utf_8_string",
+   "files": [
+    "epan/charsets.c"
+   ],
+   "funcs": [
+    "get_utf_8_string"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42519940,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "8a4f22be6150",
+  "crash": {
+   "func": "dissect_alp_mpegts",
+   "file": "epan/dissectors/packet-alp.c",
+   "line": 186
+  },
+  "fix": {
+   "date": "2023-01-10",
+   "title": "ALP: fix issue #18795 (memory management issues)",
+   "files": [
+    "epan/dissectors/packet-alp.c"
+   ],
+   "funcs": [
+    "dissect_alp_mpegts"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42522120,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "450aa4e58031",
+  "crash": {
+   "func": "rlp_fcs_compute",
+   "file": "epan/dissectors/packet-gsm_rlp.c",
+   "line": 170
+  },
+  "fix": {
+   "date": "2023-03-12",
+   "title": "packet-gsm_rlp: Don't read beyond captured length when computing FCS",
+   "files": [
+    "epan/dissectors/packet-gsm_rlp.c"
+   ],
+   "funcs": [
+    "dissect_gsmrlp"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42524524,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "7da66f8676cc",
+  "crash": {
+   "func": "decode_udvm_multitype_operand",
+   "file": "epan/dissectors/packet-sigcomp.c",
+   "line": 1433
+  },
+  "fix": {
+   "date": "2018-02-14",
+   "title": "SIGCOMP: check operand offset when accessing UDVM memory",
+   "files": [
+    "epan/dissectors/packet-sigcomp.c"
+   ],
+   "funcs": [
+    "decode_udvm_address_operand",
+    "decode_udvm_literal_operand",
+    "decode_udvm_multitype_operand",
+    "decompress_sigcomp_message",
+    "dissect_udvm_reference_operand_memory"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42524598,
+  "type": "Heap-use-after-free READ 6",
+  "sha": "285a4cb39eb3",
+  "crash": {
+   "func": "wmem_memdup",
+   "file": "wsutil/wmem/wmem_miscutl.c",
+   "line": 27
+  },
+  "fix": {
+   "date": "2023-05-22",
+   "title": "Reassembly: Attach a replaced tvb to a new one in reassembled tables",
+   "files": [
+    "epan/reassemble.c"
+   ],
+   "funcs": [
+    "fragment_add_check_with_fallback",
+    "fragment_end_seq_next",
+    "fragment_reassembled",
+    "fragment_reassembled_single",
+    "free_fd_head",
+    "g_hash_table_insert",
+    "set_address_tvb",
+    "unref_fd_head"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42524605,
+  "type": "Heap-use-after-free READ 6",
+  "sha": "285a4cb39eb3",
+  "crash": {
+   "func": "addresses_equal",
+   "file": "epan/address.h",
+   "line": 226
+  },
+  "fix": {
+   "date": "2023-05-22",
+   "title": "Reassembly: Attach a replaced tvb to a new one in reassembled tables",
+   "files": [
+    "epan/reassemble.c"
+   ],
+   "funcs": [
+    "fragment_add_check_with_fallback",
+    "fragment_end_seq_next",
+    "fragment_reassembled",
+    "fragment_reassembled_single",
+    "free_fd_head",
+    "g_hash_table_insert",
+    "set_address_tvb",
+    "unref_fd_head"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42524646,
+  "type": "Heap-use-after-free WRITE 8",
+  "sha": "e9376e47307d",
+  "crash": {
+   "func": "dissect_h225_H245Control_item",
+   "file": "epan/dissectors/./asn1/h225/h225.cnf",
+   "line": 375
+  },
+  "fix": {
+   "date": "2018-02-04",
+   "title": "h225: Fix use after free.",
+   "files": [
+    "epan/dissectors/asn1/h225/packet-h225-template.c",
+    "epan/dissectors/packet-h225.c"
+   ],
+   "funcs": [
+    "append_h225ras_call",
+    "dissect_RasMessage_PDU",
+    "dissect_h225_H323UserInformation",
+    "dissect_h225_h225_RasMessage",
+    "proto_register_h225"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42528156,
+  "type": "Heap-buffer-overflow READ 6",
+  "sha": "108217f4bb1a",
+  "crash": {
+   "func": "ws_manuf_lookup_str",
+   "file": "epan/manuf.c",
+   "line": 128
+  },
+  "fix": {
+   "date": "2023-09-16",
+   "title": "addr_resolv: Fix a heap buffer overflow",
+   "files": [
+    "epan/addr_resolv.c",
+    "epan/addr_resolv.h",
+    "epan/address_types.c"
+   ],
+   "funcs": [
+    "add_manuf_name",
+    "eth_addr_resolve",
+    "eui64_to_display",
+    "fcwwn_name_res_str",
+    "get_ether_name_if_known",
+    "get_manuf_name",
+    "get_vlan_name",
+    "uint_get_manuf_name_if_known"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42530086,
+  "type": "Heap-buffer-overflow READ 5",
+  "sha": "22c6a8f0d47e",
+  "crash": {
+   "func": "dissect_rf4ce_nwk_common",
+   "file": "epan/dissectors/packet-rf4ce-nwk.c",
+   "line": 798
+  },
+  "fix": {
+   "date": "2023-11-12",
+   "title": "RF4CE: protect against an out of bounds copy",
+   "files": [
+    "epan/dissectors/packet-rf4ce-nwk.c"
+   ],
+   "funcs": [
+    "dissect_rf4ce_nwk_common"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42530166,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "101b692569f1",
+  "crash": {
+   "func": "print_address_prefix_buf",
+   "file": "epan/osi-utils.c",
+   "line": 216
+  },
+  "fix": {
+   "date": "2018-05-27",
+   "title": "Fix incorrect formatting of NSAP area addresses/address prefixes.",
+   "files": [
+    "epan/osi-utils.c",
+    "epan/osi-utils.h"
+   ],
+   "funcs": [
+    "print_address_prefix_buf",
+    "print_nsap_net_buf"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42530189,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "48fac2a18deb",
+  "crash": {
+   "func": "IA5_7BIT_decode",
+   "file": "epan/strutil.c",
+   "line": 1154
+  },
+  "fix": {
+   "date": "2018-05-14",
+   "title": "gsm_a_dtap: fix off-by-one buffer overflow (write)",
+   "files": [
+    "epan/dissectors/packet-gsm_a_dtap.c"
+   ],
+   "funcs": [
+    "de_sub_addr"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42530222,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "2e139a15fab0",
+  "crash": {
+   "func": "dissect_udvm_reference_operand_memory",
+   "file": "epan/dissectors/packet-sigcomp.c",
+   "line": 1377
+  },
+  "fix": {
+   "date": "2018-02-22",
+   "title": "SIGCOMP: Disable UDVM dissection and decompression.",
+   "files": [
+    "epan/dissectors/packet-sigcomp.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42530533,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "e67283ddca70",
+  "crash": {
+   "func": "wmem_strong_hash",
+   "file": "epan/wmem/wmem_map.c",
+   "line": 389
+  },
+  "fix": {
+   "date": "2018-05-15",
+   "title": "ISMP: fix tuple decoding",
+   "files": [
+    "epan/dissectors/packet-ismp.c"
+   ],
+   "funcs": [
+    "dissect_ismp_edp"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42533557,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "03df722198c3",
+  "crash": {
+   "func": "add_address_to_hash",
+   "file": "epan/address.h",
+   "line": 339
+  },
+  "fix": {
+   "date": "2024-03-05",
+   "title": "ieee80211: Fix sizeof AID column",
+   "files": [
+    "epan/dissectors/packet-ieee80211.c"
+   ],
+   "funcs": [
+    "set_sid_addr_cols",
+    "wlan_aid_to_str"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42535494,
+  "type": "Heap-buffer-overflow READ 6",
+  "sha": "2e0d1b8da0db",
+  "crash": {
+   "func": "dissect_btle",
+   "file": "epan/dissectors/packet-btle.c",
+   "line": 2053
+  },
+  "fix": {
+   "date": "2024-05-14",
+   "title": "btle: Fix usage of periodic_adv_info_tree to avoid memory corruption",
+   "files": [
+    "epan/dissectors/packet-btle.c"
+   ],
+   "funcs": [
+    "dissect_btle"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42535765,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "6e89d99e0962",
+  "crash": {
+   "func": "tvb_memcpy",
+   "file": "epan/tvbuff.c",
+   "line": 950
+  },
+  "fix": {
+   "date": "2024-06-06",
+   "title": "RTMPT: Attempt to fix OSS-Fuzz 69219",
+   "files": [
+    "epan/dissectors/packet-rtmpt.c"
+   ],
+   "funcs": [
+    "dissect_rtmpt_common"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42538477,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "9ee790e99c72",
+  "crash": {
+   "func": "tvb_uncompress",
+   "file": "epan/tvbuff_zlib.c",
+   "line": 115
+  },
+  "fix": {
+   "date": "2018-05-15",
+   "title": "tvbuff_zlib: reject negative lengths to avoid buffer overrun",
+   "files": [
+    "epan/tvbuff_zlib.c"
+   ],
+   "funcs": [
+    "tvb_uncompress"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42539503,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "843735e0efe0",
+  "crash": {
+   "func": "add_rr_to_tree",
+   "file": "epan/dissectors/packet-dns.c",
+   "line": 1519
+  },
+  "fix": {
+   "date": "2018-05-13",
+   "title": "dns: fix null pointer deref for empty name in SRV record",
+   "files": [
+    "epan/dissectors/packet-dns.c"
+   ],
+   "funcs": [
+    "add_rr_to_tree"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42539516,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "4413d43962e1",
+  "crash": {
+   "func": "dissect_rtcp_rtpfb_transport_cc",
+   "file": "epan/dissectors/packet-rtcp.c",
+   "line": 1198
+  },
+  "fix": {
+   "date": "2018-05-14",
+   "title": "rtcp: fix buffer overflow in transport-cc dissection",
+   "files": [
+    "epan/dissectors/packet-rtcp.c"
+   ],
+   "funcs": [
+    "dissect_rtcp_psfb_remb",
+    "dissect_rtcp_rtpfb",
+    "dissect_rtcp_rtpfb_transport_cc",
+    "proto_register_rtcp"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42539545,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "df5a8b29bbb0",
+  "crash": {
+   "func": "dissect_ber_constrained_bitstring",
+   "file": "epan/dissectors/packet-ber.c",
+   "line": 3994
+  },
+  "fix": {
+   "date": "2018-05-15",
+   "title": "ber: fix buffer overrun (read) in dissect_ber_constrained_bitstring",
+   "files": [
+    "epan/dissectors/packet-ber.c"
+   ],
+   "funcs": [
+    "dissect_ber_constrained_bitstring"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42539741,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "f440561b8c49",
+  "crash": {
+   "func": "Dot11DecryptTDLSDeriveKey",
+   "file": "epan/crypt/dot11decrypt.c",
+   "line": 2187
+  },
+  "fix": {
+   "date": "2018-05-17",
+   "title": "dot11crypt: add bounds check for TDLS elements",
+   "files": [
+    "epan/crypt/dot11decrypt.c"
+   ],
+   "funcs": [
+    "Dot11DecryptScanForKeys",
+    "field"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42540174,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "635cad93737e",
+  "crash": {
+   "func": "cobs_frame_decode",
+   "file": "epan/dissectors/packet-mstp.c",
+   "line": 268
+  },
+  "fix": {
+   "date": "2018-05-29",
+   "title": "mstp: fix buffer overflow in COBS decoding",
+   "files": [
+    "epan/dissectors/packet-mstp.c"
+   ],
+   "funcs": [
+    "calc_data_crc32",
+    "cobs_decode",
+    "cobs_frame_decode",
+    "dissect_mstp",
+    "octets"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42540861,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "55c6038fb03c",
+  "crash": {
+   "func": "addresses_equal",
+   "file": "epan/address.h",
+   "line": 218
+  },
+  "fix": {
+   "date": "2018-07-08",
+   "title": "xnap: fix use-after-free of \"xnap_conv->addr_a\"",
+   "files": [
+    "epan/dissectors/asn1/xnap/packet-xnap-template.c",
+    "epan/dissectors/packet-xnap.c"
+   ],
+   "funcs": [
+    "dissect_xnap"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42540864,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "55c6038fb03c",
+  "crash": {
+   "func": "addresses_equal",
+   "file": "epan/address.h",
+   "line": 218
+  },
+  "fix": {
+   "date": "2018-07-08",
+   "title": "xnap: fix use-after-free of \"xnap_conv->addr_a\"",
+   "files": [
+    "epan/dissectors/asn1/xnap/packet-xnap-template.c",
+    "epan/dissectors/packet-xnap.c"
+   ],
+   "funcs": [
+    "dissect_xnap"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42540897,
+  "type": "Heap-buffer-overflow WRITE 2",
+  "sha": "5a560f3f6aa2",
+  "crash": {
+   "func": "expand_dns_name",
+   "file": "epan/dissectors/packet-dns.c",
+   "line": 1255
+  },
+  "fix": {
+   "date": "2018-07-08",
+   "title": "dns: fix off-by-one buffer overflow (write)",
+   "files": [
+    "epan/dissectors/packet-dns.c"
+   ],
+   "funcs": [
+    "expand_dns_name"
+   ]
+  },
+  "verdict": "at crash site"
+ }
+]

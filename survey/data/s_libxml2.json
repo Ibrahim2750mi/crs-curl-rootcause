@@ -1,0 +1,1088 @@
+[
+ {
+  "id": 42470339,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "8c9daf790abf",
+  "crash": {
+   "func": "xmlSAX2AttributeNs",
+   "file": "SAX2.c",
+   "line": 2042
+  },
+  "fix": {
+   "date": "2018-09-12",
+   "title": "Check return value of nodePush in xmlSAX2StartElement",
+   "files": [
+    "SAX2.c"
+   ],
+   "funcs": [
+    "xmlSAX2StartElement",
+    "xmlSAX2StartElementNs"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42470348,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "8c9daf790abf",
+  "crash": {
+   "func": "xmlStrndup",
+   "file": "xmlstring.c",
+   "line": 50
+  },
+  "fix": {
+   "date": "2018-09-12",
+   "title": "Check return value of nodePush in xmlSAX2StartElement",
+   "files": [
+    "SAX2.c"
+   ],
+   "funcs": [
+    "xmlSAX2StartElement",
+    "xmlSAX2StartElementNs"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42472675,
+  "type": "Heap-double-free",
+  "sha": "26828cb3a129",
+  "crash": {
+   "func": "xmlFreeID",
+   "file": "xmlreader.c",
+   "line": 242
+  },
+  "fix": {
+   "date": "2019-01-07",
+   "title": "Fix commit \"Memory leak in xmlFreeID (xmlreader.c)\"",
+   "files": [
+    "xmlreader.c"
+   ],
+   "funcs": [
+    "xmlTextReaderRemoveID"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42478580,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "664f881008f4",
+  "crash": {
+   "func": "xmlTextReaderFreeNodeList",
+   "file": "xmlreader.c",
+   "line": 371
+  },
+  "fix": {
+   "date": "2019-09-26",
+   "title": "Fix use-after-free in xmlTextReaderFreeNodeList",
+   "files": [
+    "xmlreader.c"
+   ],
+   "funcs": [
+    "xmlTextReaderFreeNodeList"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42484562,
+  "type": "Heap-use-after-free READ 2",
+  "sha": "2af3c2a8b974",
+  "crash": {
+   "func": "__xmlRaiseError",
+   "file": "error.c",
+   "line": 501
+  },
+  "fix": {
+   "date": "2020-06-08",
+   "title": "Fix use-after-free with validating reader",
+   "files": [
+    "xmlreader.c"
+   ],
+   "funcs": [
+    "xmlTextReaderFreeProp",
+    "xmlTextReaderRemoveID"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42485276,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "477c7f6affcb",
+  "crash": {
+   "func": "xmlParserPrintFileContextInternal",
+   "file": "error.c",
+   "line": 194
+  },
+  "fix": {
+   "date": "2020-06-28",
+   "title": "Fix quadratic runtime in HTML parser",
+   "files": [
+    "HTMLparser.c"
+   ],
+   "funcs": [
+    "htmlParseLookupSequence"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42485599,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "3f18e7486d5f",
+  "crash": {
+   "func": "xmlParserPrintFileContextInternal",
+   "file": "error.c",
+   "line": 194
+  },
+  "fix": {
+   "date": "2020-07-11",
+   "title": "Reset HTML parser input before reporting error",
+   "files": [
+    "HTMLparser.c",
+    "buf.c"
+   ],
+   "funcs": [
+    "htmlParseChunk",
+    "xmlBufGetInputBase"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42486565,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "dba82a8c0453",
+  "crash": {
+   "func": "xmlXIncludeIncludeNode",
+   "file": "xinclude.c",
+   "line": 2216
+  },
+  "fix": {
+   "date": "2020-08-16",
+   "title": "Fix XInclude regression introduced with recent commit",
+   "files": [
+    "xinclude.c"
+   ],
+   "funcs": [
+    "xmlXIncludeDoProcess",
+    "xmlXIncludeLoadFallback",
+    "xmlXIncludeProcessNode",
+    "xmlXIncludeProcessTreeFlags",
+    "xmlXIncludeProcessTreeFlagsData",
+    "xmlXIncludeRecurseDoc",
+    "xmlXIncludeTestNode"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42486665,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "19cae17f5a2a",
+  "crash": {
+   "func": "xmlNodeDumpOutputInternal",
+   "file": "xmlsave.c",
+   "line": 897
+  },
+  "fix": {
+   "date": "2020-08-19",
+   "title": "Revert \"Fix quadratic runtime in xi:fallback processing\"",
+   "files": [
+    "xinclude.c"
+   ],
+   "funcs": [
+    "xmlXIncludeIncludeNode",
+    "xmlXIncludeLoadFallback"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42486883,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "ba589adc2f86",
+  "crash": {
+   "func": "xmlTextReaderRead",
+   "file": "xmlreader.c",
+   "line": 1484
+  },
+  "fix": {
+   "date": "2020-08-25",
+   "title": "Fix double free in XML reader with XIncludes",
+   "files": [
+    "xmlreader.c"
+   ],
+   "funcs": [
+    "xmlTextReaderRead"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42487244,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "b215c270fa3b",
+  "crash": {
+   "func": "xmlXPathNodeSetAdd",
+   "file": "xpath.c",
+   "line": 3760
+  },
+  "fix": {
+   "date": "2020-09-13",
+   "title": "Fix cleanup of attributes in XML reader",
+   "files": [
+    "xmlreader.c"
+   ],
+   "funcs": [
+    "xmlTextReaderFreeProp"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42487785,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "847a3a1181d5",
+  "crash": {
+   "func": "xmlStaticCopyNode",
+   "file": "tree.c",
+   "line": 4197
+  },
+  "fix": {
+   "date": "2020-09-28",
+   "title": "Fix use-after-free when XIncluding text from Reader",
+   "files": [
+    "xinclude.c"
+   ],
+   "funcs": [
+    "xmlXIncludeAddTxt",
+    "xmlXIncludeFreeContext",
+    "xmlXIncludeLoadTxt",
+    "xmlXIncludeRecurseDoc"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42497161,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "8f5ccada05dd",
+  "crash": {
+   "func": "xmlAddNextSibling",
+   "file": "tree.c",
+   "line": 3013
+  },
+  "fix": {
+   "date": "2021-07-08",
+   "title": "xmlAddChild() and xmlAddNextSibling() may not attach their second argument",
+   "files": [
+    "xinclude.c",
+    "xpointer.c"
+   ],
+   "funcs": [
+    "xmlXIncludeCopyRange",
+    "xmlXIncludeCopyXPointer",
+    "xmlXPtrBuildRangeNodeList"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42510333,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "41afa89fc94a",
+  "crash": {
+   "func": "xmlFreeNodeList",
+   "file": "tree.c",
+   "line": 3704
+  },
+  "fix": {
+   "date": "2022-04-10",
+   "title": "Fix short-lived regression in xmlStaticCopyNode",
+   "files": [
+    "tree.c",
+    "xinclude.c"
+   ],
+   "funcs": [
+    "xmlStaticCopyNode",
+    "xmlXIncludeIncludeNode"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42517254,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "938105b57243",
+  "crash": {
+   "func": "xmlXIncludeCopyXPointer",
+   "file": "xinclude.c",
+   "line": 1162
+  },
+  "fix": {
+   "date": "2022-10-21",
+   "title": "Revert \"xinclude: Fix regression with nested includes\"",
+   "files": [
+    "xinclude.c"
+   ],
+   "funcs": [
+    "xmlXIncludeCopyXPointer",
+    "xmlXIncludeDoProcess",
+    "xmlXIncludeFreeRef",
+    "xmlXIncludeIncludeNode",
+    "xmlXIncludeLoadDoc"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42517603,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "075cee9e9f1b",
+  "crash": {
+   "func": "xmlXIncludeIncludeNode",
+   "file": "xinclude.c",
+   "line": 2052
+  },
+  "fix": {
+   "date": "2022-10-29",
+   "title": "xinclude: Fix memory leak when fuzzing",
+   "files": [
+    "xinclude.c"
+   ],
+   "funcs": [
+    "xmlXIncludeDoProcess"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42521059,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "5d55315e32b3",
+  "crash": {
+   "func": "xmlParseTryOrFinish",
+   "file": "parser.c",
+   "line": 12080
+  },
+  "fix": {
+   "date": "2023-02-18",
+   "title": "parser: Fix OOB read when formatting error message",
+   "files": [
+    "parser.c"
+   ],
+   "funcs": [
+    "__xmlErrEncoding",
+    "xmlParseTryOrFinish"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42527008,
+  "type": "Heap-use-after-free READ 2",
+  "sha": "5db5a704eb6b",
+  "crash": {
+   "func": "__xmlRaiseError",
+   "file": "error.c",
+   "line": 529
+  },
+  "fix": {
+   "date": "2023-08-09",
+   "title": "html: Fix UAF in htmlCurrentChar",
+   "files": [
+    "HTMLparser.c"
+   ],
+   "funcs": [
+    "htmlCurrentChar"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42528757,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "71aae4e98b7e",
+  "crash": {
+   "func": "xmlDictFindEntry",
+   "file": "dict.c",
+   "line": 541
+  },
+  "fix": {
+   "date": "2023-10-02",
+   "title": "dict: Compare strings with strncmp",
+   "files": [
+    "dict.c"
+   ],
+   "funcs": [
+    "xmlDictFindEntry"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42528850,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "97e99f411228",
+  "crash": {
+   "func": "xmlStaticCopyNode",
+   "file": "tree.c",
+   "line": 4204
+  },
+  "fix": {
+   "date": "2023-10-05",
+   "title": "parser: Acknowledge that entities with namespaces are broken",
+   "files": [
+    "parser.c",
+    "tree.c"
+   ],
+   "funcs": [
+    "xmlParseBalancedChunkMemoryInternal",
+    "xmlParseReference",
+    "xmlStaticCopyNode"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42528947,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "4fc5340ec55a",
+  "crash": {
+   "func": "xmlParseCommentComplex",
+   "file": "parser.c",
+   "line": 4981
+  },
+  "fix": {
+   "date": "2023-10-08",
+   "title": "parser: Also grow comment buffer if SAX is disabled",
+   "files": [
+    "parser.c"
+   ],
+   "funcs": [
+    "xmlParseComment"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42528951,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "4fc5340ec55a",
+  "crash": {
+   "func": "xmlCopyCharMultiByte",
+   "file": "parserInternals.c",
+   "line": 1095
+  },
+  "fix": {
+   "date": "2023-10-08",
+   "title": "parser: Also grow comment buffer if SAX is disabled",
+   "files": [
+    "parser.c"
+   ],
+   "funcs": [
+    "xmlParseComment"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42528994,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "4fc5340ec55a",
+  "crash": {
+   "func": "xmlCopyCharMultiByte",
+   "file": "parserInternals.c",
+   "line": 1095
+  },
+  "fix": {
+   "date": "2023-10-08",
+   "title": "parser: Also grow comment buffer if SAX is disabled",
+   "files": [
+    "parser.c"
+   ],
+   "funcs": [
+    "xmlParseComment"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42528997,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "4fc5340ec55a",
+  "crash": {
+   "func": "xmlParseCommentComplex",
+   "file": "parser.c",
+   "line": 4981
+  },
+  "fix": {
+   "date": "2023-10-08",
+   "title": "parser: Also grow comment buffer if SAX is disabled",
+   "files": [
+    "parser.c"
+   ],
+   "funcs": [
+    "xmlParseComment"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42529030,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "fef12ed81619",
+  "crash": {
+   "func": "xmlParserPrintFileContextInternal",
+   "file": "error.c",
+   "line": 210
+  },
+  "fix": {
+   "date": "2023-10-11",
+   "title": "buf: Also reset input in error case",
+   "files": [
+    "buf.c"
+   ],
+   "funcs": [
+    "xmlBufMergeBuffer"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42531126,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "69d88566b606",
+  "crash": {
+   "func": "htmlCurrentChar",
+   "file": "HTMLparser.c",
+   "line": 427
+  },
+  "fix": {
+   "date": "2023-12-15",
+   "title": "malloc-fail: Fix OOM error handling in xmlSwitchInputEncoding",
+   "files": [
+    "parserInternals.c"
+   ],
+   "funcs": [
+    "xmlSwitchInputEncoding"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42531203,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "69d88566b606",
+  "crash": {
+   "func": "htmlParseDocument",
+   "file": "HTMLparser.c",
+   "line": 4886
+  },
+  "fix": {
+   "date": "2023-12-15",
+   "title": "malloc-fail: Fix OOM error handling in xmlSwitchInputEncoding",
+   "files": [
+    "parserInternals.c"
+   ],
+   "funcs": [
+    "xmlSwitchInputEncoding"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42531481,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "f3fa34dcad6f",
+  "crash": {
+   "func": "xmlStaticCopyNode",
+   "file": "tree.c",
+   "line": 4272
+  },
+  "fix": {
+   "date": "2023-12-26",
+   "title": "parser: Fix general entity parsing",
+   "files": [
+    "parser.c"
+   ],
+   "funcs": [
+    "xmlCtxtParseContent",
+    "xmlCtxtParseInternalEntity",
+    "xmlParseCtxtExternalEntity",
+    "xmlParseDTD"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42531532,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "37c6618be559",
+  "crash": {
+   "func": "xmlRemoveID",
+   "file": "valid.c",
+   "line": 2745
+  },
+  "fix": {
+   "date": "2023-12-30",
+   "title": "parser: Rework parsing of attribute and entity values",
+   "files": [
+    "SAX2.c",
+    "include/private/entities.h",
+    "include/private/parser.h",
+    "parser.c"
+   ],
+   "funcs": [
+    "GROW_PARSE_ATT_VALUE_INTERNAL",
+    "attribute",
+    "space",
+    "value",
+    "xmlAttrNormalizeSpace",
+    "xmlExpandEntityInAttValue",
+    "xmlExpandPEsInEntityValue",
+    "xmlFatalErrMsg",
+    "xmlFatalErrMsgInt",
+    "xmlFatalErrMsgStr",
+    "xmlHasFeature",
+    "xmlIsNameChar",
+    "xmlParseAttValue",
+    "xmlParseAttValueInternal",
+    "xmlParseAttribute2",
+    "xmlParseEntityRefInternal",
+    "xmlParseNmtoken",
+    "xmlParseQNameAndCompare",
+    "xmlParseStringEntityRef",
+    "xmlParserHandlePEReference",
+    "xmlSAX2AttributeInternal",
+    "xmlSaturatedAddSizeT",
+    "xmlStringDecodeEntities",
+    "xmlStringDecodeEntitiesInt",
+    "xmlStringGetNodeList",
+    "xmlStringLenDecodeEntities",
+    "xmlWarningMsg"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42532360,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "ddda373eb529",
+  "crash": {
+   "func": "xmlValidatePopElement",
+   "file": "valid.c",
+   "line": 5937
+  },
+  "fix": {
+   "date": "2024-02-06",
+   "title": "xmlreader: Make xmlTextReaderValidateEntity return an error code",
+   "files": [
+    "xmlreader.c"
+   ],
+   "funcs": [
+    "xmlTextReaderRead",
+    "xmlTextReaderValidateEntity",
+    "xmlTextReaderValidatePop"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42532684,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "70da4c089c8a",
+  "crash": {
+   "func": "xmlRemoveID",
+   "file": "valid.c",
+   "line": 2745
+  },
+  "fix": {
+   "date": "2024-02-04",
+   "title": "valid: Fix use-after-free in xmlAddIDSafe",
+   "files": [
+    "valid.c"
+   ],
+   "funcs": [
+    "xmlAddIDSafe"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42532747,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "2807df9a4aa1",
+  "crash": {
+   "func": "xmlRemoveID",
+   "file": "valid.c",
+   "line": 2745
+  },
+  "fix": {
+   "date": "2024-02-06",
+   "title": "valid: Fix another use-after-free in xmlAddIDSafe",
+   "files": [
+    "valid.c"
+   ],
+   "funcs": [
+    "xmlAddIDSafe"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42532942,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "9835ec2b9721",
+  "crash": {
+   "func": "xmlRemoveID",
+   "file": "valid.c",
+   "line": 2745
+  },
+  "fix": {
+   "date": "2024-02-13",
+   "title": "valid: Fix xmlAddIDSafe in \"streaming\" mode",
+   "files": [
+    "valid.c"
+   ],
+   "funcs": [
+    "xmlAddIDSafe"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42533922,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "d8741b8196a8",
+  "crash": {
+   "func": "xmlDOMWrapNSNormAcquireNormalizedNs",
+   "file": "tree.c",
+   "line": 8454
+  },
+  "fix": {
+   "date": "2024-03-22",
+   "title": "fuzz: Fix namespaces after xmlDOMWrapRemoveNode",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42533950,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "d8741b8196a8",
+  "crash": {
+   "func": "xmlCopyPropInternal",
+   "file": "tree.c",
+   "line": 3938
+  },
+  "fix": {
+   "date": "2024-03-22",
+   "title": "fuzz: Fix namespaces after xmlDOMWrapRemoveNode",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42534044,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "bfb02fbca9b0",
+  "crash": null,
+  "fix": {
+   "date": "2024-03-28",
+   "title": "fuzz: Fix xmlSetProp in API fuzzer",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42534512,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "a0341ac8e94d",
+  "crash": null,
+  "fix": {
+   "date": "2024-04-18",
+   "title": "tree: Don't return empty localname in xmlSplitQName{2,3}",
+   "files": [
+    "tree.c"
+   ],
+   "funcs": [
+    "xmlSplitQName2",
+    "xmlSplitQName3"
+   ]
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42536963,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "aa6aec19b094",
+  "crash": {
+   "func": "htmlCurrentChar",
+   "file": "HTMLparser.c",
+   "line": 423
+  },
+  "fix": {
+   "date": "2024-07-11",
+   "title": "parser: Fix xmlInputSetEncodingHandler again",
+   "files": [
+    "parserInternals.c"
+   ],
+   "funcs": [
+    "xmlInputSetEncodingHandler"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42537493,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "a530ff125dbf",
+  "crash": {
+   "func": "xmlCharEncCloseFunc",
+   "file": "encoding.c",
+   "line": 1920
+  },
+  "fix": {
+   "date": "2024-07-29",
+   "title": "io: Always consume encoding handler when creating output buffers",
+   "files": [
+    "HTMLtree.c",
+    "include/private/io.h",
+    "xmlIO.c",
+    "xmlsave.c"
+   ],
+   "funcs": [
+    "__xmlOutputBufferCreateFilename",
+    "htmlDocDump",
+    "htmlDocDumpMemoryFormat",
+    "htmlNodeDumpFileFormat",
+    "htmlSaveFile",
+    "htmlSaveFileFormat",
+    "xmlAllocOutputBuffer",
+    "xmlAllocParserInputBuffer",
+    "xmlDocDumpFormatMemoryEnc",
+    "xmlNewInputBufferMemory",
+    "xmlNewInputBufferString",
+    "xmlOutputBufferCreateFd",
+    "xmlOutputBufferCreateFile",
+    "xmlOutputBufferCreateIO",
+    "xmlParserInputBufferCreateFile",
+    "xmlParserInputBufferCreateIO",
+    "xmlSaveToBuffer",
+    "xmlSaveToFd",
+    "xmlSaveToFilename",
+    "xmlSaveToIO"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 372547409,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "bf3619c32821",
+  "crash": {
+   "func": "xmlValidateOneElement",
+   "file": "valid.c",
+   "line": 5992
+  },
+  "fix": {
+   "date": "2024-10-10",
+   "title": "fuzz: Don't unlink DTD when replacing nodes",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 398060138,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "6dfa68ac7f3f",
+  "crash": {
+   "func": "xmlSAX2Text",
+   "file": "SAX2.c",
+   "line": 2535
+  },
+  "fix": {
+   "date": "2025-02-22",
+   "title": "SAX2: Fix ctxt->nodemem check",
+   "files": [
+    "SAX2.c"
+   ],
+   "funcs": [
+    "xmlSAX2Text"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 420248736,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "77c583e0f7fb",
+  "crash": null,
+  "fix": {
+   "date": "2025-05-27",
+   "title": "valid: Readd argument check in xmlAddElementDecl",
+   "files": [
+    "valid.c"
+   ],
+   "funcs": [
+    "xmlAddElementDecl"
+   ]
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 420638555,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "77c583e0f7fb",
+  "crash": {
+   "func": "xmlGetNsListSafe",
+   "file": "tree.c",
+   "line": 5532
+  },
+  "fix": {
+   "date": "2025-05-27",
+   "title": "valid: Readd argument check in xmlAddElementDecl",
+   "files": [
+    "valid.c"
+   ],
+   "funcs": [
+    "xmlAddElementDecl"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 424229869,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "a3992815b3d4",
+  "crash": {
+   "func": "xmlParsePubidLiteral",
+   "file": "parser.c",
+   "line": 4462
+  },
+  "fix": {
+   "date": "2025-06-12",
+   "title": "parser: Fix buffer overflow when parsing PublicIds",
+   "files": [
+    "parser.c"
+   ],
+   "funcs": [
+    "xmlParsePubidLiteral"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 424242614,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "a3992815b3d4",
+  "crash": {
+   "func": "xmlParsePubidLiteral",
+   "file": "parser.c",
+   "line": 4458
+  },
+  "fix": {
+   "date": "2025-06-12",
+   "title": "parser: Fix buffer overflow when parsing PublicIds",
+   "files": [
+    "parser.c"
+   ],
+   "funcs": [
+    "xmlParsePubidLiteral"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 424242616,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "a3992815b3d4",
+  "crash": {
+   "func": "xmlParsePubidLiteral",
+   "file": "parser.c",
+   "line": 4462
+  },
+  "fix": {
+   "date": "2025-06-12",
+   "title": "parser: Fix buffer overflow when parsing PublicIds",
+   "files": [
+    "parser.c"
+   ],
+   "funcs": [
+    "xmlParsePubidLiteral"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 424613315,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "a3992815b3d4",
+  "crash": {
+   "func": "xmlParsePubidLiteral",
+   "file": "parser.c",
+   "line": 4458
+  },
+  "fix": {
+   "date": "2025-06-12",
+   "title": "parser: Fix buffer overflow when parsing PublicIds",
+   "files": [
+    "parser.c"
+   ],
+   "funcs": [
+    "xmlParsePubidLiteral"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 424627221,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "a3992815b3d4",
+  "crash": {
+   "func": "xmlParsePubidLiteral",
+   "file": "parser.c",
+   "line": 4458
+  },
+  "fix": {
+   "date": "2025-06-12",
+   "title": "parser: Fix buffer overflow when parsing PublicIds",
+   "files": [
+    "parser.c"
+   ],
+   "funcs": [
+    "xmlParsePubidLiteral"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 435781342,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "152fbb60a9e1",
+  "crash": {
+   "func": "xmlIsID",
+   "file": "valid.c",
+   "line": 2366
+  },
+  "fix": {
+   "date": "2025-08-02",
+   "title": "parser: Make sure to stop parser before checking max errors",
+   "files": [
+    "parserInternals.c"
+   ],
+   "funcs": [
+    "xmlCtxtVErr"
+   ]
+  },
+  "verdict": "not on crash stack"
+ }
+]

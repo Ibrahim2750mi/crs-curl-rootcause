@@ -1,0 +1,3808 @@
+[
+ {
+  "id": 42470702,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "f5f6591df619",
+  "crash": {
+   "func": "curl_url_get",
+   "file": "curl/lib/urlapi.c",
+   "line": 1061
+  },
+  "fix": {
+   "date": "2018-09-24",
+   "title": "Merge pull request #939 from osmfj/vagrant-tweaks-20180923",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42470980,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "b7daf0d6c431",
+  "crash": {
+   "func": "TWebPDecode",
+   "file": "gdal/frmts/gtiff/libtiff/tif_webp.c",
+   "line": 162
+  },
+  "fix": {
+   "date": "2018-10-12",
+   "title": "Regnerate configure",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42472610,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "d7e1da188516",
+  "crash": {
+   "func": "GDALDatasetCopyWholeRaster",
+   "file": "gdal/gcore/rasterio.cpp",
+   "line": 4106
+  },
+  "fix": {
+   "date": "2019-01-02",
+   "title": "COSAR: avoid out-of-bound write on corrupted dataset. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=12360. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/cosar/cosar_dataset.cpp"
+   ],
+   "funcs": [
+    "IReadBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42473823,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "68dd2c1dac7c",
+  "crash": {
+   "func": "CSLTokenizeString2",
+   "file": "gdal/port/cpl_string.cpp",
+   "line": 847
+  },
+  "fix": {
+   "date": "2019-02-28",
+   "title": "XPM: fix read heap buffer overflow on corrupted image. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=13455. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/xpm/xpmdataset.cpp"
+   ],
+   "funcs": [
+    "ParseXPM"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42473891,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "1175a0de53d9",
+  "crash": {
+   "func": "VSIFCloseL",
+   "file": "gdal/port/cpl_vsil.cpp",
+   "line": 934
+  },
+  "fix": {
+   "date": "2019-03-10",
+   "title": "DXF: fix double-free issue in case of writing error. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=13516. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/dxf/ogrdxfwriterds.cpp"
+   ],
+   "funcs": [
+    "TransferUpdateTrailer"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42474133,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "4470ea897eda",
+  "crash": {
+   "func": "GDALDataset::Reference()",
+   "file": "gdal/gcore/gdaldataset.cpp",
+   "line": 1329
+  },
+  "fix": {
+   "date": "2019-03-15",
+   "title": "VRT: fix error introduced in recent 977f2da59e46852f49534361860bb92f9c6ad1fd. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=13734. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/vrt/vrtsources.cpp"
+   ],
+   "funcs": [
+    "XMLInit"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42474998,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "35ed8bbe865d",
+  "crash": {
+   "func": "OGRPDS::OGRPDSLayer::GetNextRawFeature()",
+   "file": "gdal/ogr/ogrsf_frmts/pds/ogrpdslayer.cpp",
+   "line": 481
+  },
+  "fix": {
+   "date": "2019-04-30",
+   "title": "OGR_PDS: fix heap-buffer-overflow in error code path. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=14512. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/pds/ogrpdslayer.cpp"
+   ],
+   "funcs": [
+    "ReadStructure"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42475297,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "8ce8a08e0922",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 405
+  },
+  "fix": {
+   "date": "2019-05-21",
+   "title": "MRF: fix crash on corrupted dataset. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=14782. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/mrf/Tif_band.cpp"
+   ],
+   "funcs": [
+    "CompressTIF",
+    "DecompressTIF"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42475421,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "95762d18d4a7",
+  "crash": {
+   "func": "GDALDatasetCopyWholeRaster",
+   "file": "gdal/gcore/rasterio.cpp",
+   "line": 4560
+  },
+  "fix": {
+   "date": "2019-05-13",
+   "title": "push doxygen config down a level",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42476239,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "601bcc66ebef",
+  "crash": {
+   "func": "PackBitsDecode",
+   "file": "gdal/frmts/gtiff/libtiff/tif_packbits.c",
+   "line": 248
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42476472,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "977c0545dd68",
+  "crash": {
+   "func": "LLVMFuzzerTestOneInput",
+   "file": "gdal/./fuzzers/wkb_import_fuzzer.cpp",
+   "line": 41
+  },
+  "fix": {
+   "date": "2017-05-14",
+   "title": "OGRCurveCollection::importBodyFromWkb(): fix potential crash if the curve in the collection has not the same dimension has the collection dimension. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1584. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrcurvecollection.cpp"
+   ],
+   "funcs": [
+    "importBodyFromWkb"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42476505,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "205ab0157961",
+  "crash": {
+   "func": "LLVMFuzzerTestOneInput",
+   "file": "gdal/./fuzzers/wkb_import_fuzzer.cpp",
+   "line": 41
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42476527,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "205ab0157961",
+  "crash": {
+   "func": "DDFRecord::ReadHeader()",
+   "file": "gdal/frmts/iso8211/ddfrecord.cpp",
+   "line": 418
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42476550,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "205ab0157961",
+  "crash": {
+   "func": "OGRKMLDriverOpen(GDALOpenInfo*)",
+   "file": "gdal/ogr/ogrsf_frmts/kml/ogrkmldriver.cpp",
+   "line": 69
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42476605,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "205ab0157961",
+  "crash": {
+   "func": "VFKReader::ReadDataRecords(IVFKDataBlock*)",
+   "file": "gdal/ogr/ogrsf_frmts/vfk/vfkreader.cpp",
+   "line": 296
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42476848,
+  "type": "Heap-double-free",
+  "sha": "148115fcc40f",
+  "crash": {
+   "func": "poolDestroy",
+   "file": "libexpat/expat/lib/xmlparse.c",
+   "line": 6221
+  },
+  "fix": {
+   "date": "2019-08-04",
+   "title": "OGRExpatRealloc(): fix double-free when size to allocate is above the default 10MB threshold. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=16178. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogr_expat.cpp"
+   ],
+   "funcs": [
+    "OGRExpatRealloc"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42477257,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "8c28547245cf",
+  "crash": {
+   "func": "PDFDataset::ParseLGIDictObject(GDALPDFObject*)",
+   "file": "gdal/frmts/pdf/pdfdataset.cpp",
+   "line": 4988
+  },
+  "fix": {
+   "date": "2019-08-19",
+   "title": "PDF: fix potential heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=16546. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/pdf/pdfdataset.cpp"
+   ],
+   "funcs": [
+    "Get"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42479083,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "2d46f394fbb7",
+  "crash": {
+   "func": "OGRNTFDriverOpen(GDALOpenInfo*)",
+   "file": "gdal/ogr/ogrsf_frmts/ntf/ogrntfdriver.cpp",
+   "line": 69
+  },
+  "fix": {
+   "date": "2017-05-29",
+   "title": "NTF: fix read heap-buffer-overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1819. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/ntf/ntffilereader.cpp"
+   ],
+   "funcs": [
+    "Open"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42479619,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "9433d1dd1951",
+  "crash": {
+   "func": "VICARDataset::Open(GDALOpenInfo*)",
+   "file": "gdal/frmts/pds/vicardataset.cpp",
+   "line": 1780
+  },
+  "fix": {
+   "date": "2019-11-02",
+   "title": "VICAR: avoid out of buffer read. master only. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=18672",
+   "files": [
+    "gdal/frmts/pds/vicarkeywordhandler.cpp"
+   ],
+   "funcs": [
+    "Ingest"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42480047,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "4b2753e1d8c4",
+  "crash": {
+   "func": "GRIB2Inventory",
+   "file": "gdal/frmts/grib/degrib/degrib/inventory.cpp",
+   "line": 1172
+  },
+  "fix": {
+   "date": "2019-11-23",
+   "title": "GRIB: fix out-of-buffer read on corrupted files added recently in 3ef6b1c3cb7168ce8d523401d4622bc997f81388. Does not affect released versions. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=19057",
+   "files": [
+    "gdal/frmts/grib/degrib/degrib/inventory.cpp"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42480250,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "0cb976489e93",
+  "crash": {
+   "func": "NITFReadImageBlock",
+   "file": "gdal/frmts/nitf/nitfimage.c",
+   "line": 1360
+  },
+  "fix": {
+   "date": "2017-05-30",
+   "title": "NITF: error out on unsupported combination of ABPP and IMODE to avoid later heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1924. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/nitf/nitfimage.c"
+   ],
+   "funcs": [
+    "CPLError",
+    "NITFReadImageBlock"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42480272,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "a0b34a732d78",
+  "crash": {
+   "func": "ILI1Reader::ReadParseLine()",
+   "file": "gdal/ogr/ogrsf_frmts/ili/ili1reader.cpp",
+   "line": 686
+  },
+  "fix": {
+   "date": "2017-05-30",
+   "title": "ILI1: fix heap-buffer-overflow on corrupted files. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1926. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/ili/ili1reader.cpp"
+   ],
+   "funcs": [
+    "ReadParseLine"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42480429,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "2b10cb8700f8",
+  "crash": {
+   "func": "VSIFSeekL",
+   "file": "gdal/port/cpl_vsil.cpp",
+   "line": 1538
+  },
+  "fix": {
+   "date": "2019-12-12",
+   "title": "PDF: fix use-after-free on some corrupted PDF files. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=19400",
+   "files": [
+    "gdal/frmts/pdf/gdal_pdf.h",
+    "gdal/frmts/pdf/pdfdataset.cpp",
+    "gdal/frmts/pdf/pdfio.cpp"
+   ],
+   "funcs": [
+    "FilePointerKeeper",
+    "Open",
+    "PDFDataset",
+    "VSIPDFFileStream"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42480660,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "b8dca340d89f",
+  "crash": {
+   "func": "OGRNTFDriverOpen(GDALOpenInfo*)",
+   "file": "gdal/ogr/ogrsf_frmts/ntf/ogrntfdriver.cpp",
+   "line": 69
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42480748,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "6bc92a3a20fd",
+  "crash": {
+   "func": "ParseGrid",
+   "file": "gdal/frmts/grib/degrib18/degrib/metaparse.cpp",
+   "line": 2429
+  },
+  "fix": {
+   "date": "2017-05-31",
+   "title": "GRIB / degrib: pass nd2x3 member so as to check that we don't read out of bounds in iain. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1969. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/degrib2.cpp",
+    "gdal/frmts/grib/degrib18/degrib/meta.h",
+    "gdal/frmts/grib/degrib18/degrib/metaparse.cpp"
+   ],
+   "funcs": [
+    "MetaParse",
+    "ParseGrid",
+    "ParseGridSecMiss",
+    "ReadGrib2Record"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42480771,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "ef7ab2e78e56",
+  "crash": {
+   "func": "gbits",
+   "file": "gdal/frmts/grib/degrib18/g2clib-1.0.4/gbits.c",
+   "line": 49
+  },
+  "fix": {
+   "date": "2017-05-31",
+   "title": "degrib / g2clib: prevent heap-buffer-overflow (in that particular code path...). Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1971. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/grib2api.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/comunpack.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_getfld.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_unpack3.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_unpack4.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_unpack6.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_unpack7.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/gbits.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/grib2.h",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/pngunpack.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/simunpack.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/specunpack.c"
+   ],
+   "funcs": [
+    "compack",
+    "comunpack",
+    "g2_getfld",
+    "g2_unpack3",
+    "g2_unpack4",
+    "g2_unpack5",
+    "g2_unpack6",
+    "g2_unpack7",
+    "gbits",
+    "pngunpack",
+    "sbit",
+    "simunpack",
+    "specunpack",
+    "unpk_g2ncep"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42480848,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f6bb36c70edc",
+  "crash": {
+   "func": "memBitRead",
+   "file": "gdal/frmts/grib/degrib18/degrib/memendian.c",
+   "line": 262
+  },
+  "fix": {
+   "date": "2017-05-31",
+   "title": "GRIB / degrib: fix heap-buffer-overflow read. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1978. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/degrib1.cpp"
+   ],
+   "funcs": [
+    "ReadGrib1Sect3",
+    "ReadGrib1Sect4",
+    "UnpackCmplx"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42480893,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "b3ec94a6f35e",
+  "crash": {
+   "func": "CPLStrtodDelim",
+   "file": "gdal/port/cpl_strtod.cpp",
+   "line": 233
+  },
+  "fix": {
+   "date": "2017-05-31",
+   "title": "NTF: fix heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1982. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/ntf/ntffilereader.cpp"
+   ],
+   "funcs": [
+    "CPLAssert",
+    "CPLAtof",
+    "Open",
+    "ReadOGRFeature"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42480937,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "090ceea45289",
+  "crash": {
+   "func": "RMFDataset::Open(GDALOpenInfo*)",
+   "file": "gdal/frmts/rmf/rmfdataset.cpp",
+   "line": 1288
+  },
+  "fix": {
+   "date": "2017-05-31",
+   "title": "RMF: fix heap-buffer-overflow read. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1986. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/rmf/rmfdataset.cpp"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42480959,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f109aaed6095",
+  "crash": {
+   "func": "DGNReadElement",
+   "file": "gdal/ogr/ogrsf_frmts/dgn/dgnread.cpp",
+   "line": 1200
+  },
+  "fix": {
+   "date": "2017-05-31",
+   "title": "DGN: prevent heap-buffer-overflow read. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1988. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/dgn/dgnread.cpp"
+   ],
+   "funcs": [
+    "DGNProcessElement"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42480970,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "dbd1d1ada6c1",
+  "crash": {
+   "func": "revmemcpy",
+   "file": "gdal/frmts/grib/degrib18/degrib/memendian.c",
+   "line": 113
+  },
+  "fix": {
+   "date": "2017-05-31",
+   "title": "GRIB / degrib: avoid heap-buffer-overflow read. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1989. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/inventory.cpp"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42480993,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "a5002ab628d4",
+  "crash": {
+   "func": "GRIB2Inventory",
+   "file": "gdal/frmts/grib/degrib18/degrib/inventory.cpp",
+   "line": 924
+  },
+  "fix": {
+   "date": "2017-06-01",
+   "title": "GRIB / degrib: fix potential heap-buffer-overflow in ReadGrib1Sect1. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1991. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/degrib1.cpp"
+   ],
+   "funcs": [
+    "GRIB1_Inventory",
+    "GRIB1_RefTime",
+    "ReadGrib1Record",
+    "ReadGrib1Sect1",
+    "fval_360"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42481048,
+  "type": "Heap-buffer-overflow READ 6",
+  "sha": "bb965094dfdd",
+  "crash": {
+   "func": "NTFFileReader::GetNextIndexedRecordGroup(NTFRecord**)",
+   "file": "gdal/ogr/ogrsf_frmts/ntf/ntffilereader.cpp",
+   "line": 1919
+  },
+  "fix": {
+   "date": "2017-06-01",
+   "title": "NTF: fix heap-buffer-overflow reads. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1996. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/ntf/ntffilereader.cpp"
+   ],
+   "funcs": [
+    "GetNextIndexedRecordGroup"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42481117,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "7f72d762ef07",
+  "crash": {
+   "func": "gbits",
+   "file": "gdal/frmts/grib/degrib18/g2clib-1.0.4/gbits.c",
+   "line": 49
+  },
+  "fix": {
+   "date": "2017-06-01",
+   "title": "GRIB / g2clib: fix heap buffer overflow read. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2002. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_getfld.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_unpack3.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_unpack4.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_unpack6.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/getdim.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/getpoly.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/grib2.h"
+   ],
+   "funcs": [
+    "g2_getfld",
+    "g2_unpack3",
+    "g2_unpack4",
+    "g2_unpack6",
+    "getdim",
+    "getpoly",
+    "pack_gp"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42481860,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "572c5cb89f77",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2017-06-03",
+   "title": "IRIS: fix heap-buffer-overflow in some cases of nDataTypeCode. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2069. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/iris/irisdataset.cpp"
+   ],
+   "funcs": [
+    "IReadBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42481872,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "b4da9cf1557c",
+  "crash": {
+   "func": "TransferFloat",
+   "file": "gdal/frmts/grib/degrib18/degrib/grib2api.c",
+   "line": 493
+  },
+  "fix": {
+   "date": "2017-06-04",
+   "title": "GRIB / degrib: avoid heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2070. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_getfld.c"
+   ],
+   "funcs": [
+    "g2_getfld"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42481916,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "1699a9690b42",
+  "crash": {
+   "func": "VFKReaderSQLite::ReadDataBlocks()",
+   "file": "gdal/ogr/ogrsf_frmts/vfk/vfkreadersqlite.cpp",
+   "line": 300
+  },
+  "fix": {
+   "date": "2017-06-04",
+   "title": "VFK: fix out-of-bounds read. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2074. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/vfk/vfkdatablock.cpp"
+   ],
+   "funcs": [
+    "SetProperties"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42481949,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f745d70a1a4d",
+  "crash": {
+   "func": "OGRNTFDataSource::WorkupGeneric(NTFFileReader*)",
+   "file": "gdal/ogr/ogrsf_frmts/ntf/ntf_generic.cpp",
+   "line": 199
+  },
+  "fix": {
+   "date": "2017-06-04",
+   "title": "NTF: fix heap-buffer-overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2077. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/ntf/ntffilereader.cpp"
+   ],
+   "funcs": [
+    "ProcessAttRec"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42482060,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "a33916fe4a20",
+  "crash": {
+   "func": "Fax3DecodeRLE",
+   "file": "gdal/frmts/aigrid/aigccitt.c",
+   "line": 1835
+  },
+  "fix": {
+   "date": "2017-06-04",
+   "title": "AIG: fix heap-buffer-overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2087. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/aigrid/aigccitt.c"
+   ],
+   "funcs": [
+    "DecompressCCITTRLETile"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42482182,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "0940c65e108a",
+  "crash": {
+   "func": "BigByteCpy",
+   "file": "gdal/frmts/grib/degrib18/degrib/grib2api.c",
+   "line": 1403
+  },
+  "fix": {
+   "date": "2017-06-04",
+   "title": "grib / degrib / g2clib: prevent int32 overflow and heap buffer overflows. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2095. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/grib2api.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/comunpack.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_getfld.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_unpack5.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_unpack7.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/gbits.c",
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/grib2.h"
+   ],
+   "funcs": [
+    "BigByteCpy",
+    "clear",
+    "comunpack",
+    "extgridtemplate",
+    "g2_getfld",
+    "g2_unpack3",
+    "g2_unpack5",
+    "g2_unpack7",
+    "gbit",
+    "gbit2",
+    "gbits",
+    "sbit"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42482217,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "7b2b72c94ea3",
+  "crash": {
+   "func": "ReadGrib2Record",
+   "file": "gdal/frmts/grib/degrib18/degrib/degrib2.cpp",
+   "line": 939
+  },
+  "fix": {
+   "date": "2017-06-05",
+   "title": "GRIB / degrib: avoid heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2101. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/degrib2.cpp"
+   ],
+   "funcs": [
+    "FindSectLen"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42482255,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "6db645ceb719",
+  "crash": {
+   "func": "Fax3Decode2D",
+   "file": "gdal/frmts/gtiff/libtiff/tif_fax3.c",
+   "line": 302
+  },
+  "fix": {
+   "date": "2020-03-05",
+   "title": "Internal libtiff: fix recent master fax3/fax4 regression. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=21044",
+   "files": [
+    "gdal/frmts/gtiff/libtiff/tif_fax3.h"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42482589,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "3c02d53db013",
+  "crash": {
+   "func": "Fax3Decode2D",
+   "file": "gdal/frmts/gtiff/libtiff/tif_fax3.c",
+   "line": 302
+  },
+  "fix": {
+   "date": "2020-03-24",
+   "title": "ogr2ogr: allow to combine -nlt CONVERT_TO_LINEAR and -nlt PROMOTE_TO_MULTI (fixes #2338)",
+   "files": [
+    "gdal/apps/ogr2ogr_lib.cpp"
+   ],
+   "funcs": [
+    "ConvertType",
+    "GDALVectorTranslateOptionsNew",
+    "Translate"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42482607,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "3f42d02b6d24",
+  "crash": {
+   "func": "Fax3Decode2D",
+   "file": "gdal/frmts/gtiff/libtiff/tif_fax3.c",
+   "line": 302
+  },
+  "fix": {
+   "date": "2020-03-24",
+   "title": "Merge pull request #2335 from dg0yt/dg0yt",
+   "files": [
+    "gdal/frmts/aaigrid/aaigriddataset.cpp",
+    "gdal/frmts/adrg/adrgdataset.cpp",
+    "gdal/frmts/adrg/srpdataset.cpp",
+    "gdal/frmts/aigrid/aigdataset.cpp",
+    "gdal/frmts/airsar/airsardataset.cpp",
+    "gdal/frmts/arg/argdataset.cpp",
+    "gdal/frmts/blx/blxdataset.cpp",
+    "gdal/frmts/bmp/bmpdataset.cpp",
+    "gdal/frmts/bpg/bpgdataset.cpp",
+    "gdal/frmts/bsb/bsbdataset.cpp",
+    "gdal/frmts/cals/calsdataset.cpp",
+    "gdal/frmts/ceos/ceosdataset.cpp",
+    "gdal/frmts/ceos2/sar_ceosdataset.cpp",
+    "gdal/frmts/coasp/coasp_dataset.cpp",
+    "gdal/frmts/cosar/cosar_dataset.cpp",
+    "gdal/frmts/ctg/ctgdataset.cpp",
+    "gdal/frmts/daas/daasdataset.cpp",
+    "gdal/frmts/derived/deriveddataset.cpp",
+    "gdal/frmts/dimap/dimapdataset.cpp",
+    "gdal/frmts/dods/dodsdataset2.cpp",
+    "gdal/frmts/dted/dteddataset.cpp",
+    "gdal/frmts/e00grid/e00griddataset.cpp",
+    "gdal/frmts/ecw/ecwdataset.cpp",
+    "gdal/frmts/eeda/eedadataset.cpp",
+    "gdal/frmts/eeda/eedaidataset.cpp",
+    "gdal/frmts/envisat/envisatdataset.cpp",
+    "gdal/frmts/epsilon/epsilondataset.cpp",
+    "gdal/frmts/ers/ersdataset.cpp",
+    "gdal/frmts/fit/fitdataset.cpp",
+    "gdal/frmts/fits/fitsdataset.cpp",
+    "gdal/frmts/georaster/georaster_dataset.cpp",
+    "gdal/frmts/gff/gff_dataset.cpp",
+    "gdal/frmts/gif/biggifdataset.cpp",
+    "gdal/frmts/gif/gifdataset.cpp",
+    "gdal/frmts/grass/grass57dataset.cpp",
+    "gdal/frmts/grass/grassdataset.cpp",
+    "gdal/frmts/grib/gribdataset.cpp",
+    "gdal/frmts/gsg/gs7bgdataset.cpp",
+    "gdal/frmts/gsg/gsagdataset.cpp",
+    "gdal/frmts/gsg/gsbgdataset.cpp",
+    "gdal/frmts/gta/gtadataset.cpp",
+    "gdal/frmts/gtiff/cogdriver.cpp",
+    "gdal/frmts/gtiff/geotiff.cpp",
+    "gdal/frmts/gxf/gxfdataset.cpp",
+    "gdal/frmts/hdf4/hdf4dataset.cpp",
+    "gdal/frmts/hdf4/hdf4imagedataset.cpp",
+    "gdal/frmts/hdf5/bagdataset.cpp",
+    "gdal/frmts/hdf5/hdf5dataset.cpp",
+    "gdal/frmts/hdf5/hdf5imagedataset.cpp",
+    "gdal/frmts/hf2/hf2dataset.cpp",
+    "gdal/frmts/hfa/hfadataset.cpp",
+    "gdal/frmts/idrisi/IdrisiDataset.cpp",
+    "gdal/frmts/ignfheightasciigrid/ignfheightasciigrid.cpp",
+    "gdal/frmts/ingr/IntergraphDataset.cpp",
+    "gdal/frmts/iris/irisdataset.cpp",
+    "gdal/frmts/jaxapalsar/jaxapalsardataset.cpp",
+    "gdal/frmts/jdem/jdemdataset.cpp",
+    "gdal/frmts/jp2kak/jp2kakdataset.cpp",
+    "gdal/frmts/jp2lura/jp2luradataset.cpp",
+    "gdal/frmts/jpeg/jpgdataset.cpp",
+    "gdal/frmts/jpeg2000/jpeg2000dataset.cpp",
+    "gdal/frmts/jpegls/jpeglsdataset.cpp",
+    "gdal/frmts/jpipkak/jpipkakdataset.cpp",
+    "gdal/frmts/kea/keadriver.cpp",
+    "gdal/frmts/l1b/l1bdataset.cpp",
+    "gdal/frmts/leveller/levellerdataset.cpp",
+    "gdal/frmts/map/mapdataset.cpp",
+    "gdal/frmts/mbtiles/mbtilesdataset.cpp",
+    "gdal/frmts/mrf/mrf_util.cpp",
+    "gdal/frmts/mrsid/mrsiddataset.cpp",
+    "gdal/frmts/mrsid_lidar/gdal_MG4Lidar.cpp",
+    "gdal/frmts/msgn/msgndataset.cpp",
+    "gdal/frmts/netcdf/gmtdataset.cpp",
+    "gdal/frmts/netcdf/netcdfdataset.cpp",
+    "gdal/frmts/ngsgeoid/ngsgeoiddataset.cpp",
+    "gdal/frmts/nitf/ecrgtocdataset.cpp",
+    "gdal/frmts/nitf/nitfdataset.cpp",
+    "gdal/frmts/nitf/rpftocdataset.cpp",
+    "gdal/frmts/northwood/grcdataset.cpp",
+    "gdal/frmts/northwood/grddataset.cpp",
+    "gdal/frmts/openjpeg/openjpegdataset.cpp",
+    "gdal/frmts/ozi/ozidataset.cpp",
+    "gdal/frmts/pcidsk/pcidskdataset2.cpp",
+    "gdal/frmts/pcraster/pcrastermisc.cpp",
+    "gdal/frmts/pdf/pdfdataset.cpp",
+    "gdal/frmts/pds/isis2dataset.cpp",
+    "gdal/frmts/pds/isis3dataset.cpp",
+    "gdal/frmts/pds/pds4dataset.cpp",
+    "gdal/frmts/pds/pdsdataset.cpp",
+    "gdal/frmts/pds/vicardataset.cpp",
+    "gdal/frmts/plmosaic/plmosaicdataset.cpp",
+    "gdal/frmts/png/pngdataset.cpp",
+    "gdal/frmts/prf/phprfdataset.cpp",
+    "gdal/frmts/r/rdataset.cpp",
+    "gdal/frmts/rasdaman/rasdamandataset.cpp",
+    "gdal/frmts/rasterlite/rasterlitedataset.cpp",
+    "gdal/frmts/raw/ace2dataset.cpp",
+    "gdal/frmts/raw/btdataset.cpp",
+    "gdal/frmts/raw/byndataset.cpp",
+    "gdal/frmts/raw/doq1dataset.cpp",
+    "gdal/frmts/raw/doq2dataset.cpp",
+    "gdal/frmts/raw/ehdrdataset.cpp",
+    "gdal/frmts/raw/eirdataset.cpp",
+    "gdal/frmts/raw/envidataset.cpp",
+    "gdal/frmts/raw/fastdataset.cpp",
+    "gdal/frmts/raw/fujibasdataset.cpp",
+    "gdal/frmts/raw/genbindataset.cpp",
+    "gdal/frmts/raw/gscdataset.cpp",
+    "gdal/frmts/raw/hkvdataset.cpp",
+    "gdal/frmts/raw/idadataset.cpp",
+    "gdal/frmts/raw/iscedataset.cpp",
+    "gdal/frmts/raw/landataset.cpp",
+    "gdal/frmts/raw/lcpdataset.cpp",
+    "gdal/frmts/raw/mffdataset.cpp",
+    "gdal/frmts/raw/ndfdataset.cpp",
+    "gdal/frmts/raw/pauxdataset.cpp",
+    "gdal/frmts/raw/pnmdataset.cpp",
+    "gdal/frmts/raw/roipacdataset.cpp",
+    "gdal/frmts/raw/rrasterdataset.cpp",
+    "gdal/frmts/raw/snodasdataset.cpp",
+    "gdal/frmts/rda/rdadataset.cpp",
+    "gdal/frmts/rdb/rdbdataset.cpp",
+    "gdal/frmts/rik/rikdataset.cpp",
+    "gdal/frmts/rmf/rmfdataset.cpp",
+    "gdal/frmts/rs2/rs2dataset.cpp",
+    "gdal/frmts/safe/safedataset.cpp",
+    "gdal/frmts/saga/sagadataset.cpp",
+    "gdal/frmts/sde/sdedataset.cpp",
+    "gdal/frmts/sdts/sdtsdataset.cpp",
+    "gdal/frmts/sentinel2/sentinel2dataset.cpp",
+    "gdal/frmts/sgi/sgidataset.cpp",
+    "gdal/frmts/sigdem/sigdemdataset.cpp",
+    "gdal/frmts/srtmhgt/srtmhgtdataset.cpp",
+    "gdal/frmts/terragen/terragendataset.cpp",
+    "gdal/frmts/til/tildataset.cpp",
+    "gdal/frmts/tiledb/tiledbdataset.cpp",
+    "gdal/frmts/tsx/tsxdataset.cpp",
+    "gdal/frmts/usgsdem/usgsdemdataset.cpp",
+    "gdal/frmts/vrt/vrtdriver.cpp",
+    "gdal/frmts/wcs/wcsdataset.cpp",
+    "gdal/frmts/webp/webpdataset.cpp",
+    "gdal/frmts/wms/wmsdriver.cpp",
+    "gdal/frmts/wmts/wmtsdataset.cpp",
+    "gdal/frmts/xpm/xpmdataset.cpp",
+    "gdal/frmts/xyz/xyzdataset.cpp",
+    "gdal/frmts/zmap/zmapdataset.cpp"
+   ],
+   "funcs": [
+    "GDALGRIBDriver",
+    "GDALRegister_AAIGrid",
+    "GDALRegister_ACE2",
+    "GDALRegister_ADRG",
+    "GDALRegister_AIGrid",
+    "GDALRegister_ARG",
+    "GDALRegister_AirSAR",
+    "GDALRegister_BAG",
+    "GDALRegister_BIGGIF",
+    "GDALRegister_BLX",
+    "GDALRegister_BMP",
+    "GDALRegister_BPG",
+    "GDALRegister_BSB",
+    "GDALRegister_BT",
+    "GDALRegister_BYN",
+    "GDALRegister_CALS",
+    "GDALRegister_CEOS",
+    "GDALRegister_COASP",
+    "GDALRegister_COG",
+    "GDALRegister_COSAR",
+    "GDALRegister_CTG",
+    "GDALRegister_DAAS",
+    "GDALRegister_DIMAP",
+    "GDALRegister_DODS",
+    "GDALRegister_DOQ1",
+    "GDALRegister_DOQ2",
+    "GDALRegister_DTED",
+    "GDALRegister_Derived",
+    "GDALRegister_E00GRID",
+    "GDALRegister_ECRGTOC",
+    "GDALRegister_ECW",
+    "GDALRegister_EEDA",
+    "GDALRegister_EEDAI",
+    "GDALRegister_EHdr",
+    "GDALRegister_EIR",
+    "GDALRegister_ENVI",
+    "GDALRegister_EPSILON",
+    "GDALRegister_ERS",
+    "GDALRegister_Envisat",
+    "GDALRegister_FAST",
+    "GDALRegister_FIT",
+    "GDALRegister_FITS",
+    "GDALRegister_FujiBAS",
+    "GDALRegister_GEOR",
+    "GDALRegister_GFF",
+    "GDALRegister_GIF",
+    "GDALRegister_GMT",
+    "GDALRegister_GRASS",
+    "GDALRegister_GRASSASCIIGrid",
+    "GDALRegister_GS7BG",
+    "GDALRegister_GSAG",
+    "GDALRegister_GSBG",
+    "GDALRegister_GSC",
+    "GDALRegister_GTA",
+    "GDALRegister_GTiff",
+    "GDALRegister_GXF",
+    "GDALRegister_GenBin",
+    "GDALRegister_HDF4",
+    "GDALRegister_HDF4Image",
+    "GDALRegister_HDF5",
+    "GDALRegister_HDF5Image",
+    "GDALRegister_HF2",
+    "GDALRegister_HFA",
+    "GDALRegister_HKV",
+    "GDALRegister_IDA",
+    "GDALRegister_IDRISI",
+    "GDALRegister_IGNFHeightASCIIGrid",
+    "GDALRegister_INGR",
+    "GDALRegister_IRIS",
+    "GDALRegister_ISCE",
+    "GDALRegister_ISG",
+    "GDALRegister_ISIS2",
+    "GDALRegister_ISIS3",
+    "GDALRegister_JDEM",
+    "GDALRegister_JP2ECW",
+    "GDALRegister_JP2KAK",
+    "GDALRegister_JP2Lura",
+    "GDALRegister_JP2OpenJPEG",
+    "GDALRegister_JPEG",
+    "GDALRegister_JPEG2000",
+    "GDALRegister_JPEGLS",
+    "GDALRegister_JPIPKAK",
+    "GDALRegister_KEA",
+    "GDALRegister_L1B",
+    "GDALRegister_LAN",
+    "GDALRegister_LCP",
+    "GDALRegister_Leveller",
+    "GDALRegister_MAP",
+    "GDALRegister_MBTiles",
+    "GDALRegister_MFF",
+    "GDALRegister_MG4Lidar",
+    "GDALRegister_MSGN",
+    "GDALRegister_MrSID",
+    "GDALRegister_NDF",
+    "GDALRegister_NGSGEOID",
+    "GDALRegister_NITF",
+    "GDALRegister_NWT_GRC",
+    "GDALRegister_NWT_GRD",
+    "GDALRegister_OZI",
+    "GDALRegister_PALSARJaxa",
+    "GDALRegister_PAux",
+    "GDALRegister_PCIDSK",
+    "GDALRegister_PCRaster",
+    "GDALRegister_PDF",
+    "GDALRegister_PDS",
+    "GDALRegister_PDS4",
+    "GDALRegister_PLMOSAIC",
+    "GDALRegister_PNG",
+    "GDALRegister_PNM",
+    "GDALRegister_PRF",
+    "GDALRegister_R",
+    "GDALRegister_RASDAMAN",
+    "GDALRegister_RDA",
+    "GDALRegister_RDB",
+    "GDALRegister_RIK",
+    "GDALRegister_RMF",
+    "GDALRegister_ROIPAC",
+    "GDALRegister_RPFTOC",
+    "GDALRegister_RRASTER",
+    "GDALRegister_RS2",
+    "GDALRegister_Rasterlite",
+    "GDALRegister_SAFE",
+    "GDALRegister_SAGA",
+    "GDALRegister_SAR_CEOS",
+    "GDALRegister_SDE",
+    "GDALRegister_SDTS",
+    "GDALRegister_SENTINEL2",
+    "GDALRegister_SGI",
+    "GDALRegister_SIGDEM",
+    "GDALRegister_SNODAS",
+    "GDALRegister_SRP",
+    "GDALRegister_SRTMHGT",
+    "GDALRegister_TIL",
+    "GDALRegister_TSX",
+    "GDALRegister_Terragen",
+    "GDALRegister_TileDB",
+    "GDALRegister_USGSDEM",
+    "GDALRegister_VICAR",
+    "GDALRegister_VRT",
+    "GDALRegister_WCS",
+    "GDALRegister_WEBP",
+    "GDALRegister_WMS",
+    "GDALRegister_WMTS",
+    "GDALRegister_XPM",
+    "GDALRegister_XYZ",
+    "GDALRegister_ZMap",
+    "GDALRegister_mrf",
+    "GDALRegister_netCDF"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42482825,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "47a93a942e87",
+  "crash": {
+   "func": "GDALTranslate",
+   "file": "gdal/apps/gdal_translate_lib.cpp",
+   "line": 2083
+  },
+  "fix": {
+   "date": "2020-04-03",
+   "title": "Average resampling: fix bug of 4573ae653757bf127812cc5552134458b218f8e4 that could cause out-of-bounds access. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=21558. master only",
+   "files": [
+    "gdal/gcore/overview.cpp"
+   ],
+   "funcs": [
+    "GDALResampleChunk32R_AverageT"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42482838,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "1737c9e453b3",
+  "crash": {
+   "func": "revmemcpy",
+   "file": "gdal/frmts/grib/degrib18/degrib/memendian.c",
+   "line": 113
+  },
+  "fix": {
+   "date": "2017-06-08",
+   "title": "degrib: fix heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2157. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/inventory.cpp"
+   ],
+   "funcs": [
+    "GRIB2Inventory"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42482884,
+  "type": "Heap-use-after-free WRITE 4",
+  "sha": "27abfaab99b3",
+  "crash": {
+   "func": "Object::free()",
+   "file": "poppler/poppler/Object.cc",
+   "line": 110
+  },
+  "fix": {
+   "date": "2020-04-07",
+   "title": "GML geometry parsing: improve handling of closed Ring starting with a ArcByCenterPoint, and handles [nmi_i] unit for radius (refs #2386)",
+   "files": [
+    "gdal/ogr/gml2ogrgeometry.cpp"
+   ],
+   "funcs": [
+    "CPLDebug",
+    "EQUAL",
+    "GML2OGRGeometry_XMLNode_Internal",
+    "OGR_GreatCircle_Distance",
+    "strcmp",
+    "wkbFlatten"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42482938,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "e2e57b069596",
+  "crash": {
+   "func": "NTFFileReader::ReadOGRFeature(OGRNTFLayer*)",
+   "file": "gdal/ogr/ogrsf_frmts/ntf/ntffilereader.cpp",
+   "line": 1510
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42484030,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "1f0e84c12727",
+  "crash": {
+   "func": "GDALComputeRasterMinMax",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 5706
+  },
+  "fix": {
+   "date": "2020-05-27",
+   "title": "GDALResampleChunk32R_Mode(): fix heap-buffer-overflow. master only. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=22642",
+   "files": [
+    "gdal/gcore/overview.cpp"
+   ],
+   "funcs": [
+    "GDALResampleChunk32R_Mode",
+    "VSI_MALLOC3_VERBOSE"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42484371,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f0b97e1f784f",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2017-06-23",
+   "title": "libLERC: fix numerous heap buffer overflows (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2295 ,2296, 2321, 2346, 2353 ) and a division by zero/int overflow issue (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2308 , 2355). Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/mrf/LERC_band.cpp",
+    "gdal/frmts/mrf/libLERC/BitStuffer2.cpp",
+    "gdal/frmts/mrf/libLERC/BitStuffer2.h",
+    "gdal/frmts/mrf/libLERC/Huffman.cpp",
+    "gdal/frmts/mrf/libLERC/Huffman.h",
+    "gdal/frmts/mrf/libLERC/Lerc2.cpp",
+    "gdal/frmts/mrf/libLERC/Lerc2.h",
+    "gdal/frmts/mrf/libLERC/RLE.cpp",
+    "gdal/frmts/mrf/libLERC/RLE.h"
+   ],
+   "funcs": [
+    "BitStuff",
+    "BitStuffCodes",
+    "BitUnStuff",
+    "BitUnStuffCodes",
+    "ComputeNumBytesHeader",
+    "Decode",
+    "DecodeHuffman",
+    "DecodeOneValue",
+    "DecodeUInt",
+    "Decompress",
+    "Encode",
+    "EncodeHuffman",
+    "EncodeLut",
+    "EncodeUInt",
+    "GetMRFConfig",
+    "ReadCodeTable",
+    "ReadDataOneSweep",
+    "ReadHeader",
+    "ReadMask",
+    "ReadTile",
+    "ReadTiles",
+    "WriteCodeTable",
+    "WriteDataOneSweep",
+    "WriteHeader",
+    "WriteMask",
+    "WriteTile",
+    "WriteTiles",
+    "WriteVariableDataType",
+    "compress",
+    "decompress"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42484382,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f0b97e1f784f",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2017-06-23",
+   "title": "libLERC: fix numerous heap buffer overflows (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2295 ,2296, 2321, 2346, 2353 ) and a division by zero/int overflow issue (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2308 , 2355). Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/mrf/LERC_band.cpp",
+    "gdal/frmts/mrf/libLERC/BitStuffer2.cpp",
+    "gdal/frmts/mrf/libLERC/BitStuffer2.h",
+    "gdal/frmts/mrf/libLERC/Huffman.cpp",
+    "gdal/frmts/mrf/libLERC/Huffman.h",
+    "gdal/frmts/mrf/libLERC/Lerc2.cpp",
+    "gdal/frmts/mrf/libLERC/Lerc2.h",
+    "gdal/frmts/mrf/libLERC/RLE.cpp",
+    "gdal/frmts/mrf/libLERC/RLE.h"
+   ],
+   "funcs": [
+    "BitStuff",
+    "BitStuffCodes",
+    "BitUnStuff",
+    "BitUnStuffCodes",
+    "ComputeNumBytesHeader",
+    "Decode",
+    "DecodeHuffman",
+    "DecodeOneValue",
+    "DecodeUInt",
+    "Decompress",
+    "Encode",
+    "EncodeHuffman",
+    "EncodeLut",
+    "EncodeUInt",
+    "GetMRFConfig",
+    "ReadCodeTable",
+    "ReadDataOneSweep",
+    "ReadHeader",
+    "ReadMask",
+    "ReadTile",
+    "ReadTiles",
+    "WriteCodeTable",
+    "WriteDataOneSweep",
+    "WriteHeader",
+    "WriteMask",
+    "WriteTile",
+    "WriteTiles",
+    "WriteVariableDataType",
+    "compress",
+    "decompress"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42484393,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "d67ce3edf09a",
+  "crash": {
+   "func": "gbits",
+   "file": "gdal/frmts/grib/degrib18/g2clib-1.0.4/gbits.c",
+   "line": 44
+  },
+  "fix": {
+   "date": "2017-06-18",
+   "title": "GRIB / g2clib: fix heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2297. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_unpack3.c"
+   ],
+   "funcs": [
+    "g2_unpack3"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42484661,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f0b97e1f784f",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2017-06-23",
+   "title": "libLERC: fix numerous heap buffer overflows (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2295 ,2296, 2321, 2346, 2353 ) and a division by zero/int overflow issue (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2308 , 2355). Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/mrf/LERC_band.cpp",
+    "gdal/frmts/mrf/libLERC/BitStuffer2.cpp",
+    "gdal/frmts/mrf/libLERC/BitStuffer2.h",
+    "gdal/frmts/mrf/libLERC/Huffman.cpp",
+    "gdal/frmts/mrf/libLERC/Huffman.h",
+    "gdal/frmts/mrf/libLERC/Lerc2.cpp",
+    "gdal/frmts/mrf/libLERC/Lerc2.h",
+    "gdal/frmts/mrf/libLERC/RLE.cpp",
+    "gdal/frmts/mrf/libLERC/RLE.h"
+   ],
+   "funcs": [
+    "BitStuff",
+    "BitStuffCodes",
+    "BitUnStuff",
+    "BitUnStuffCodes",
+    "ComputeNumBytesHeader",
+    "Decode",
+    "DecodeHuffman",
+    "DecodeOneValue",
+    "DecodeUInt",
+    "Decompress",
+    "Encode",
+    "EncodeHuffman",
+    "EncodeLut",
+    "EncodeUInt",
+    "GetMRFConfig",
+    "ReadCodeTable",
+    "ReadDataOneSweep",
+    "ReadHeader",
+    "ReadMask",
+    "ReadTile",
+    "ReadTiles",
+    "WriteCodeTable",
+    "WriteDataOneSweep",
+    "WriteHeader",
+    "WriteMask",
+    "WriteTile",
+    "WriteTiles",
+    "WriteVariableDataType",
+    "compress",
+    "decompress"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42484938,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "f0b97e1f784f",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2017-06-23",
+   "title": "libLERC: fix numerous heap buffer overflows (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2295 ,2296, 2321, 2346, 2353 ) and a division by zero/int overflow issue (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2308 , 2355). Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/mrf/LERC_band.cpp",
+    "gdal/frmts/mrf/libLERC/BitStuffer2.cpp",
+    "gdal/frmts/mrf/libLERC/BitStuffer2.h",
+    "gdal/frmts/mrf/libLERC/Huffman.cpp",
+    "gdal/frmts/mrf/libLERC/Huffman.h",
+    "gdal/frmts/mrf/libLERC/Lerc2.cpp",
+    "gdal/frmts/mrf/libLERC/Lerc2.h",
+    "gdal/frmts/mrf/libLERC/RLE.cpp",
+    "gdal/frmts/mrf/libLERC/RLE.h"
+   ],
+   "funcs": [
+    "BitStuff",
+    "BitStuffCodes",
+    "BitUnStuff",
+    "BitUnStuffCodes",
+    "ComputeNumBytesHeader",
+    "Decode",
+    "DecodeHuffman",
+    "DecodeOneValue",
+    "DecodeUInt",
+    "Decompress",
+    "Encode",
+    "EncodeHuffman",
+    "EncodeLut",
+    "EncodeUInt",
+    "GetMRFConfig",
+    "ReadCodeTable",
+    "ReadDataOneSweep",
+    "ReadHeader",
+    "ReadMask",
+    "ReadTile",
+    "ReadTiles",
+    "WriteCodeTable",
+    "WriteDataOneSweep",
+    "WriteHeader",
+    "WriteMask",
+    "WriteTile",
+    "WriteTiles",
+    "WriteVariableDataType",
+    "compress",
+    "decompress"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42485026,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "783166046299",
+  "crash": {
+   "func": "decode_celldata",
+   "file": "gdal/frmts/blx/blx.c",
+   "line": 818
+  },
+  "fix": {
+   "date": "2017-06-23",
+   "title": "BLX: fix heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2354. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/blx/blx.c"
+   ],
+   "funcs": [
+    "decode_celldata"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42485093,
+  "type": "Heap-use-after-free WRITE 4",
+  "sha": "c58fe8a01a0a",
+  "crash": {
+   "func": "Curl_setopt",
+   "file": "curl/lib/url.c",
+   "line": 901
+  },
+  "fix": {
+   "date": "2017-06-23",
+   "title": "/vsicurl/: avoid use after free. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2360. Credit to OSS Fuzz. trunk only",
+   "files": [
+    "gdal/port/cpl_http.cpp"
+   ],
+   "funcs": [
+    "CPLHTTPSetOptions",
+    "strstr"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42485181,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "b585f16786e9",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2017-06-24",
+   "title": "libLERC: fix read heap buffer overflow. Credit to OSS Fuzz (run locally)",
+   "files": [
+    "gdal/frmts/mrf/libLERC/CntZImage.cpp"
+   ],
+   "funcs": [
+    "readZTile"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42485192,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "d9edcd73fce3",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2017-06-24",
+   "title": "MRF: avoid write heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2369. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/mrf/LERC_band.cpp"
+   ],
+   "funcs": [
+    "CntZImgFill",
+    "DecompressLERC"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42485315,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "19bdfbf5111c",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2017-06-24",
+   "title": "libLERC: avoid write heap buffer overflow. Credit to OSS Fuzz (run locally)",
+   "files": [
+    "gdal/frmts/mrf/libLERC/Lerc2.cpp",
+    "gdal/frmts/mrf/libLERC/RLE.cpp",
+    "gdal/frmts/mrf/libLERC/RLE.h"
+   ],
+   "funcs": [
+    "ReadMask",
+    "decompress"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42485826,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "a68c5e87a182",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2017-06-30",
+   "title": "XYZ: fix write heap-buffer-overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2426. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/xyz/xyzdataset.cpp"
+   ],
+   "funcs": [
+    "CPLError",
+    "IReadBlock",
+    "Open",
+    "XYZDataset",
+    "bEOF",
+    "dfMaxZ"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42485848,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "218716479201",
+  "crash": {
+   "func": "DWGFileR2000::ReadHeader(CADFile::OpenOptions)",
+   "file": "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.cpp",
+   "line": 122
+  },
+  "fix": {
+   "date": "2017-07-12",
+   "title": "Fix Stack-buffer-overflow (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2584), Heap-buffer-overflow (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2428, https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2430, https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2450), Out-of-memory (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2427), Null-dereference (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2431, https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2429). Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadfileio.h",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadgeometry.h",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadheader.cpp",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadobjects.h",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/io.h",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.cpp",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.h"
+   ],
+   "funcs": [
+    "CalculateCRC8",
+    "FillCADConstantDetail",
+    "Read2B",
+    "Read3B",
+    "Read4B",
+    "ReadBIT",
+    "ReadBITDOUBLE",
+    "ReadBITDOUBLEWD",
+    "ReadBITLONG",
+    "ReadBITSHORT",
+    "ReadCHAR",
+    "ReadHANDLE",
+    "ReadHANDLE8BLENGTH",
+    "ReadMCHAR",
+    "ReadMSHORT",
+    "ReadRAWDOUBLE",
+    "ReadRAWLONG",
+    "ReadRAWSHORT",
+    "ReadRAWVector",
+    "ReadUMCHAR",
+    "ReadVector",
+    "SkipBIT",
+    "SkipBITDOUBLE",
+    "SkipBITLONG",
+    "SkipBITSHORT",
+    "SkipHANDLE",
+    "SkipTV",
+    "fillCommonEntityHandleData",
+    "getBlock",
+    "getEllipse",
+    "getPoint",
+    "getPolyLine3D",
+    "validateEntityCRC"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42485871,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "218716479201",
+  "crash": {
+   "func": "DWGFileR2000::ReadHeader(CADFile::OpenOptions)",
+   "file": "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.cpp",
+   "line": 120
+  },
+  "fix": {
+   "date": "2017-07-12",
+   "title": "Fix Stack-buffer-overflow (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2584), Heap-buffer-overflow (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2428, https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2430, https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2450), Out-of-memory (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2427), Null-dereference (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2431, https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2429). Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadfileio.h",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadgeometry.h",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadheader.cpp",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadobjects.h",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/io.h",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.cpp",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.h"
+   ],
+   "funcs": [
+    "CalculateCRC8",
+    "FillCADConstantDetail",
+    "Read2B",
+    "Read3B",
+    "Read4B",
+    "ReadBIT",
+    "ReadBITDOUBLE",
+    "ReadBITDOUBLEWD",
+    "ReadBITLONG",
+    "ReadBITSHORT",
+    "ReadCHAR",
+    "ReadHANDLE",
+    "ReadHANDLE8BLENGTH",
+    "ReadMCHAR",
+    "ReadMSHORT",
+    "ReadRAWDOUBLE",
+    "ReadRAWLONG",
+    "ReadRAWSHORT",
+    "ReadRAWVector",
+    "ReadUMCHAR",
+    "ReadVector",
+    "SkipBIT",
+    "SkipBITDOUBLE",
+    "SkipBITLONG",
+    "SkipBITSHORT",
+    "SkipHANDLE",
+    "SkipTV",
+    "fillCommonEntityHandleData",
+    "getBlock",
+    "getEllipse",
+    "getPoint",
+    "getPolyLine3D",
+    "validateEntityCRC"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42485959,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "fbb96e5599d4",
+  "crash": {
+   "func": "GDALDatasetCopyWholeRaster",
+   "file": "gdal/gcore/rasterio.cpp",
+   "line": 4089
+  },
+  "fix": {
+   "date": "2017-07-01",
+   "title": "GTiff: make IGetDataCoverageStatus() properly set the current TIFF directory, and only implement it for 'normal' bands. To avoid heap buffer overflows. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2438. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/gtiff/geotiff.cpp"
+   ],
+   "funcs": [
+    "GTiffRGBABand",
+    "GTiffSplitBand",
+    "GTiffSplitBitmapBand",
+    "IGetDataCoverageStatus"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42485982,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "d3fa315e436d",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2017-07-01",
+   "title": "PCIDSK: for band interleave channel, correctly use pixel_offset in case it is different from pixel_size. Fix heap buffer overflow of https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2440. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/pcidsk/sdk/channel/cbandinterleavedchannel.cpp"
+   ],
+   "funcs": [
+    "ReadBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42486037,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "d3fa315e436d",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2017-07-01",
+   "title": "PCIDSK: for band interleave channel, correctly use pixel_offset in case it is different from pixel_size. Fix heap buffer overflow of https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2440. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/pcidsk/sdk/channel/cbandinterleavedchannel.cpp"
+   ],
+   "funcs": [
+    "ReadBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42486093,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "218716479201",
+  "crash": {
+   "func": "DWGFileR2000::ReadHeader(CADFile::OpenOptions)",
+   "file": "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.cpp",
+   "line": 205
+  },
+  "fix": {
+   "date": "2017-07-12",
+   "title": "Fix Stack-buffer-overflow (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2584), Heap-buffer-overflow (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2428, https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2430, https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2450), Out-of-memory (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2427), Null-dereference (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2431, https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2429). Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadfileio.h",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadgeometry.h",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadheader.cpp",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadobjects.h",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/io.h",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.cpp",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.h"
+   ],
+   "funcs": [
+    "CalculateCRC8",
+    "FillCADConstantDetail",
+    "Read2B",
+    "Read3B",
+    "Read4B",
+    "ReadBIT",
+    "ReadBITDOUBLE",
+    "ReadBITDOUBLEWD",
+    "ReadBITLONG",
+    "ReadBITSHORT",
+    "ReadCHAR",
+    "ReadHANDLE",
+    "ReadHANDLE8BLENGTH",
+    "ReadMCHAR",
+    "ReadMSHORT",
+    "ReadRAWDOUBLE",
+    "ReadRAWLONG",
+    "ReadRAWSHORT",
+    "ReadRAWVector",
+    "ReadUMCHAR",
+    "ReadVector",
+    "SkipBIT",
+    "SkipBITDOUBLE",
+    "SkipBITLONG",
+    "SkipBITSHORT",
+    "SkipHANDLE",
+    "SkipTV",
+    "fillCommonEntityHandleData",
+    "getBlock",
+    "getEllipse",
+    "getPoint",
+    "getPolyLine3D",
+    "validateEntityCRC"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42486437,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "273291eab7da",
+  "crash": {
+   "func": "GDALDatasetCopyWholeRaster",
+   "file": "gdal/gcore/rasterio.cpp",
+   "line": 4170
+  },
+  "fix": {
+   "date": "2017-07-05",
+   "title": "GTiff: avoid heap buffer overflow on corrupted files. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2481. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/gtiff/geotiff.cpp"
+   ],
+   "funcs": [
+    "IsBlockAvailable",
+    "ScanDirectories"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42486737,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "dc4c0c36575a",
+  "crash": {
+   "func": "GRIBRasterBand::FindPDSTemplate()",
+   "file": "gdal/frmts/grib/gribdataset.cpp",
+   "line": 175
+  },
+  "fix": {
+   "date": "2017-07-07",
+   "title": "GRIB: avoid heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2508. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/gribdataset.cpp"
+   ],
+   "funcs": [
+    "FindPDSTemplate",
+    "VSIFSeekL"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42487381,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "a245b993512e",
+  "crash": {
+   "func": "tftp_send_first",
+   "file": "curl/lib/tftp.c",
+   "line": 531
+  },
+  "fix": {
+   "date": "2017-08-07",
+   "title": "DGN: prevent possible stack overflow due to deep recusion. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2880. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/dgn/ogr_dgn.h",
+    "gdal/ogr/ogrsf_frmts/dgn/ogrdgnlayer.cpp"
+   ],
+   "funcs": [
+    "ConsiderBrush",
+    "ElementToFeature",
+    "GetFeature",
+    "GetNextFeature"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42487577,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "429f09a39b74",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 406
+  },
+  "fix": {
+   "date": "2020-09-21",
+   "title": "MRF: fix Heap-buffer-overflow READ 4. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=25836. master only",
+   "files": [
+    "gdal/frmts/mrf/LERCV1/Lerc1Image.cpp"
+   ],
+   "funcs": [
+    "blockread"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42487837,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f6e2b73a90c3",
+  "crash": {
+   "func": "CADBuffer::ReadCHAR()",
+   "file": "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp",
+   "line": 497
+  },
+  "fix": {
+   "date": "2017-07-13",
+   "title": "Fix Heap-buffer-overflow (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2607), Stack-use-after-return (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2611). Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.cpp"
+   ],
+   "funcs": [
+    "CreateFileMap",
+    "DebugMsg",
+    "GetObject",
+    "ReadCHAR",
+    "ReadClasses",
+    "ReadHeader"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42487926,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f6e2b73a90c3",
+  "crash": {
+   "func": "CADBuffer::ReadCHAR()",
+   "file": "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp",
+   "line": 497
+  },
+  "fix": {
+   "date": "2017-07-13",
+   "title": "Fix Heap-buffer-overflow (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2607), Stack-use-after-return (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2611). Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.cpp"
+   ],
+   "funcs": [
+    "CreateFileMap",
+    "DebugMsg",
+    "GetObject",
+    "ReadCHAR",
+    "ReadClasses",
+    "ReadHeader"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42488548,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "3e33d8823ceb",
+  "crash": {
+   "func": "MetaParse",
+   "file": "gdal/frmts/grib/degrib18/degrib/metaparse.cpp",
+   "line": 1772
+  },
+  "fix": {
+   "date": "2017-07-17",
+   "title": "grib / degrib: avoid read heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2671. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/metaparse.cpp"
+   ],
+   "funcs": [
+    "ParseSect4"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42488770,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "c55246ed990a",
+  "crash": {
+   "func": "putcontig8bitYCbCr42tile",
+   "file": "gdal/frmts/gtiff/libtiff/tif_getimage.c",
+   "line": 2003
+  },
+  "fix": {
+   "date": "2017-07-24",
+   "title": "Internal libtiff: resync with CVS head to fix http://bugzilla.maptools.org/show_bug.cgi?id=2637 (discovered by Agostino Sarubbo) and https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2691 (credit to OSS Fuzz)",
+   "files": [
+    "gdal/frmts/gtiff/libtiff/tif_getimage.c"
+   ],
+   "funcs": [
+    "DECLAREContigPutFunc"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42488825,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "60d97e3590bd",
+  "crash": {
+   "func": "GDALDatasetCopyWholeRaster",
+   "file": "gdal/gcore/rasterio.cpp",
+   "line": 4129
+  },
+  "fix": {
+   "date": "2017-07-24",
+   "title": "HF2: fix heap write buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2696. Credit to OSS Fuzz. This is trunk only, as it is a fix for a regression caused by r39585 / https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2628",
+   "files": [
+    "gdal/frmts/hf2/hf2dataset.cpp"
+   ],
+   "funcs": [
+    "IReadBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42488937,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "c683f5aa156a",
+  "crash": {
+   "func": "CPLKeywordParser::SkipWhite()",
+   "file": "gdal/port/cplkeywordparser.cpp",
+   "line": 316
+  },
+  "fix": {
+   "date": "2017-07-24",
+   "title": "CPLKeywordParser: avoid potential heap buffer overflow read. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2706. Credit to OSS Fuzz",
+   "files": [
+    "gdal/port/cplkeywordparser.cpp"
+   ],
+   "funcs": [
+    "SkipWhite"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42489403,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "22a9286cd451",
+  "crash": {
+   "func": "SDTSModId::Set(DDFField*)",
+   "file": "gdal/frmts/sdts/sdtslib.cpp",
+   "line": 118
+  },
+  "fix": {
+   "date": "2017-07-27",
+   "title": "SDTS: fix read heap-buffer-overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2748. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/iso8211/ddfrecord.cpp",
+    "gdal/frmts/sdts/sdtslib.cpp"
+   ],
+   "funcs": [
+    "Clone",
+    "ReadHeader",
+    "ResetDirectory",
+    "ResizeField",
+    "Set"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42489426,
+  "type": "Heap-double-free",
+  "sha": "65dcb3e4b4aa",
+  "crash": {
+   "func": "TABFile::ParseTABFileFirstPass(int)",
+   "file": "gdal/ogr/ogrsf_frmts/mitab/mitab_tabfile.cpp",
+   "line": 539
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42490481,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "95e56a1d4b30",
+  "crash": {
+   "func": "GDALMDReaderEROS::LoadImdTxtFile()",
+   "file": "gdal/gcore/mdreader/reader_eros.cpp",
+   "line": 242
+  },
+  "fix": {
+   "date": "2017-08-03",
+   "title": "EROS metadata reader: avoid read heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2845. Credit to OSS Fuzz",
+   "files": [
+    "gdal/gcore/mdreader/reader_eros.cpp"
+   ],
+   "funcs": [
+    "LoadImdTxtFile"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42490670,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "04c816fa86ee",
+  "crash": {
+   "func": "ParseGrid",
+   "file": "gdal/frmts/grib/degrib18/degrib/metaparse.cpp",
+   "line": 2429
+  },
+  "fix": {
+   "date": "2017-08-04",
+   "title": "GRIB / degrib: fix write heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2862. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/metaparse.cpp"
+   ],
+   "funcs": [
+    "ParseGrid"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42490692,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "e614649056c9",
+  "crash": {
+   "func": "OGRSpatialReference::morphToESRI()",
+   "file": "gdal/ogr/ogr_srs_esri.cpp",
+   "line": 1692
+  },
+  "fix": {
+   "date": "2017-08-04",
+   "title": "morphFromESRI(): fixes heap-after-free uses. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2864. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogr_srs_esri.cpp"
+   ],
+   "funcs": [
+    "morphToESRI"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42490759,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "7d6937cde955",
+  "crash": {
+   "func": "SDTSFeature::ApplyATID(DDFField*)",
+   "file": "gdal/frmts/sdts/sdtslib.cpp",
+   "line": 74
+  },
+  "fix": {
+   "date": "2017-08-05",
+   "title": "SDTS: avoid read heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2870. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/sdts/sdtslib.cpp"
+   ],
+   "funcs": [
+    "ApplyATID"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42490814,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "0eca940bdb8c",
+  "crash": {
+   "func": "SDTSLineReader::GetNextLine()",
+   "file": "gdal/frmts/sdts/sdtslinereader.cpp",
+   "line": 237
+  },
+  "fix": {
+   "date": "2017-08-06",
+   "title": "SDTS: avoid read heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2875. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/sdts/sdtsiref.cpp"
+   ],
+   "funcs": [
+    "GetSADR"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42490914,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "e1db906e314d",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2017-08-07",
+   "title": "MRF: fix heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=2884. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/mrf/marfa_dataset.cpp"
+   ],
+   "funcs": [
+    "CPLError",
+    "Init_Raster"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42492427,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "4df37c0e3620",
+  "crash": {
+   "func": "GDALArrayBandBlockCache::FlushCache()",
+   "file": "gdal/gcore/gdalarraybandblockcache.cpp",
+   "line": 268
+  },
+  "fix": {
+   "date": "2017-08-13",
+   "title": "GTiff: don't override member nBlocksPerRow member of GTiffJPEGOverviewBand with unrelated value, in case of single-strip case. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=3020. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/gtiff/geotiff.cpp"
+   ],
+   "funcs": [
+    "IReadBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42492449,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "37384f31bc8b",
+  "crash": {
+   "func": "PBF_ProcessBlock(_OSMContext*)",
+   "file": "gdal/ogr/ogrsf_frmts/osm/osm_parser.cpp",
+   "line": 2437
+  },
+  "fix": {
+   "date": "2017-08-13",
+   "title": "OSM: avoid potential write heap buffer overflow on corrupted PBF files. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=3022. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/osm/osm_parser.cpp"
+   ],
+   "funcs": [
+    "ReadDenseNodes"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42492482,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "5c6944013460",
+  "crash": {
+   "func": "CPLScanDouble",
+   "file": "gdal/port/cpl_conv.cpp",
+   "line": 1132
+  },
+  "fix": {
+   "date": "2017-08-13",
+   "title": "FAST: fix potential read heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=3025. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/raw/fastdataset.cpp"
+   ],
+   "funcs": [
+    "Open",
+    "strlen"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42492504,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "dfb225942449",
+  "crash": {
+   "func": "RPFTOCReadFromBuffer",
+   "file": "gdal/frmts/nitf/rpftocfile.cpp",
+   "line": 609
+  },
+  "fix": {
+   "date": "2017-08-13",
+   "title": "RPFTOC: avoid potential heap buffer overflow. (should: I couldn't reproduce locally) fix https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=3027. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/nitf/rpftocfile.cpp"
+   ],
+   "funcs": [
+    "RPFTOCReadFromBuffer"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42492582,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "b6da092a5e21",
+  "crash": {
+   "func": "ReadGrib2Record",
+   "file": "gdal/frmts/grib/degrib18/degrib/degrib2.cpp",
+   "line": 887
+  },
+  "fix": {
+   "date": "2017-08-14",
+   "title": "GRIB / degrib: fix read heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=3034. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/degrib1.cpp"
+   ],
+   "funcs": [
+    "ReadGrib1Sect2"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42492726,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "9fc691220863",
+  "crash": {
+   "func": "TransferInt",
+   "file": "gdal/frmts/grib/degrib18/degrib/grib2api.c",
+   "line": 408
+  },
+  "fix": {
+   "date": "2017-08-15",
+   "title": "GRIB / degrib: fix write heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=3047. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/grib2api.c"
+   ],
+   "funcs": [
+    "TransferInt"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42492760,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "9fc691220863",
+  "crash": {
+   "func": "MetaParse",
+   "file": "gdal/frmts/grib/degrib18/degrib/metaparse.cpp",
+   "line": 1772
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42493004,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "4a47e20ed5cb",
+  "crash": {
+   "func": "ReadGrib2Record",
+   "file": "gdal/frmts/grib/degrib18/degrib/degrib2.cpp",
+   "line": 887
+  },
+  "fix": {
+   "date": "2017-08-17",
+   "title": "GRIB / degrib: fix read heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=3072. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/degrib/degrib1.cpp"
+   ],
+   "funcs": [
+    "ReadGrib1Sect2"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42493571,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "95547907db12",
+  "crash": {
+   "func": "OGRVRTLayer::FullInitialize()",
+   "file": "gdal/ogr/ogrsf_frmts/vrt/ogrvrtlayer.cpp",
+   "line": 1042
+  },
+  "fix": {
+   "date": "2017-08-22",
+   "title": "OGR_VRT: avoid crash on cyclic VRT. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=3123. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/vrt/ogrvrtdatasource.cpp"
+   ],
+   "funcs": [
+    "Initialize"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42495181,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "ac5e1c84d0e7",
+  "crash": {
+   "func": "gbits",
+   "file": "gdal/frmts/grib/degrib18/g2clib-1.0.4/gbits.c",
+   "line": 49
+  },
+  "fix": {
+   "date": "2017-09-03",
+   "title": "grib / g2clib: avoid write heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=3268. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib18/g2clib-1.0.4/g2_unpack7.c"
+   ],
+   "funcs": [
+    "g2_unpack7"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42498592,
+  "type": "Heap-double-free",
+  "sha": "b169811e922c",
+  "crash": {
+   "func": "Selafin::Header::~Header()",
+   "file": "gdal/ogr/ogrsf_frmts/selafin/io_selafin.cpp",
+   "line": 112
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42500369,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "d4388c4628b4",
+  "crash": {
+   "func": "VSIStatExL",
+   "file": "gdal/port/cpl_vsil.cpp",
+   "line": 513
+  },
+  "fix": {
+   "date": "2017-10-23",
+   "title": "/vsis3/ /vsigs/: avoid using CPLFormFilename() to not run short of static buffers. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=3735. Credit to OSS Fuzz",
+   "files": [
+    "gdal/port/cpl_aws.cpp",
+    "gdal/port/cpl_google_cloud.cpp"
+   ],
+   "funcs": [
+    "CPLGetConfigOption",
+    "GetConfigurationFromAWSConfigFiles",
+    "GetConfigurationFromConfigFile",
+    "osConfig"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42502054,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "7c745d48998b",
+  "crash": {
+   "func": "OGRDXFLayer::TranslateMLEADER()",
+   "file": "gdal/ogr/ogrsf_frmts/dxf/ogrdxf_leader.cpp",
+   "line": 479
+  },
+  "fix": {
+   "date": "2017-10-29",
+   "title": "DXF: Fix heap-buffer-overflow on corrupted DXF. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=3887. Credit to OSS Fuzz (refs https://trac.osgeo.org/gdal/ticket/7111, \u200bhttps://github.com/OSGeo/gdal/pull/253)",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/dxf/ogrdxf_leader.cpp"
+   ],
+   "funcs": [
+    "TranslateMLEADER"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42503866,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "2b60317486c0",
+  "crash": {
+   "func": "OGRXLSXDriverOpen(GDALOpenInfo*)",
+   "file": "gdal/ogr/ogrsf_frmts/xlsx/ogrxlsxdriver.cpp",
+   "line": 79
+  },
+  "fix": {
+   "date": "2017-11-04",
+   "title": "XLSX/ODS: avoid using CPLSPrintf() return directly with VSIFOpenL() as the temp buffer might be later recycled. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=4050. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/ods/ogrodsdatasource.cpp",
+    "gdal/ogr/ogrsf_frmts/ods/ogrodsdriver.cpp",
+    "gdal/ogr/ogrsf_frmts/xlsx/ogrxlsxdatasource.cpp",
+    "gdal/ogr/ogrsf_frmts/xlsx/ogrxlsxdriver.cpp"
+   ],
+   "funcs": [
+    "FlushCache",
+    "OGRODSDriverOpen",
+    "OGRXLSXDriverOpen",
+    "VSIFOpenL",
+    "WriteApp",
+    "WriteContentTypes",
+    "WriteCore",
+    "WriteLayer",
+    "WriteSharedStrings",
+    "WriteStyles",
+    "WriteWorkbookRels",
+    "osTmpFilename"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42504099,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "d89db7043664",
+  "crash": {
+   "func": "GDALDatasetCopyWholeRaster",
+   "file": "gdal/gcore/rasterio.cpp",
+   "line": 4542
+  },
+  "fix": {
+   "date": "2017-11-06",
+   "title": "GDALResampleChunk32R_ConvolutionT: avoid buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=4071. Credit to OSS Fuzz",
+   "files": [
+    "gdal/gcore/overview.cpp"
+   ],
+   "funcs": [
+    "GDALResampleChunk32R_ConvolutionT"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42505310,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "87638737b8f5",
+  "crash": {
+   "func": "OJPEGReadBufferFill",
+   "file": "gdal/frmts/gtiff/libtiff/tif_ojpeg.c",
+   "line": 2003
+  },
+  "fix": {
+   "date": "2017-11-11",
+   "title": "GTiff: fix potential crash with old-jpeg compression and internal libtiff. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=4180. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/gtiff/geotiff.cpp"
+   ],
+   "funcs": [
+    "IReadBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42508563,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "0fd5bb77cbab",
+  "crash": {
+   "func": "GRIB2Inventory",
+   "file": "gdal/frmts/grib/degrib/degrib/inventory.cpp",
+   "line": 1072
+  },
+  "fix": {
+   "date": "2017-11-29",
+   "title": "degrib: fix heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=4473. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib/degrib/inventory.cpp"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42509485,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "16321dc9c8e1",
+  "crash": {
+   "func": "TABFile::GetINDFileRef()",
+   "file": "gdal/ogr/ogrsf_frmts/mitab/mitab_tabfile.cpp",
+   "line": 2245
+  },
+  "fix": {
+   "date": "2017-12-08",
+   "title": "MITAB: fix out of bound access when .tab and .dat disagree on field count. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=4552. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/mitab/mitab_tabfile.cpp"
+   ],
+   "funcs": [
+    "GetINDFileRef",
+    "GetNativeFieldType",
+    "SetFieldIndexed"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42510640,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "ac250458e556",
+  "crash": {
+   "func": "TABRelation::GetFeature(int)",
+   "file": "gdal/ogr/ogrsf_frmts/mitab/mitab_tabview.cpp",
+   "line": 1570
+  },
+  "fix": {
+   "date": "2017-12-16",
+   "title": "MITAB: prevent out-of-bound read. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=4660. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/mitab/mitab_indfile.cpp"
+   ],
+   "funcs": [
+    "IndexKeyCmp"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42511984,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "9730b5b9dac4",
+  "crash": {
+   "func": "NTFFileReader::ReadOGRFeature(OGRNTFLayer*)",
+   "file": "gdal/ogr/ogrsf_frmts/ntf/ntffilereader.cpp",
+   "line": 1555
+  },
+  "fix": {
+   "date": "2017-12-24",
+   "title": "Degrib: avoid int overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=4752. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib/degrib/clock.c"
+   ],
+   "funcs": [
+    "Clock_ScanDate"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42512172,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "9730b5b9dac4",
+  "crash": {
+   "func": "NTFFileReader::ReadOGRFeature(OGRNTFLayer*)",
+   "file": "gdal/ogr/ogrsf_frmts/ntf/ntffilereader.cpp",
+   "line": 1555
+  },
+  "fix": {
+   "date": "2017-12-24",
+   "title": "Degrib: avoid int overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=4752. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/degrib/degrib/clock.c"
+   ],
+   "funcs": [
+    "Clock_ScanDate"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42513172,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "ac2e0fe35982",
+  "crash": {
+   "func": "SDTSTransfer::GetLayerRasterReader(int)",
+   "file": "gdal/frmts/sdts/sdtstransfer.cpp",
+   "line": 357
+  },
+  "fix": {
+   "date": "2018-01-03",
+   "title": "SDTS: fix heap-buffer-overflow write. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=4888. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/sdts/sdtsrasterreader.cpp"
+   ],
+   "funcs": [
+    "Open"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42513795,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "ceefaccca697",
+  "crash": {
+   "func": "OGRCADDriverOpen(GDALOpenInfo*)",
+   "file": "gdal/ogr/ogrsf_frmts/cad/ogrcaddriver.cpp",
+   "line": 110
+  },
+  "fix": {
+   "date": "2018-02-25",
+   "title": "CAD: fix read heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=4944",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp"
+   ],
+   "funcs": [
+    "ReadBIT"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42514339,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "d98008b0c85e",
+  "crash": {
+   "func": "OGRCADDriverOpen(GDALOpenInfo*)",
+   "file": "gdal/ogr/ogrsf_frmts/cad/ogrcaddriver.cpp",
+   "line": 110
+  },
+  "fix": {
+   "date": "2018-01-06",
+   "title": "Fix Heap-buffer-overflow READ 1 in OGR CAD driver (https://oss-fuzz.com/v2/testcase-detail/5723062755393536). Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/cadlayer.cpp",
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.cpp"
+   ],
+   "funcs": [
+    "GetGeometry",
+    "addHandle"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42516150,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "e9accf88c257",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 420
+  },
+  "fix": {
+   "date": "2018-01-09",
+   "title": "SRP: fix potential write heap-buffer-overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=5156. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/adrg/srpdataset.cpp"
+   ],
+   "funcs": [
+    "IReadBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42517094,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "b4999365625e",
+  "crash": {
+   "func": "OGRCADDriverOpen(GDALOpenInfo*)",
+   "file": "gdal/ogr/ogrsf_frmts/cad/ogrcaddriver.cpp",
+   "line": 110
+  },
+  "fix": {
+   "date": "2018-02-25",
+   "title": "CAD: fix Heap-buffer-overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=5241. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.cpp"
+   ],
+   "funcs": [
+    "GetGeometry"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42517449,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "2b7dc7e81dc8",
+  "crash": {
+   "func": "gdal_lh_table_lookup_entry",
+   "file": "gdal/ogr/ogrsf_frmts/geojson/libjson/linkhash.c",
+   "line": 161
+  },
+  "fix": {
+   "date": "2018-01-12",
+   "title": "CPLJSonObject: avoid crashes when calling Add() on a non-object json_object*. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=5268. Credit to OSS Fuzz",
+   "files": [
+    "gdal/port/cpl_json.cpp"
+   ],
+   "funcs": [
+    "Add",
+    "json_object_get_type"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42517794,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "1d0077799265",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 421
+  },
+  "fix": {
+   "date": "2018-01-15",
+   "title": "SDTS: fix heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=5304. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/sdts/sdtsrasterreader.cpp"
+   ],
+   "funcs": [
+    "CPLError",
+    "GetRasterType",
+    "Open"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42532943,
+  "type": "Heap-double-free",
+  "sha": "6bc13f7e4d57",
+  "crash": {
+   "func": "AVCBinReadClose",
+   "file": "gdal/ogr/ogrsf_frmts/avc/avc_bin.cpp",
+   "line": 320
+  },
+  "fix": {
+   "date": "2018-03-02",
+   "title": "AVCBin: fix integer overflows. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6655. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/avc/avc_bin.cpp"
+   ],
+   "funcs": [
+    "_AVCBinReadNextArc",
+    "_AVCBinReadNextCnt",
+    "_AVCBinReadNextPal"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42533165,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "fe53b55de664",
+  "crash": {
+   "func": "_AVCE00ParseTableRecord(AVCE00ParseInfo_t*)",
+   "file": "gdal/ogr/ogrsf_frmts/avc/avc_e00parse.cpp",
+   "line": 1984
+  },
+  "fix": {
+   "date": "2018-03-03",
+   "title": "AVCE00: avoid write heap buffer overfow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6688. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/avc/avc_e00parse.cpp"
+   ],
+   "funcs": [
+    "AVCE00ParseNextTableDefLine",
+    "CPLError"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42533210,
+  "type": "Heap-use-after-free READ 2",
+  "sha": "7f5837295929",
+  "crash": {
+   "func": "OGRAVCLayer::AppendTableDefinition(AVCTableDef_t*)",
+   "file": "gdal/ogr/ogrsf_frmts/avc/ogravclayer.cpp",
+   "line": 498
+  },
+  "fix": {
+   "date": "2018-03-03",
+   "title": "AVCE00: fixes heap-use-after-free. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6692. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/avc/avc_e00parse.cpp",
+    "gdal/ogr/ogrsf_frmts/avc/ogravce00layer.cpp"
+   ],
+   "funcs": [
+    "CheckSetupTable",
+    "_AVCE00ParseDestroyCurObject"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42533254,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "12853e430297",
+  "crash": {
+   "func": "OGRAVCLayer::TranslateFeature(void*)",
+   "file": "gdal/ogr/ogrsf_frmts/avc/ogravclayer.cpp",
+   "line": 230
+  },
+  "fix": {
+   "date": "2018-03-03",
+   "title": "AVCE00: fixes heap-buffer-overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6696. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/avc/ogravce00layer.cpp"
+   ],
+   "funcs": [
+    "GetFeature"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42533566,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f45a7cc4cf8f",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 421
+  },
+  "fix": {
+   "date": "2018-03-04",
+   "title": "EHdr: fix read heap buffer overflow with nbits < 8. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6724. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/raw/ehdrdataset.cpp"
+   ],
+   "funcs": [
+    "IReadBlock",
+    "IWriteBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42533577,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "ae88980c4569",
+  "crash": {
+   "func": "ENVIDataset::ReadHeader(_IO_FILE*)",
+   "file": "gdal/frmts/raw/envidataset.cpp",
+   "line": 1902
+  },
+  "fix": {
+   "date": "2018-03-03",
+   "title": "ogr2ogr: preserve source geometry field name for output drivers that support GEOMETRY_NAME layer creation option (such as GPKG)",
+   "files": [
+    "gdal/apps/ogr2ogr_lib.cpp"
+   ],
+   "funcs": [
+    "CSLFetchNameValue",
+    "EQUAL",
+    "Setup",
+    "strstr"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42535043,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "94181354ea10",
+  "crash": {
+   "func": "CSLFetchNameValue",
+   "file": "gdal/port/cpl_string.cpp",
+   "line": 1679
+  },
+  "fix": {
+   "date": "2018-03-12",
+   "title": "ISCE: fix null pointer dereference. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6854. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/raw/iscedataset.cpp"
+   ],
+   "funcs": [
+    "Create",
+    "FlushCache",
+    "Open"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42535910,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "625217e93000",
+  "crash": {
+   "func": "OGRCADLayer::GetNextFeature()",
+   "file": "gdal/ogr/ogrsf_frmts/cad/ogrcadlayer.cpp",
+   "line": 185
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42536176,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "e1b11da3b0bc",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 421
+  },
+  "fix": {
+   "date": "2018-03-16",
+   "title": "RIK: fix read heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6959. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/rik/rikdataset.cpp"
+   ],
+   "funcs": [
+    "CPLError",
+    "IReadBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42536454,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "7788fa11896f",
+  "crash": {
+   "func": "sbits",
+   "file": "gdal/frmts/grib/degrib/g2clib/gbits.c",
+   "line": 115
+  },
+  "fix": {
+   "date": "2018-03-17",
+   "title": "VRT: for consistency, make sure that VRT intermediate datatype demotion is done, e.g that a VRT band of type Byte, with a source of type Float32, requested as Float32 buffer involves Float32 -> Byte -> Float32 conversions",
+   "files": [
+    "gdal/frmts/postgisraster/postgisrasterrasterband.cpp",
+    "gdal/frmts/vrt/vrtdataset.cpp",
+    "gdal/frmts/vrt/vrtdataset.h",
+    "gdal/frmts/vrt/vrtderivedrasterband.cpp",
+    "gdal/frmts/vrt/vrtfilters.cpp",
+    "gdal/frmts/vrt/vrtsourcedrasterband.cpp",
+    "gdal/frmts/vrt/vrtsources.cpp",
+    "gdal/gcore/gdal.h",
+    "gdal/gcore/gdal_misc.cpp"
+   ],
+   "funcs": [
+    "DatasetRasterIO",
+    "GDALCopyWords",
+    "GDALDataTypeIsConversionLossy",
+    "GDALDataTypeIsSigned",
+    "GDALFindDataType",
+    "GDALFindDataTypeForValue",
+    "GDALGetDataTypeBits",
+    "GDALGetDataTypeSize",
+    "GetHistogram",
+    "IRasterIO",
+    "IsTypeSupported",
+    "NeedMaxValAdjustment",
+    "RasterIO",
+    "SerializeToXML",
+    "SetColorTableComponent"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42536498,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "959fbed58aca",
+  "crash": {
+   "func": "VSIFSeekL",
+   "file": "gdal/port/cpl_vsil.cpp",
+   "line": 992
+  },
+  "fix": {
+   "date": "2018-03-17",
+   "title": "VRTRawLink: fix recent use-after-free error (plus another older memory leak). Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6987. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/vrt/vrtrawrasterband.cpp"
+   ],
+   "funcs": [
+    "SetRawLink"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42536543,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6d6ad2a81729",
+  "crash": {
+   "func": "SHPCreateLL",
+   "file": "gdal/ogr/ogrsf_frmts/shape/./shpopen.c",
+   "line": 1278
+  },
+  "fix": {
+   "date": "2018-03-17",
+   "title": "Shapelib: simplify/factor code relative to filename extension stripping",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/shape/dbfopen.c",
+    "gdal/ogr/ogrsf_frmts/shape/shpopen.c"
+   ],
+   "funcs": [
+    "DBFCreateLL",
+    "DBFGetLenWithoutExtension",
+    "DBFOpen",
+    "DBFOpenLL",
+    "SHPCreateLL",
+    "SHPGetLenWithoutExtension",
+    "SHPOpen",
+    "SHPOpenLL",
+    "SHPRestoreSHX",
+    "snprintf"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42536554,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "80d68c64a24b",
+  "crash": {
+   "func": "SHPRewindObject",
+   "file": "gdal/ogr/ogrsf_frmts/shape/./shpopen.c",
+   "line": 2965
+  },
+  "fix": {
+   "date": "2018-03-17",
+   "title": "shpopen.c: fix potential read heap buffer overflow in single-point polygon in SHPRewindObject(). Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6993. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/shape/shpopen.c"
+   ],
+   "funcs": [
+    "SHPRewindObject"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42536944,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "067d295c3527",
+  "crash": {
+   "func": "_escapeString_GCIO",
+   "file": "gdal/ogr/ogrsf_frmts/geoconcept/geoconcept.c",
+   "line": 4738
+  },
+  "fix": {
+   "date": "2018-03-19",
+   "title": "Geoconcept writer: avoid off-by-one write heap buffer overflow. Fixes https://github.com/google/oss-fuzz/issues/1255. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/geoconcept/geoconcept.c"
+   ],
+   "funcs": [
+    "GCIOAPI_CALL1"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42537000,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "29f6b7d685bf",
+  "crash": {
+   "func": "sbits",
+   "file": "gdal/frmts/grib/degrib/g2clib/gbits.c",
+   "line": 126
+  },
+  "fix": {
+   "date": "2018-03-19",
+   "title": "GRIB: avoid potential write heap-buffer-overflow. Potentially fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7005. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/grib/gribcreatecopy.cpp"
+   ],
+   "funcs": [
+    "CPLError",
+    "GDALDataTypeIsInteger",
+    "GetFloatData",
+    "ceil"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42537789,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "4ca59c588ec9",
+  "crash": {
+   "func": "TABFile::WriteFeature(TABFeature*)",
+   "file": "gdal/ogr/ogrsf_frmts/mitab/mitab_tabfile.cpp",
+   "line": 1581
+  },
+  "fix": {
+   "date": "2018-03-24",
+   "title": "MITAB: fix read heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7104. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/mitab/mitab_geometry.cpp"
+   ],
+   "funcs": [
+    "OGRPolygonLabelPoint"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42538055,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "64ce83f4b640",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 421
+  },
+  "fix": {
+   "date": "2018-03-26",
+   "title": "RIK: fix heap-buffer-overflow read. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7128. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/rik/rikdataset.cpp"
+   ],
+   "funcs": [
+    "CPLError",
+    "GetNextLZWCode",
+    "IReadBlock",
+    "RIKRasterBand",
+    "catch"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42538736,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "919122e86f95",
+  "crash": {
+   "func": "CPLUnescapeString",
+   "file": "gdal/port/cpl_string.cpp",
+   "line": 2251
+  },
+  "fix": {
+   "date": "2018-04-02",
+   "title": "CPLUnescapeString(,,CPLES_BackslashQuotable): fix index out of bound read. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7283. Credit to OSS Fuzz",
+   "files": [
+    "gdal/port/cpl_string.cpp"
+   ],
+   "funcs": [
+    "CPLUnescapeString"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42538753,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6db8fe829df8",
+  "crash": {
+   "func": "GDAL_MRF::MaskProcessor(jpeg_decompress_struct*)",
+   "file": "gdal/frmts/mrf/JPEG_band.cpp",
+   "line": 462
+  },
+  "fix": {
+   "date": "2018-04-02",
+   "title": "MRF: fix heap buffer read overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7299. Credit to OSS Fuzz. master only",
+   "files": [
+    "gdal/frmts/mrf/Packer_RLE.cpp"
+   ],
+   "funcs": [
+    "fromYarn",
+    "ret_now_debug",
+    "run_length",
+    "toYarn"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42538775,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "07a7f1ca91be",
+  "crash": {
+   "func": "OGRGMTDriverOpen(GDALOpenInfo*)",
+   "file": "gdal/ogr/ogrsf_frmts/gmt/ogrgmtdriver.cpp",
+   "line": 59
+  },
+  "fix": {
+   "date": "2018-04-03",
+   "title": "Add a CITATION file for hints how to cite GDAL/OGR in publications [ci skip]",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42538995,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "611ac69aa834",
+  "crash": {
+   "func": "OGRCADDriverOpen(GDALOpenInfo*)",
+   "file": "gdal/ogr/ogrsf_frmts/cad/ogrcaddriver.cpp",
+   "line": 110
+  },
+  "fix": {
+   "date": "2018-04-10",
+   "title": "CAD: fix read heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7516. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.cpp"
+   ],
+   "funcs": [
+    "GetGeometry"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42539247,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "9afd63a740d2",
+  "crash": {
+   "func": "JPGDatasetCommon::ReadEXIFMetadata()",
+   "file": "gdal/frmts/jpeg/jpgdataset.cpp",
+   "line": 118
+  },
+  "fix": {
+   "date": "2018-04-17",
+   "title": "EXIFPrintData(): fix regression introduced yesterday per ec7b85e6bb8f9737693a31f0bf7166e31e10992e. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7743. Credit to OSS Fuzz",
+   "files": [
+    "gdal/gcore/gdalexif.cpp"
+   ],
+   "funcs": [
+    "EXIFPrintData"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42539401,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "ab4b5a9fee8d",
+  "crash": {
+   "func": "GDALDatasetCopyWholeRaster",
+   "file": "gdal/gcore/rasterio.cpp",
+   "line": 4542
+  },
+  "fix": {
+   "date": "2018-04-19",
+   "title": "Average overview: avoid potential read heap buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7883. Credit to OSS Fuzz",
+   "files": [
+    "gdal/gcore/overview.cpp"
+   ],
+   "funcs": [
+    "GDALResampleChunk32R_AverageT"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42539479,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "a37c17b713a6",
+  "crash": {
+   "func": "VFKReader::ReadDataRecords(IVFKDataBlock*)",
+   "file": "gdal/ogr/ogrsf_frmts/vfk/vfkreader.cpp",
+   "line": 342
+  },
+  "fix": {
+   "date": "2018-04-23",
+   "title": "VFK: fix potential heap buffer overflow caused by 66f91646136993b94566d5080b9576482cc5fe0e (refs #365). Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7953. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/vfk/vfkfeature.cpp"
+   ],
+   "funcs": [
+    "SetProperties"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42539667,
+  "type": "Heap-buffer-overflow READ 16",
+  "sha": "d95f0513ab46",
+  "crash": {
+   "func": "PCIDSK::CPCIDSKGeoref::Load()",
+   "file": "gdal/frmts/pcidsk/sdk/segment/cpcidskgeoref.cpp",
+   "line": 146
+  },
+  "fix": {
+   "date": "2018-05-03",
+   "title": "PCIDSK: fix heap-read-buffer overflow. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=8121. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/pcidsk/sdk/segment/cpcidskgeoref.cpp"
+   ],
+   "funcs": [
+    "Load",
+    "STARTS_WITH"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42540071,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "4fa747c58008",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 421
+  },
+  "fix": {
+   "date": "2018-05-23",
+   "title": "GTiff: avoid various memory corruptions in case of some corrupted file. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=8488. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/gtiff/geotiff.cpp"
+   ],
+   "funcs": [
+    "ScanDirectories"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42540388,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "10d8415df450",
+  "crash": {
+   "func": "OGRShapeLayer::ICreateFeature(OGRFeature*)",
+   "file": "gdal/ogr/ogrsf_frmts/shape/ogrshapelayer.cpp",
+   "line": 1223
+  },
+  "fix": {
+   "date": "2018-06-07",
+   "title": "OGRLineString::TransferMembersAndDestroy(): fix crashing issue with M component. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=8773. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrlinestring.cpp"
+   ],
+   "funcs": [
+    "TransferMembersAndDestroy"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42540516,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "c11e78a14a6f",
+  "crash": {
+   "func": "GDALRasterBlock::Write()",
+   "file": "gdal/gcore/gdalrasterblock.cpp",
+   "line": 779
+  },
+  "fix": {
+   "date": "2018-06-14",
+   "title": "SGI writer: avoid out-of-bound buffer access. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=8889. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/sgi/sgidataset.cpp"
+   ],
+   "funcs": [
+    "IWriteBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42540794,
+  "type": "Heap-double-free",
+  "sha": "65f13fc5fb87",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 395
+  },
+  "fix": {
+   "date": "2018-06-28",
+   "title": "RMF: avoid double free. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=9138. Credit to OSS Fuzz. master only",
+   "files": [
+    "gdal/frmts/rmf/rmfdataset.cpp"
+   ],
+   "funcs": [
+    "IReadBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42540797,
+  "type": "Heap-double-free",
+  "sha": "65f13fc5fb87",
+  "crash": {
+   "func": "RMFDataset::~RMFDataset()",
+   "file": "gdal/frmts/rmf/rmfdataset.cpp",
+   "line": 953
+  },
+  "fix": {
+   "date": "2018-06-28",
+   "title": "RMF: avoid double free. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=9138. Credit to OSS Fuzz. master only",
+   "files": [
+    "gdal/frmts/rmf/rmfdataset.cpp"
+   ],
+   "funcs": [
+    "IReadBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42540954,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "3fe14382ac0c",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 395
+  },
+  "fix": {
+   "date": "2018-07-06",
+   "title": "RLE::decompress(): avoid index out-of-bound error on corrupted file. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=9282. Credit to OSS Fuzz",
+   "files": [
+    "gdal/third_party/LercLib/RLE.cpp"
+   ],
+   "funcs": [
+    "decompress"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42541126,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "5eb75bc8495a",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 395
+  },
+  "fix": {
+   "date": "2018-07-16",
+   "title": "Avoid negative size to be passed to ComputeChecksumFletcher32(). Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=9437. Credit to OSS Fuzz",
+   "files": [
+    "gdal/third_party/LercLib/Lerc2.cpp",
+    "gdal/third_party/LercLib/Lerc2.h"
+   ],
+   "funcs": [
+    "Decode",
+    "DoChecksOnEncode"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42541159,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "0a2ab4c78d75",
+  "crash": {
+   "func": "NITFUncompressVQTile",
+   "file": "gdal/frmts/nitf/nitfimage.c",
+   "line": 1195
+  },
+  "fix": {
+   "date": "2018-07-20",
+   "title": "NITF: avoid heap-buffer-overflow for VQ compression. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=9467. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/nitf/nitfimage.c"
+   ],
+   "funcs": [
+    "CPLError",
+    "NITFReadImageBlock"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42541164,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "ac57c24314e3",
+  "crash": {
+   "func": "ycc_rgb_convert",
+   "file": "gdal/frmts/jpeg/libjpeg/jdcolor.c",
+   "line": 154
+  },
+  "fix": {
+   "date": "2018-05-03",
+   "title": "Test for C++ version, including VisualC++",
+   "files": [
+    "gdal/port/cpl_port.h"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42541203,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "c6a186860fea",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 395
+  },
+  "fix": {
+   "date": "2018-07-22",
+   "title": "RMF: Fix issues #779 & #780 (#784)",
+   "files": [
+    "gdal/frmts/rmf/rmfdataset.cpp"
+   ],
+   "funcs": [
+    "CPLError",
+    "ReadTile"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42541260,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "c6a186860fea",
+  "crash": {
+   "func": "GDALRasterIO",
+   "file": "gdal/gcore/gdalrasterband.cpp",
+   "line": 395
+  },
+  "fix": {
+   "date": "2018-07-22",
+   "title": "RMF: Fix issues #779 & #780 (#784)",
+   "files": [
+    "gdal/frmts/rmf/rmfdataset.cpp"
+   ],
+   "funcs": [
+    "CPLError",
+    "ReadTile"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42541374,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "730ac94eda1a",
+  "crash": {
+   "func": "GDALDatasetRasterIO",
+   "file": "gdal/gcore/gdaldataset.cpp",
+   "line": 2088
+  },
+  "fix": {
+   "date": "2018-07-31",
+   "title": "RMF: allocate sufficiently large buffer. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=9660. Credit to OSS Fuzz",
+   "files": [
+    "gdal/frmts/rmf/rmfdataset.cpp"
+   ],
+   "funcs": [
+    "IReadBlock"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42541510,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "ff3561ab4d24",
+  "crash": {
+   "func": "GDALCreateCopy",
+   "file": "gdal/gcore/gdaldriver.cpp",
+   "line": 939
+  },
+  "fix": {
+   "date": "2018-08-09",
+   "title": "Gauss resampling: fix potential read heap buffer overflow in corner cases. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=9783. Credit to OSS Fuzz",
+   "files": [
+    "gdal/gcore/overview.cpp"
+   ],
+   "funcs": [
+    "GDALResampleChunk32R_Gauss"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42541530,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "66970cd31b72",
+  "crash": {
+   "func": "OGRWFSLayer::GetRequiredOutputFormat()",
+   "file": "gdal/ogr/ogrsf_frmts/wfs/./ogr_wfs.h",
+   "line": 212
+  },
+  "fix": {
+   "date": "2018-08-09",
+   "title": "WFS: avoid potential bad cast. Fixes https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=9800. Credit to OSS Fuzz",
+   "files": [
+    "gdal/ogr/ogrsf_frmts/wfs/ogrwfsdatasource.cpp"
+   ],
+   "funcs": [
+    "LoadMultipleLayerDefn"
+   ]
+  },
+  "verdict": "not on crash stack"
+ }
+]

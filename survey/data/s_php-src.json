@@ -1,0 +1,1203 @@
+[
+ {
+  "id": 42478840,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "1806ce9cb019",
+  "crash": {
+   "func": "match_at",
+   "file": "oniguruma/src/regexec.c",
+   "line": 2892
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481412,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "fd08f062ae5a",
+  "crash": {
+   "func": "node_char_len1",
+   "file": "oniguruma/src/regcomp.c",
+   "line": 715
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481430,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "7e2bd95fa5fb",
+  "crash": {
+   "func": "optimize_nodes",
+   "file": "oniguruma/src/regcomp.c",
+   "line": 6263
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481451,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "fd08f062ae5a",
+  "crash": {
+   "func": "quantifiers_memory_node_info",
+   "file": "oniguruma/src/regcomp.c",
+   "line": 4898
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481465,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "fd08f062ae5a",
+  "crash": {
+   "func": "check_called_node_in_look_behind",
+   "file": "oniguruma/src/regcomp.c",
+   "line": 3254
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42481606,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "2015c7a48ee6",
+  "crash": {
+   "func": "optimize_nodes",
+   "file": "oniguruma/src/regcomp.c",
+   "line": 6263
+  },
+  "fix": {
+   "date": "2020-02-02",
+   "title": "Fix another batch of indentation in tests",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42484817,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "50c87e92fc22",
+  "crash": {
+   "func": "zend_gc_delref",
+   "file": "Zend/zend_types.h",
+   "line": 1147
+  },
+  "fix": {
+   "date": "2020-06-12",
+   "title": "Use GC stack in nested data removal",
+   "files": [
+    "Zend/zend_gc.c"
+   ],
+   "funcs": [
+    "gc_collect_roots",
+    "gc_remove_nested_data_from_buffer",
+    "zend_gc_collect_cycles"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42486022,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "5303bcdd32e8",
+  "crash": {
+   "func": "zend_gc_delref",
+   "file": "Zend/zend_types.h",
+   "line": 1162
+  },
+  "fix": {
+   "date": "2020-07-28",
+   "title": "Fix use-after-free when nullsafe used with constant LHS",
+   "files": [
+    "Zend/zend_compile.c"
+   ],
+   "funcs": [
+    "zend_short_circuiting_commit"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42486167,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "5303bcdd32e8",
+  "crash": {
+   "func": "zend_gc_delref",
+   "file": "Zend/zend_types.h",
+   "line": 1162
+  },
+  "fix": {
+   "date": "2020-07-28",
+   "title": "Fix use-after-free when nullsafe used with constant LHS",
+   "files": [
+    "Zend/zend_compile.c"
+   ],
+   "funcs": [
+    "zend_short_circuiting_commit"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42486934,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "2c15c9ce80b0",
+  "crash": {
+   "func": "shutdown_executor",
+   "file": "Zend/zend_execute_API.c",
+   "line": 284
+  },
+  "fix": {
+   "date": "2020-08-28",
+   "title": "Rehash function table after disabling functions",
+   "files": [
+    "Zend/zend_API.c",
+    "Zend/zend_API.h",
+    "main/main.c",
+    "main/php_globals.h",
+    "sapi/fpm/fpm/fpm_php.c"
+   ],
+   "funcs": [
+    "PHP_INI_MH",
+    "core_globals_dtor",
+    "fpm_php_apply_defines_ex",
+    "php_disable_functions",
+    "php_module_startup",
+    "zend_disable_function",
+    "zend_disable_functions",
+    "zend_register_class_alias_ex",
+    "zend_set_hash_symbol"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42487031,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "ad61e141dd60",
+  "crash": {
+   "func": "zend_generator_search_multi_children_node",
+   "file": "Zend/zend_generators.c",
+   "line": 448
+  },
+  "fix": {
+   "date": "2020-09-13",
+   "title": "Fix crashes with unproper cleaning of repeated yield from",
+   "files": [
+    "Zend/zend_generators.c"
+   ],
+   "funcs": [
+    "ZEND_HASH_FOREACH_NUM_KEY_PTR",
+    "zend_generator_add_child",
+    "zend_generator_add_single_child",
+    "zend_generator_close",
+    "zend_generator_dtor_storage",
+    "zend_generator_remove_leaf_child",
+    "zend_generator_update_current",
+    "zend_generator_update_leaf_of_child"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42487233,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "3c53732332c4",
+  "crash": {
+   "func": "zend_gc_delref",
+   "file": "Zend/zend_types.h",
+   "line": 1164
+  },
+  "fix": {
+   "date": "2020-09-15",
+   "title": "Fix undef var exception handling in JMP_NULL",
+   "files": [
+    "Zend/zend_vm_def.h",
+    "Zend/zend_vm_execute.h"
+   ],
+   "funcs": [
+    "ZEND_VM_HOT_NOCONST_HANDLER"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42487317,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "989205e95cde",
+  "crash": {
+   "func": "zend_assign_to_variable",
+   "file": "Zend/zend_execute.h",
+   "line": 127
+  },
+  "fix": {
+   "date": "2021-07-12",
+   "title": "Remove incorrect uses of zend_atoi()",
+   "files": [
+    "Zend/zend.c",
+    "Zend/zend_alloc.c",
+    "ext/session/session.c",
+    "sapi/cli/php_cli.c"
+   ],
+   "funcs": [
+    "PHP_INI_MH",
+    "alloc_globals_ctor",
+    "main",
+    "zend_startup"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42487422,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "dd4a080133b7",
+  "crash": {
+   "func": "zend_gc_addref",
+   "file": "Zend/zend_types.h",
+   "line": 1160
+  },
+  "fix": {
+   "date": "2020-10-15",
+   "title": "Simplify and fix generator tree management",
+   "files": [
+    "Zend/zend_generators.c",
+    "Zend/zend_generators.h"
+   ],
+   "funcs": [
+    "ZEND_HASH_FOREACH_NUM_KEY",
+    "ZEND_HASH_FOREACH_NUM_KEY_PTR",
+    "ZEND_HASH_FOREACH_PTR",
+    "clear_link_to_leaf",
+    "clear_link_to_root",
+    "get_new_root",
+    "zend_generator_add_child",
+    "zend_generator_add_single_child",
+    "zend_generator_check_placeholder_frame",
+    "zend_generator_close",
+    "zend_generator_create",
+    "zend_generator_dtor_storage",
+    "zend_generator_freeze_call_stack",
+    "zend_generator_get_child",
+    "zend_generator_get_gc",
+    "zend_generator_merge_child_nodes",
+    "zend_generator_remove_child",
+    "zend_generator_remove_leaf_child",
+    "zend_generator_search_multi_children_node",
+    "zend_generator_throw_exception",
+    "zend_generator_update_current",
+    "zend_generator_update_leaf_of_child",
+    "zend_generator_update_root",
+    "zend_generator_yield_from",
+    "zend_hash_index_add_new_ptr",
+    "zend_hash_index_add_ptr"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42488320,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "989205e95cde",
+  "crash": {
+   "func": "zend_assign_to_string_offset",
+   "file": "Zend/zend_execute.c",
+   "line": 1504
+  },
+  "fix": {
+   "date": "2021-07-12",
+   "title": "Remove incorrect uses of zend_atoi()",
+   "files": [
+    "Zend/zend.c",
+    "Zend/zend_alloc.c",
+    "ext/session/session.c",
+    "sapi/cli/php_cli.c"
+   ],
+   "funcs": [
+    "PHP_INI_MH",
+    "alloc_globals_ctor",
+    "main",
+    "zend_startup"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42490125,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "f06afc434aec",
+  "crash": {
+   "func": "_zend_is_inconsistent",
+   "file": "Zend/zend_hash.c",
+   "line": 54
+  },
+  "fix": {
+   "date": "2020-12-01",
+   "title": "Don't use scope when validating Attribute",
+   "files": [
+    "Zend/zend_attributes.c"
+   ],
+   "funcs": [
+    "validate_attribute"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42490721,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "c56701690a18",
+  "crash": {
+   "func": "zif_range",
+   "file": "ext/standard/array.c",
+   "line": 2818
+  },
+  "fix": {
+   "date": "2020-12-16",
+   "title": "Detect overlarge step for character range()",
+   "files": [
+    "ext/standard/array.c"
+   ],
+   "funcs": [
+    "PHP_FUNCTION"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42491690,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "cebdad4b533c",
+  "crash": {
+   "func": "XXH_memcpy",
+   "file": "ext/hash/xxhash/xxhash.h",
+   "line": 916
+  },
+  "fix": {
+   "date": "2021-01-15",
+   "title": "Protect against buffer overflow in xxhash unserialization",
+   "files": [
+    "ext/hash/hash_xxhash.c"
+   ],
+   "funcs": [
+    "PHP_XXH32Copy",
+    "PHP_XXH3_64_Copy",
+    "php_hash_xxh32_unserialize",
+    "php_hash_xxh64_unserialize"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42491908,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "e8a0ae186ffa",
+  "crash": {
+   "func": "XXH_memcpy",
+   "file": "ext/hash/xxhash/xxhash.h",
+   "line": 916
+  },
+  "fix": {
+   "date": "2021-01-18",
+   "title": "Fix memsize check for xxh32",
+   "files": [
+    "ext/hash/hash_xxhash.c"
+   ],
+   "funcs": [
+    "php_hash_xxh32_unserialize"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42492090,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "bdc60fa7da65",
+  "crash": {
+   "func": "ZEND_ASSIGN_REF_SPEC_VAR_VAR_HANDLER",
+   "file": "Zend/zend_vm_execute.h",
+   "line": 26236
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42493110,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "7b7d99839c2e",
+  "crash": {
+   "func": "shutdown_executor",
+   "file": "Zend/zend_execute_API.c",
+   "line": 397
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42493786,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "2c508c4d407e",
+  "crash": {
+   "func": "zend_hash_iterator_pos_ex",
+   "file": "Zend/zend_hash.c",
+   "line": 542
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42493954,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "989205e95cde",
+  "crash": {
+   "func": "php_var_dump",
+   "file": "ext/standard/var.c",
+   "line": 148
+  },
+  "fix": {
+   "date": "2021-07-12",
+   "title": "Remove incorrect uses of zend_atoi()",
+   "files": [
+    "Zend/zend.c",
+    "Zend/zend_alloc.c",
+    "ext/session/session.c",
+    "sapi/cli/php_cli.c"
+   ],
+   "funcs": [
+    "PHP_INI_MH",
+    "alloc_globals_ctor",
+    "main",
+    "zend_startup"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42495001,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "f40c8fdf6729",
+  "crash": {
+   "func": "zend_string_equal_content",
+   "file": "Zend/zend_string.h",
+   "line": 346
+  },
+  "fix": {
+   "date": "2021-04-15",
+   "title": "Fix return-by-ref from array_reduce callback",
+   "files": [
+    "ext/standard/array.c"
+   ],
+   "funcs": [
+    "PHP_FUNCTION"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42495910,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "ea3c992bfff3",
+  "crash": {
+   "func": "zend_gc_delref",
+   "file": "Zend/zend_types.h",
+   "line": 1190
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42496589,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "272df442f5a9",
+  "crash": {
+   "func": "cleanup_live_vars",
+   "file": "Zend/zend_execute.c",
+   "line": 3907
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42496643,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "bb0107b63dec",
+  "crash": {
+   "func": "_estrdup",
+   "file": "Zend/zend_alloc.c",
+   "line": 2620
+  },
+  "fix": {
+   "date": "2021-05-04",
+   "title": "openssl_pkcs7_read: input is data not filename",
+   "files": [
+    "ext/openssl/openssl_arginfo.h"
+   ],
+   "funcs": [
+    "ZEND_ARG_INFO",
+    "ZEND_ARG_TYPE_INFO",
+    "ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42498732,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "62ecf54f35e2",
+  "crash": {
+   "func": "zend_gc_addref",
+   "file": "Zend/zend_types.h",
+   "line": 1161
+  },
+  "fix": {
+   "date": "2021-07-07",
+   "title": "Fix use after free on compound division by zero",
+   "files": [
+    "Zend/zend_operators.c"
+   ],
+   "funcs": [
+    "div_function"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42499099,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "ebd3a210021e",
+  "crash": {
+   "func": "php_var_dump",
+   "file": "ext/standard/var.c",
+   "line": 149
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42499767,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "98b9d6d9c662",
+  "crash": {
+   "func": "ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER",
+   "file": "Zend/zend_vm_execute.h",
+   "line": 26656
+  },
+  "fix": {
+   "date": "2021-08-03",
+   "title": "NEWS",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42500752,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "4fcf0db64983",
+  "crash": {
+   "func": "zend_string_release",
+   "file": "Zend/zend_string.h",
+   "line": 311
+  },
+  "fix": {
+   "date": "2021-08-27",
+   "title": "Fix use after free when rebinding __call closure",
+   "files": [
+    "Zend/zend_closures.c"
+   ],
+   "funcs": [
+    "zend_closure_free_storage",
+    "zend_closure_from_frame",
+    "zend_create_closure_ex",
+    "zend_create_closure_from_callable"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42501106,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "4fcf0db64983",
+  "crash": {
+   "func": "zend_string_release",
+   "file": "Zend/zend_string.h",
+   "line": 311
+  },
+  "fix": {
+   "date": "2021-08-27",
+   "title": "Fix use after free when rebinding __call closure",
+   "files": [
+    "Zend/zend_closures.c"
+   ],
+   "funcs": [
+    "zend_closure_free_storage",
+    "zend_closure_from_frame",
+    "zend_create_closure_ex",
+    "zend_create_closure_from_callable"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42501419,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "06275d940c46",
+  "crash": {
+   "func": "ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER",
+   "file": "Zend/zend_vm_execute.h",
+   "line": 40135
+  },
+  "fix": {
+   "date": "2021-09-08",
+   "title": "JIT: fixed MUL+SEND optimization when MUL throws an exception",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42501725,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "15bbf6f3377e",
+  "crash": {
+   "func": "ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER",
+   "file": "Zend/zend_vm_execute.h",
+   "line": 21146
+  },
+  "fix": {
+   "date": "2021-09-24",
+   "title": "Automatically determine whether to reuse get_iterator()",
+   "files": [
+    "Zend/zend_compile.h",
+    "Zend/zend_interfaces.c",
+    "ext/spl/spl_array.c"
+   ],
+   "funcs": [
+    "PHP_MINIT_FUNCTION",
+    "spl_array_it_valid",
+    "spl_array_object_new_ex",
+    "spl_array_rewind",
+    "zend_implement_iterator"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42502527,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "7d483418e21b",
+  "crash": {
+   "func": "zend_optimizer_pass3",
+   "file": "Zend/Optimizer/pass3.c",
+   "line": 289
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42502529,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "17b127a84ffd",
+  "crash": {
+   "func": "zend_gc_delref",
+   "file": "Zend/zend_types.h",
+   "line": 1183
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42502807,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "bbd3f714d7a3",
+  "crash": {
+   "func": "emit_live_range",
+   "file": "Zend/zend_opcode.c",
+   "line": 805
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42502996,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "a4b209fdcfe7",
+  "crash": {
+   "func": "_zend_is_inconsistent",
+   "file": "Zend/zend_hash.c",
+   "line": 54
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42503796,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "d7ac39b02df8",
+  "crash": {
+   "func": "zend_gc_refcount",
+   "file": "Zend/zend_types.h",
+   "line": 1155
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42503928,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "6e1fe9696238",
+  "crash": {
+   "func": "zend_gc_delref",
+   "file": "Zend/zend_types.h",
+   "line": 1183
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42504323,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "4df15e82458c",
+  "crash": {
+   "func": "emit_live_range",
+   "file": "Zend/zend_opcode.c",
+   "line": 810
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42504635,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "49f44e7ffc18",
+  "crash": {
+   "func": "zend_gc_delref",
+   "file": "Zend/zend_types.h",
+   "line": 1195
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42504653,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "6e1fe9696238",
+  "crash": {
+   "func": "zend_gc_delref",
+   "file": "Zend/zend_types.h",
+   "line": 1183
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42505190,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "5459ed4c2fbc",
+  "crash": {
+   "func": "zval_get_type",
+   "file": "Zend/zend_types.h",
+   "line": 553
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42505783,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "fe320e83aee3",
+  "crash": {
+   "func": "zend_jit_fast_concat_tmp_helper",
+   "file": "ext/opcache/jit/zend_jit_helpers.c",
+   "line": 1203
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42506092,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "2745cd99973a",
+  "crash": {
+   "func": "zend_jit_fetch_dim_w_helper",
+   "file": "ext/opcache/jit/zend_jit_helpers.c",
+   "line": 761
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42506525,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "0ed39ed80988",
+  "crash": {
+   "func": "_zend_hash_del_el",
+   "file": "Zend/zend_hash.c",
+   "line": 1435
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42506705,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "fd879e6fe47c",
+  "crash": {
+   "func": "zend_jit_fetch_dim_r_helper",
+   "file": "ext/opcache/jit/zend_jit_helpers.c",
+   "line": 431
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42507738,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "464e725bb5a6",
+  "crash": {
+   "func": "zend_std_get_property_ptr_ptr",
+   "file": "Zend/zend_object_handlers.c",
+   "line": 1065
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42508735,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "01702a851b39",
+  "crash": {
+   "func": "zend_gc_refcount",
+   "file": "Zend/zend_types.h",
+   "line": 1185
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42509273,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "c4ecd82f9399",
+  "crash": {
+   "func": "zval_get_type",
+   "file": "Zend/zend_types.h",
+   "line": 568
+  },
+  "fix": {
+   "date": "2022-10-24",
+   "title": "Make inspecting SplFixedArray instances more memory efficient/consistent, change print_r null props handling (#9757)",
+   "files": [
+    "Zend/zend.c",
+    "ext/spl/spl_fixedarray.c"
+   ],
+   "funcs": [
+    "PHP_MINIT_FUNCTION",
+    "ZEND_HASH_MAP_FOREACH_KEY_VAL_IND",
+    "properties",
+    "spl_fixedarray_init_non_empty_struct",
+    "spl_fixedarray_object_get_gc",
+    "spl_fixedarray_object_get_properties",
+    "spl_fixedarray_object_get_properties_for",
+    "spl_fixedarray_object_read_dimension",
+    "spl_fixedarray_object_unset_dimension_helper",
+    "spl_fixedarray_object_write_dimension_helper",
+    "spl_fixedarray_resize",
+    "zend_print_zval_r_to_buf"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42511203,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "dd3a098a9bf9",
+  "crash": {
+   "func": "zend_assign_to_variable",
+   "file": "Zend/zend_execute.h",
+   "line": 142
+  },
+  "fix": {
+   "date": "2025-07-19",
+   "title": "Disable error handler in fuzzer (#19183)",
+   "files": [
+    "sapi/fuzzer/fuzzer-sapi.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42513382,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "c6eb5dc5fdf8",
+  "crash": {
+   "func": "zend_enum_fetch_case_value",
+   "file": "Zend/zend_enum.h",
+   "line": 55
+  },
+  "fix": {
+   "date": "2022-07-18",
+   "title": "Fix possible crash in case of exception",
+   "files": [
+    "ext/reflection/php_reflection.c"
+   ],
+   "funcs": [
+    "ZEND_METHOD"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42515276,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "8cdfffb75370",
+  "crash": {
+   "func": "php_date_initialize",
+   "file": "ext/date/php_date.c",
+   "line": 2330
+  },
+  "fix": {
+   "date": "2022-09-07",
+   "title": "Fixed MemorySanitizer: use-of-uninitialized-value warning introduced by 932586c426d7f016e5d0e0d95579f9503ec70a89",
+   "files": [
+    "ext/date/php_date.c"
+   ],
+   "funcs": [
+    "php_date_initialize",
+    "php_date_instantiate",
+    "php_date_modify",
+    "update_errors_warnings"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42515716,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "49c029858b37",
+  "crash": {
+   "func": "timelib_error_container_dtor",
+   "file": "ext/date/lib/timelib.c",
+   "line": 159
+  },
+  "fix": {
+   "date": "2022-09-09",
+   "title": "Fixed error updating once more",
+   "files": [
+    "ext/date/php_date.c"
+   ],
+   "funcs": [
+    "update_errors_warnings"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42515729,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "49c029858b37",
+  "crash": {
+   "func": "timelib_error_container_dtor",
+   "file": "ext/date/lib/timelib.c",
+   "line": 159
+  },
+  "fix": {
+   "date": "2022-09-09",
+   "title": "Fixed error updating once more",
+   "files": [
+    "ext/date/php_date.c"
+   ],
+   "funcs": [
+    "update_errors_warnings"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42520698,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "a21195650e53",
+  "crash": {
+   "func": "lex_scan",
+   "file": "Zend/zend_language_scanner.c",
+   "line": 4138
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42522627,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "57029ce92ec5",
+  "crash": {
+   "func": "php_fgetcsv",
+   "file": "ext/standard/file.c",
+   "line": 2195
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42524493,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "7790ee8736a3",
+  "crash": {
+   "func": "zend_gc_refcount",
+   "file": "Zend/zend_types.h",
+   "line": 1252
+  },
+  "fix": {
+   "date": "2023-05-22",
+   "title": "Fix concat_function use-after-free on out-of-memory error (#11297)",
+   "files": [
+    "Zend/zend_operators.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42526340,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "62228a256850",
+  "crash": {
+   "func": "zend_gc_refcount",
+   "file": "Zend/zend_types.h",
+   "line": 1261
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42529661,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "3bf5d89efb0f",
+  "crash": {
+   "func": "zend_jit_trace_execute",
+   "file": "ext/opcache/jit/zend_jit_vm_helpers.c",
+   "line": 650
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42530609,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "1e55c9760178",
+  "crash": {
+   "func": "zend_gc_delref",
+   "file": "Zend/zend_types.h",
+   "line": 1342
+  },
+  "fix": {
+   "date": "2023-12-01",
+   "title": "Fixed type inference",
+   "files": [
+    "Zend/Optimizer/zend_inference.c"
+   ],
+   "funcs": [
+    "_zend_update_type_info"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 371445205,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "08e0729c5775",
+  "crash": {
+   "func": "zend_string_release",
+   "file": "Zend/zend_string.h",
+   "line": 346
+  },
+  "fix": {
+   "date": "2024-09-08",
+   "title": "Fix uninitialized lineno in constant AST of internal enums",
+   "files": [
+    "Zend/zend_enum.c"
+   ],
+   "funcs": [
+    "create_enum_case_ast"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 382922236,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "b0b39cdc3e5c",
+  "crash": {
+   "func": "zend_gc_delref",
+   "file": "Zend/zend_types.h",
+   "line": 1346
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 417078295,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "46ac878f6a0c",
+  "crash": {
+   "func": "zend_gc_addref",
+   "file": "Zend/zend_types.h",
+   "line": 1270
+  },
+  "fix": {
+   "date": "2025-05-18",
+   "title": "Fix OSS-Fuzz #417078295",
+   "files": [
+    "Zend/zend_vm_def.h",
+    "Zend/zend_vm_execute.h"
+   ],
+   "funcs": [
+    "ZEND_BIND_STATIC_SPEC_CV_HANDLER",
+    "ZEND_VM_HANDLER"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 419085594,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "dd3a098a9bf9",
+  "crash": {
+   "func": "zval_get_type",
+   "file": "Zend/zend_types.h",
+   "line": 553
+  },
+  "fix": {
+   "date": "2025-07-19",
+   "title": "Disable error handler in fuzzer (#19183)",
+   "files": [
+    "sapi/fuzzer/fuzzer-sapi.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 427814456,
+  "type": "Heap-use-after-free READ 6",
+  "sha": "5d590a1e8783",
+  "crash": {
+   "func": "xbuf_format_converter",
+   "file": "main/spprintf.c",
+   "line": 551
+  },
+  "fix": {
+   "date": "2025-07-01",
+   "title": "Merge branch 'PHP-8.3' into PHP-8.4",
+   "files": [
+    "Zend/zend_operators.c"
+   ],
+   "funcs": [
+    "zendi_try_get_long"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ }
+]

@@ -1,0 +1,3013 @@
+[
+ {
+  "id": 42470131,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "9bd3e4c89ccb",
+  "crash": {
+   "func": "DrawDashPolygon",
+   "file": "MagickCore/draw.c",
+   "line": 1590
+  },
+  "fix": {
+   "date": "2018-08-30",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=10115",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "AcquireQuantumMemory",
+    "CloneDrawInfo",
+    "RenderMVGContent"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42472424,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "9177b7b3c278",
+  "crash": {
+   "func": "ParseInternalDoctype",
+   "file": "MagickCore/xml-tree.c",
+   "line": 1733
+  },
+  "fix": {
+   "date": "2019-04-14",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=14240",
+   "files": [
+    "MagickCore/profile.c",
+    "MagickCore/xml-tree.c"
+   ],
+   "funcs": [
+    "FindNeedleInHaystack",
+    "GetProfilesFromResourceBlock",
+    "GetStringInfoLength",
+    "ParseEntities",
+    "ValidateXMPProfile",
+    "memset"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42473518,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "7921e3f13b72",
+  "crash": {
+   "func": "TIFFGetProperties",
+   "file": "coders/tiff.c",
+   "line": 796
+  },
+  "fix": {
+   "date": "2019-02-19",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=131",
+   "files": [
+    "coders/tiff.c"
+   ],
+   "funcs": [
+    "TIFFGetProperties"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42473556,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "75477483fbf9",
+  "crash": {
+   "func": "ReadJP2Image",
+   "file": "coders/jp2.c",
+   "line": 463
+  },
+  "fix": {
+   "date": "2019-02-20",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=13214",
+   "files": [
+    "coders/jp2.c"
+   ],
+   "funcs": [
+    "ReadJP2Image"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42474040,
+  "type": "Heap-use-after-free WRITE 4",
+  "sha": "f7206618d27c",
+  "crash": {
+   "func": "ReadImage",
+   "file": "MagickCore/constitute.c",
+   "line": 659
+  },
+  "fix": {
+   "date": "2019-04-27",
+   "title": "https://github.com/ImageMagick/ImageMagick/issues/1554",
+   "files": [
+    "coders/mat.c"
+   ],
+   "funcs": [
+    "ReadMATImage",
+    "ReadMATImageV4"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42474313,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "58b1d87bef2b",
+  "crash": {
+   "func": "ReadDNGImage",
+   "file": "coders/dng.c",
+   "line": 400
+  },
+  "fix": {
+   "date": "2019-08-08",
+   "title": "Moved magick_module define to the magick.h header file.",
+   "files": [
+    "MagickCore/magick.h",
+    "MagickCore/studio.h"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42475804,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "d68366982b85",
+  "crash": {
+   "func": "ReadDNGImage",
+   "file": "coders/dng.c",
+   "line": 400
+  },
+  "fix": {
+   "date": "2019-07-02",
+   "title": "Fixed issue with reading the EXIFTAG_SUBJECTLOCATION.",
+   "files": [
+    "coders/tiff.c"
+   ],
+   "funcs": [
+    "TIFFGetEXIFProperties"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42476458,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "39f226a9c137",
+  "crash": {
+   "func": "DestroyStringInfo",
+   "file": "MagickCore/string.c",
+   "line": 853
+  },
+  "fix": {
+   "date": "2019-07-18",
+   "title": "https://github.com/ImageMagick/ImageMagick/issues/1641",
+   "files": [
+    "coders/jpeg.c"
+   ],
+   "funcs": [
+    "ReadICCProfile",
+    "ReadIPTCProfile"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42477247,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "ecf7c6b288e1",
+  "crash": {
+   "func": "TraceBezier",
+   "file": "MagickCore/draw.c",
+   "line": 6188
+  },
+  "fix": {
+   "date": "2019-08-18",
+   "title": "...",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "TraceBezier"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42479018,
+  "type": "Heap-buffer-overflow WRITE 16",
+  "sha": "3758ba36d7ba",
+  "crash": {
+   "func": "GetVirtualPixelCacheNexus",
+   "file": "MagickCore/cache.c",
+   "line": 3044
+  },
+  "fix": {
+   "date": "2019-10-12",
+   "title": "...",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42479024,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "0045f7f67007",
+  "crash": {
+   "func": "IsWEBPImageLossless",
+   "file": "coders/webp.c",
+   "line": 200
+  },
+  "fix": {
+   "date": "2019-11-04",
+   "title": "Attempt to fix types in webp decoder to protect against overflow",
+   "files": [
+    "coders/webp.c"
+   ],
+   "funcs": [
+    "IsWEBPImageLossless"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42479075,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "986b5dff1734",
+  "crash": {
+   "func": "TIFFGetProfiles",
+   "file": "coders/tiff.c",
+   "line": 706
+  },
+  "fix": {
+   "date": "2019-10-13",
+   "title": "https://github.com/ImageMagick/ImageMagick/issues/1748",
+   "files": [
+    "coders/tiff.c"
+   ],
+   "funcs": [
+    "TIFFGetEXIFProperties",
+    "TIFFGetProfiles"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42479563,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "74e21bb5edf2",
+  "crash": {
+   "func": "ReadDNGImage",
+   "file": "coders/dng.c",
+   "line": 400
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42479620,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "d9aac6fdc47f",
+  "crash": {
+   "func": "PushDoublePixel",
+   "file": "MagickCore/quantum-import.c",
+   "line": 148
+  },
+  "fix": {
+   "date": "2020-01-05",
+   "title": "Fixed incorrect read of extra bytes for 64 bit imports.",
+   "files": [
+    "MagickCore/quantum-import.c"
+   ],
+   "funcs": [
+    "ImportCMYKAQuantum"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42479645,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "22fb7aed8f38",
+  "crash": {
+   "func": "TraceStrokePolygon",
+   "file": "MagickCore/draw.c",
+   "line": 7481
+  },
+  "fix": {
+   "date": "2019-12-26",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=19705",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "TraceSquareLinecap",
+    "TraceStrokePolygon"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42479776,
+  "type": "Heap-buffer-overflow READ 3",
+  "sha": "e0ed80ff26dd",
+  "crash": {
+   "func": "IsWEBPImageLossless",
+   "file": "coders/webp.c",
+   "line": 204
+  },
+  "fix": {
+   "date": "2019-11-17",
+   "title": "Rewrite conditional to avoid the possibility of integer overflow (#1782)",
+   "files": [
+    "coders/webp.c"
+   ],
+   "funcs": [
+    "IsWEBPImageLossless"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42479809,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "0045f7f67007",
+  "crash": {
+   "func": "ReadDNGImage",
+   "file": "coders/dng.c",
+   "line": 396
+  },
+  "fix": {
+   "date": "2019-11-04",
+   "title": "Attempt to fix types in webp decoder to protect against overflow",
+   "files": [
+    "coders/webp.c"
+   ],
+   "funcs": [
+    "IsWEBPImageLossless"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42480809,
+  "type": "Heap-use-after-free WRITE 8",
+  "sha": "df9e141e9a5e",
+  "crash": {
+   "func": "SetPSDPixel",
+   "file": "coders/psd.c",
+   "line": 940
+  },
+  "fix": {
+   "date": "2020-01-04",
+   "title": "Added extra check to make sure that the type of the first channel is always zero for an image with a color map.",
+   "files": [
+    "coders/psd.c"
+   ],
+   "funcs": [
+    "CheckPSDChannels"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42480836,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "1410b61985d0",
+  "crash": {
+   "func": "FxEvaluateSubexpression",
+   "file": "MagickCore/fx.c",
+   "line": 3105
+  },
+  "fix": {
+   "date": "2020-01-03",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=19769",
+   "files": [
+    "MagickCore/fx.c"
+   ],
+   "funcs": [
+    "IsFxFunction"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42480986,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "4a0d0200e0d9",
+  "crash": {
+   "func": "FxEvaluateSubexpression",
+   "file": "MagickCore/fx.c",
+   "line": 2844
+  },
+  "fix": {
+   "date": "2020-01-08",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=19903",
+   "files": [
+    "MagickCore/fx.c"
+   ],
+   "funcs": [
+    "FxEvaluateSubexpression"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42481201,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "ee86f51fcfe1",
+  "crash": {
+   "func": "TraceStrokePolygon",
+   "file": "MagickCore/draw.c",
+   "line": 7320
+  },
+  "fix": {
+   "date": "2020-01-16",
+   "title": "Trace stroke polygon paths extents separately",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "TraceStrokePolygon"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42481753,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "da92eea34823",
+  "crash": {
+   "func": "RenderFreetype",
+   "file": "MagickCore/annotate.c",
+   "line": 1717
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42482117,
+  "type": "Heap-buffer-overflow READ 16",
+  "sha": "824f344ceb82",
+  "crash": {
+   "func": "BlobToStringInfo",
+   "file": "MagickCore/string.c",
+   "line": 246
+  },
+  "fix": {
+   "date": "2020-06-13",
+   "title": "Check the type of the field before performing the multiplication (details in #2132)",
+   "files": [
+    "coders/tiff.c"
+   ],
+   "funcs": [
+    "TIFFGetProfiles"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42483273,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "3c987d4f39ea",
+  "crash": {
+   "func": "PushLongPixel",
+   "file": "./MagickCore/quantum-private.h",
+   "line": 249
+  },
+  "fix": {
+   "date": "2020-05-01",
+   "title": "Pad size is uint64 for BigTIFF",
+   "files": [
+    "coders/tiff.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42483338,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "38b09fc7de52",
+  "crash": {
+   "func": "PushQuantumFloatPixel",
+   "file": "MagickCore/quantum-import.c",
+   "line": 173
+  },
+  "fix": {
+   "date": "2020-05-05",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=22019",
+   "files": [
+    "coders/tiff.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42483445,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "e99898adfd0f",
+  "crash": {
+   "func": "PushShortPixel",
+   "file": "./MagickCore/quantum-private.h",
+   "line": 274
+  },
+  "fix": {
+   "date": "2020-05-08",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=22115",
+   "files": [
+    "coders/tiff.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42483495,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "d1ce7c5fa6ab",
+  "crash": {
+   "func": "PushLongPixel",
+   "file": "./MagickCore/quantum-private.h",
+   "line": 249
+  },
+  "fix": {
+   "date": "2020-05-11",
+   "title": "...",
+   "files": [
+    "coders/dpx.c"
+   ],
+   "funcs": [
+    "ReadDPXImage",
+    "ThrowFileException"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42483920,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "8a6467c1da26",
+  "crash": {
+   "func": "ReadJP2Image",
+   "file": "coders/jp2.c",
+   "line": 476
+  },
+  "fix": {
+   "date": "2020-06-30",
+   "title": "ensure that data_index is within the bounds (#2215)",
+   "files": [
+    "coders/jp2.c"
+   ],
+   "funcs": [
+    "ReadJP2Image",
+    "ThrowReaderException"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42485257,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "a2d3e5632b79",
+  "crash": {
+   "func": "DrawPrimitive",
+   "file": "MagickCore/draw.c",
+   "line": 5618
+  },
+  "fix": {
+   "date": "2020-06-27",
+   "title": "ffine sanity check",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "RenderMVGContent"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42485656,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "f2d5b7615ec9",
+  "crash": {
+   "func": "RenderMVGContent",
+   "file": "MagickCore/draw.c",
+   "line": 2715
+  },
+  "fix": {
+   "date": "2020-07-13",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=24106",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "RenderMVGContent"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42491302,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "ac4f25ef71b5",
+  "crash": {
+   "func": "ReadMACImage",
+   "file": "coders/mac.c",
+   "line": 217
+  },
+  "fix": {
+   "date": "2021-01-03",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=29189",
+   "files": [
+    "coders/mac.c"
+   ],
+   "funcs": [
+    "ReadMACImage"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42491305,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "74a6187b6a52",
+  "crash": {
+   "func": "SortColormapByIntensity",
+   "file": "MagickCore/colormap.c",
+   "line": 364
+  },
+  "fix": {
+   "date": "2021-01-03",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=29191",
+   "files": [
+    "MagickCore/colormap.c"
+   ],
+   "funcs": [
+    "SortColormapByIntensity"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42491316,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "87284751ae4d",
+  "crash": {
+   "func": "getDistance",
+   "file": "MagickCore/attribute.c",
+   "line": 1150
+  },
+  "fix": {
+   "date": "2021-01-03",
+   "title": "...",
+   "files": [
+    "MagickCore/cache.c"
+   ],
+   "funcs": [
+    "SetPixelCacheNexusPixels",
+    "ValidatePixelOffset"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42491782,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "adcdf0a220e4",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 2438
+  },
+  "fix": {
+   "date": "2021-01-15",
+   "title": "://bugs.chromium.org/p/oss-fuzz/issues/detail?id=29620",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "CheckPrimitiveExtent",
+    "DrawGradientImage",
+    "RenderMVGContent",
+    "TraceBezier",
+    "TraceEllipse"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42495919,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6213806c7004",
+  "crash": {
+   "func": "ReadJPEGImage_",
+   "file": "coders/jpeg.c",
+   "line": 1359
+  },
+  "fix": {
+   "date": "2021-04-17",
+   "title": "Corrected ChangeMaskCompositeOp implementation.",
+   "files": [
+    "MagickCore/composite.c"
+   ],
+   "funcs": [
+    "CompositeImage"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42495927,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "cfb052422c48",
+  "crash": {
+   "func": "ReadMAPImage",
+   "file": "coders/map.c",
+   "line": 198
+  },
+  "fix": {
+   "date": "2021-04-17",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=33350",
+   "files": [
+    "MagickCore/draw.c",
+    "coders/map.c"
+   ],
+   "funcs": [
+    "DrawPrimitive",
+    "ReadMAPImage"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42498229,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "601356f1d288",
+  "crash": {
+   "func": "ConcatenateStringInfo",
+   "file": "MagickCore/string.c",
+   "line": 543
+  },
+  "fix": {
+   "date": "2021-06-23",
+   "title": "fix memory corruption in ConcatenateStringInfo",
+   "files": [
+    "MagickCore/string.c"
+   ],
+   "funcs": [
+    "ConcatenateStringInfo"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42499970,
+  "type": "Heap-double-free",
+  "sha": "7e2565b79a22",
+  "crash": {
+   "func": "RelinquishMagickMemory",
+   "file": "MagickCore/memory.c",
+   "line": 1127
+  },
+  "fix": {
+   "date": "2021-10-24",
+   "title": "Copy scale to avoid duplicate free (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=36990).",
+   "files": [
+    "coders/dcm.c"
+   ],
+   "funcs": [
+    "ReadDCMImage",
+    "ReadDCMPixels",
+    "RelinquishDCMInfo",
+    "RelinquishDCMMemory",
+    "memcpy"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42500631,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "ac8fdfa94472",
+  "crash": {
+   "func": "RenderFreetype",
+   "file": "MagickCore/annotate.c",
+   "line": 1421
+  },
+  "fix": {
+   "date": "2021-08-24",
+   "title": "./configure --help no longer lists -disable-assert twice",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42503378,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "7366f2608cbf",
+  "crash": {
+   "func": "ReadJP2Image",
+   "file": "coders/jp2.c",
+   "line": 385
+  },
+  "fix": {
+   "date": "2021-09-28",
+   "title": "Corrected typecast.",
+   "files": [
+    "MagickCore/pixel-accessor.h"
+   ],
+   "funcs": [
+    "GetPixelLuma",
+    "GetPixelLuminance"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42503815,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "b93521f5087e",
+  "crash": {
+   "func": "SetPixelRed",
+   "file": "./MagickCore/pixel-accessor.h",
+   "line": 863
+  },
+  "fix": {
+   "date": "2021-11-02",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=40454",
+   "files": [
+    "coders/dds.c"
+   ],
+   "funcs": [
+    "ReadBC7Pixels"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42504016,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "b93521f5087e",
+  "crash": {
+   "func": "SetPixelRed",
+   "file": "./MagickCore/pixel-accessor.h",
+   "line": 863
+  },
+  "fix": {
+   "date": "2021-11-02",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=40454",
+   "files": [
+    "coders/dds.c"
+   ],
+   "funcs": [
+    "ReadBC7Pixels"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42504758,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "0e417f477b59",
+  "crash": {
+   "func": "SetPixelChannel",
+   "file": "./MagickCore/pixel-accessor.h",
+   "line": 707
+  },
+  "fix": {
+   "date": "2021-11-23",
+   "title": "Corrected the check.",
+   "files": [
+    "coders/psd.c"
+   ],
+   "funcs": [
+    "GetPixelChannelFromPsdIndex"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42506997,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "2d8441efcd53",
+  "crash": {
+   "func": "SetPixelRed",
+   "file": "./MagickCore/pixel-accessor.h",
+   "line": 863
+  },
+  "fix": {
+   "date": "2022-01-07",
+   "title": "QOI fixes (#4665)",
+   "files": [
+    "coders/qoi.c"
+   ],
+   "funcs": [
+    "ReadQOIImage",
+    "UnregisterQOIImage",
+    "WriteQOIImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42507123,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "4149bcde427b",
+  "crash": {
+   "func": "SetPixelRed",
+   "file": "./MagickCore/pixel-accessor.h",
+   "line": 863
+  },
+  "fix": {
+   "date": "2022-01-14",
+   "title": "check for runlength overrun",
+   "files": [
+    "coders/qoi.c"
+   ],
+   "funcs": [
+    "IsQOI",
+    "ReadQOIImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42507446,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "def69fd7bee4",
+  "crash": {
+   "func": "SkipSpaces",
+   "file": "MagickCore/fx.c",
+   "line": 1151
+  },
+  "fix": {
+   "date": "2022-01-17",
+   "title": "eliminate \"declaration of 'p' hides previous local declaration\" warning",
+   "files": [
+    "MagickCore/fx.c"
+   ],
+   "funcs": [
+    "DumpRPN",
+    "GetConstantColour"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42507601,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "260621179f34",
+  "crash": {
+   "func": "GetFunction",
+   "file": "MagickCore/fx.c",
+   "line": 1660
+  },
+  "fix": {
+   "date": "2022-01-20",
+   "title": "https://github.com/ImageMagick/ImageMagick/discussions/4533#discussioncomment-2001819",
+   "files": [
+    "MagickCore/fx.c"
+   ],
+   "funcs": [
+    "AcquireFxInfo",
+    "ExecuteRPN",
+    "GetFunction",
+    "GetProperty",
+    "ImageStat",
+    "MaybeXYWH",
+    "TranslateExpression",
+    "TranslateStatement",
+    "TranslateStatementList",
+    "fprintf"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42507637,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "d6b1d74cbd69",
+  "crash": {
+   "func": "SkipSpaces",
+   "file": "MagickCore/fx.c",
+   "line": 1218
+  },
+  "fix": {
+   "date": "2022-01-21",
+   "title": "https://github.com/ImageMagick/ImageMagick/discussions/4533#discussioncomment-2012423",
+   "files": [
+    "MagickCore/fx.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42507993,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "a628a0918de7",
+  "crash": {
+   "func": "CopyMagickString",
+   "file": "MagickCore/string.c",
+   "line": 751
+  },
+  "fix": {
+   "date": "2022-01-30",
+   "title": "exit MVG parser realy if clipping path fails to render",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawClippingMask"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42508260,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "a9bd4c0e16d0",
+  "crash": {
+   "func": "ProcessTernaryOpr",
+   "file": "MagickCore/fx.c",
+   "line": 2143
+  },
+  "fix": {
+   "date": "2022-02-06",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=44457",
+   "files": [
+    "MagickCore/fx.c"
+   ],
+   "funcs": [
+    "ProcessTernaryOpr"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42508698,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "352a9ab54ef2",
+  "crash": {
+   "func": "GetFillAlpha",
+   "file": "MagickCore/draw.c",
+   "line": 4895
+  },
+  "fix": {
+   "date": "2022-02-19",
+   "title": "off-by-one fix",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "GetFillAlpha"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42509575,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "ea43d4b023e7",
+  "crash": {
+   "func": "ReadDCMImage",
+   "file": "coders/dcm.c",
+   "line": 4141
+  },
+  "fix": {
+   "date": "2022-03-17",
+   "title": "Coders: proper check for out of bounds per https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=45640",
+   "files": [
+    "coders/dcm.c"
+   ],
+   "funcs": [
+    "ReadDCMImage"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42509901,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "966a769a646a",
+  "crash": {
+   "func": "LocaleCompare",
+   "file": "MagickCore/locale.c",
+   "line": 1416
+  },
+  "fix": {
+   "date": "2022-03-23",
+   "title": "enforce one `id` per MIFF image",
+   "files": [
+    "MagickCore/property.c",
+    "MagickCore/splay-tree.c",
+    "coders/miff.c"
+   ],
+   "funcs": [
+    "BalanceSplayTree",
+    "GetMagickProperty",
+    "ReadMIFFImage",
+    "ThrowMIFFException"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42510065,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "052cb94517a1",
+  "crash": {
+   "func": "LocaleCompare",
+   "file": "MagickCore/locale.c",
+   "line": 1416
+  },
+  "fix": {
+   "date": "2022-03-28",
+   "title": "do not set ICC properties unless the value is non-null",
+   "files": [
+    "MagickCore/property.c"
+   ],
+   "funcs": [
+    "GetICCProperty"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42510217,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "8f8db6bc2666",
+  "crash": {
+   "func": "LocaleCompare",
+   "file": "MagickCore/locale.c",
+   "line": 1416
+  },
+  "fix": {
+   "date": "2022-04-01",
+   "title": "check to see if ICC property exists before its created",
+   "files": [
+    "MagickCore/property.c"
+   ],
+   "funcs": [
+    "GetEXIFProperty",
+    "GetICCProperty"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42510745,
+  "type": "Heap-double-free",
+  "sha": "6b15959d7818",
+  "crash": {
+   "func": "RelinquishMagickMemory",
+   "file": "MagickCore/memory.c",
+   "line": 1167
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42511063,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "bca2fb87480b",
+  "crash": {
+   "func": "CloseBlob",
+   "file": "MagickCore/blob.c",
+   "line": 611
+  },
+  "fix": {
+   "date": "2022-04-26",
+   "title": "revert",
+   "files": [
+    "coders/png.c"
+   ],
+   "funcs": [
+    "ReadOneMNGImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42512377,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "a854a0a8af97",
+  "crash": {
+   "func": "ImportMultispectralQuantum",
+   "file": "MagickCore/quantum-import.c",
+   "line": 3543
+  },
+  "fix": {
+   "date": "2022-06-21",
+   "title": "prevent possible buffer overflow",
+   "files": [
+    "coders/tiff.c"
+   ],
+   "funcs": [
+    "ReadTIFFImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42512575,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "309dfda1122f",
+  "crash": {
+   "func": "PushShortPixel",
+   "file": "./MagickCore/quantum-private.h",
+   "line": 274
+  },
+  "fix": {
+   "date": "2022-06-29",
+   "title": "eliminate possible buffer overflow",
+   "files": [
+    "coders/tiff.c"
+   ],
+   "funcs": [
+    "ReadTIFFImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42513423,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "dd9e9bb80e50",
+  "crash": {
+   "func": "GetMagicInfo",
+   "file": "MagickCore/magic.c",
+   "line": 340
+  },
+  "fix": {
+   "date": "2022-07-14",
+   "title": "Added extra checks to make sure we don't go out of bounds when checking spaces.",
+   "files": [
+    "MagickCore/magic.c"
+   ],
+   "funcs": [
+    "GetMagicInfo",
+    "IsMagicCacheInstantiated",
+    "MatchesMagic"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42513564,
+  "type": "Heap-buffer-overflow READ 6",
+  "sha": "a61aed8956f8",
+  "crash": {
+   "func": "ReadBlob",
+   "file": "MagickCore/blob.c",
+   "line": 3951
+  },
+  "fix": {
+   "date": "2022-07-18",
+   "title": "make GRAY explicit to force the GRAY coder",
+   "files": [
+    "coders/bayer.c"
+   ],
+   "funcs": [
+    "ReadBAYERImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42513587,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "a61aed8956f8",
+  "crash": {
+   "func": "ReadTIM2ImageData",
+   "file": "coders/tim2.c",
+   "line": 574
+  },
+  "fix": {
+   "date": "2022-07-18",
+   "title": "make GRAY explicit to force the GRAY coder",
+   "files": [
+    "coders/bayer.c"
+   ],
+   "funcs": [
+    "ReadBAYERImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42513641,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "75c4e7fca9f5",
+  "crash": {
+   "func": "CopyMagickString",
+   "file": "MagickCore/string.c",
+   "line": 783
+  },
+  "fix": {
+   "date": "2022-07-20",
+   "title": "check primitive boundaries to avoid overflow",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "RenderMVGContent"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42518438,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "9998cd719775",
+  "crash": {
+   "func": "ImportQuantumPixels",
+   "file": "MagickCore/quantum-import.c",
+   "line": 4189
+  },
+  "fix": {
+   "date": "2018-03-07",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=5362",
+   "files": [
+    "MagickCore/quantum-import.c"
+   ],
+   "funcs": [
+    "ImportGrayQuantum"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42519182,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "bb4e7e891957",
+  "crash": {
+   "func": "SetGrayscaleImage",
+   "file": "MagickCore/quantize.c",
+   "line": 3411
+  },
+  "fix": {
+   "date": "2018-01-20",
+   "title": "SetGrayscaleImage() no longer under allocates the color buffer",
+   "files": [
+    "MagickCore/quantize.c"
+   ],
+   "funcs": [
+    "SetGrayscaleImage"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42519416,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "614d7b140cd0",
+  "crash": {
+   "func": "ResetMagickMemory",
+   "file": "MagickCore/memory.c",
+   "line": 1156
+  },
+  "fix": {
+   "date": "2018-01-23",
+   "title": "Added extra checks to avoid out of bound writes.",
+   "files": [
+    "coders/sixel.c"
+   ],
+   "funcs": [
+    "sixel_decode"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42519504,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "1f55115e43f7",
+  "crash": {
+   "func": "ParseEntities",
+   "file": "MagickCore/xml-tree.c",
+   "line": 1525
+  },
+  "fix": {
+   "date": "2018-01-20",
+   "title": "Fix heap buffer overflow for malformed XML",
+   "files": [
+    "MagickCore/xml-tree.c"
+   ],
+   "funcs": [
+    "ParseEntities"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42520316,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "3b30dbea8817",
+  "crash": {
+   "func": "ParseInternalDoctype",
+   "file": "MagickCore/xml-tree.c",
+   "line": 1722
+  },
+  "fix": {
+   "date": "2018-02-04",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=5967",
+   "files": [
+    "MagickCore/property.c",
+    "coders/ps.c"
+   ],
+   "funcs": [
+    "GetXMPProperty",
+    "ReadPSImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42520349,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "0757000bbefb",
+  "crash": {
+   "func": "DestroyXMLTreeAttributes",
+   "file": "MagickCore/xml-tree.c",
+   "line": 449
+  },
+  "fix": {
+   "date": "2018-01-21",
+   "title": "Revert XML parser patch",
+   "files": [
+    "MagickCore/xml-tree.c"
+   ],
+   "funcs": [
+    "NewXMLTree"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42520493,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "147814adf1c6",
+  "crash": {
+   "func": "SetPixelRed",
+   "file": "./MagickCore/pixel-accessor.h",
+   "line": 844
+  },
+  "fix": {
+   "date": "2018-01-21",
+   "title": "Don't overflow pixel buffer",
+   "files": [
+    "coders/dds.c"
+   ],
+   "funcs": [
+    "ReadDXT3Pixels"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42520703,
+  "type": "Heap-buffer-overflow READ 15",
+  "sha": "62e47eb4a213",
+  "crash": {
+   "func": "FormatLocaleStringList",
+   "file": "MagickCore/locale.c",
+   "line": 451
+  },
+  "fix": {
+   "date": "2023-02-03",
+   "title": "add a null byte to the iTXt chunk",
+   "files": [
+    "coders/png.c"
+   ],
+   "funcs": [
+    "PNGParseiTXt"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42520717,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "62e47eb4a213",
+  "crash": {
+   "func": "PNGParseiTXt",
+   "file": "coders/png.c",
+   "line": 1788
+  },
+  "fix": {
+   "date": "2023-02-03",
+   "title": "add a null byte to the iTXt chunk",
+   "files": [
+    "coders/png.c"
+   ],
+   "funcs": [
+    "PNGParseiTXt"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42520726,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "0757000bbefb",
+  "crash": {
+   "func": "DestroyXMLTreeAttributes",
+   "file": "MagickCore/xml-tree.c",
+   "line": 449
+  },
+  "fix": {
+   "date": "2018-01-21",
+   "title": "Revert XML parser patch",
+   "files": [
+    "MagickCore/xml-tree.c"
+   ],
+   "funcs": [
+    "NewXMLTree"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42523268,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "1b9d41ca6956",
+  "crash": null,
+  "fix": {
+   "date": "2018-01-29",
+   "title": "Ensure we initialize a string correctly",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42524289,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "2ebcbdbaee0a",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 1666
+  },
+  "fix": {
+   "date": "2018-02-02",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=5889",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42525680,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "0277f16430b0",
+  "crash": {
+   "func": "ParseEntities",
+   "file": "MagickCore/xml-tree.c",
+   "line": 1527
+  },
+  "fix": {
+   "date": "2018-02-05",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6014",
+   "files": [
+    "MagickCore/xml-tree.c"
+   ],
+   "funcs": [
+    "ParseEntities"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42526424,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "5f68b29b843b",
+  "crash": {
+   "func": "ParseInternalDoctype",
+   "file": "MagickCore/xml-tree.c",
+   "line": 1722
+  },
+  "fix": {
+   "date": "2018-02-08",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6081",
+   "files": [
+    "MagickCore/xml-tree.c"
+   ],
+   "funcs": [
+    "ParseInternalDoctype"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42526757,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "ba9e36555434",
+  "crash": {
+   "func": "NewXMLTree",
+   "file": "MagickCore/xml-tree.c",
+   "line": 2288
+  },
+  "fix": {
+   "date": "2018-02-08",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6107",
+   "files": [
+    "coders/ps.c"
+   ],
+   "funcs": [
+    "ReadPSImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42528428,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "ea98b2a00c74",
+  "crash": {
+   "func": "ExecuteRPN",
+   "file": "MagickCore/fx.c",
+   "line": 3643
+  },
+  "fix": {
+   "date": "2023-09-22",
+   "title": "revert",
+   "files": [
+    "MagickCore/fx.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42528661,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "b56a48eb78a1",
+  "crash": {
+   "func": "ReadHEICImageHandle",
+   "file": "coders/heic.c",
+   "line": 354
+  },
+  "fix": {
+   "date": "2023-10-04",
+   "title": "respect time to live for Fx option",
+   "files": [
+    "MagickCore/cache.c",
+    "MagickCore/fx.c"
+   ],
+   "funcs": [
+    "AddAddressingElement",
+    "AllocFxRt",
+    "DumpRPN",
+    "ExecuteRPN",
+    "GetFunction",
+    "GetImagePixelCache"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42529312,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "8eb046dbf6ba",
+  "crash": {
+   "func": "ReadBMPImage",
+   "file": "coders/bmp.c",
+   "line": 1580
+  },
+  "fix": {
+   "date": "2023-10-20",
+   "title": "off by one exception",
+   "files": [
+    "coders/bmp.c"
+   ],
+   "funcs": [
+    "ReadBMPImage"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42529379,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "24a44cd467af",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 2446
+  },
+  "fix": {
+   "date": "2023-10-21",
+   "title": "check maximum coordinates along an arc",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "TraceEllipse"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42529804,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "fb02f76da911",
+  "crash": {
+   "func": "GetICCProperty",
+   "file": "MagickCore/property.c",
+   "line": 1745
+  },
+  "fix": {
+   "date": "2023-11-05",
+   "title": "Increase timeout for signing because we sign a lot of files.",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42530300,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "98c7ca653ad7",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 1666
+  },
+  "fix": {
+   "date": "2018-02-17",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6430",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawImage",
+    "TraceLine",
+    "TracePath"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42530943,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "b78a613f1615",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 1666
+  },
+  "fix": {
+   "date": "2018-02-21",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6488",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42531021,
+  "type": "Heap-buffer-overflow WRITE 16",
+  "sha": "b78a613f1615",
+  "crash": {
+   "func": "TracePath",
+   "file": "MagickCore/draw.c",
+   "line": 5880
+  },
+  "fix": {
+   "date": "2018-02-21",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6488",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42531466,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "e79350c54735",
+  "crash": {
+   "func": "ReadDCMImage",
+   "file": "coders/dcm.c",
+   "line": 3964
+  },
+  "fix": {
+   "date": "2018-02-24",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6535",
+   "files": [
+    "coders/dcm.c"
+   ],
+   "funcs": [
+    "ReadDCMImage"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42531577,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "a7e810e41cfc",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 1674
+  },
+  "fix": {
+   "date": "2018-02-24",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6545",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42531988,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "e39f7ace2122",
+  "crash": {
+   "func": "ReadMPCImage",
+   "file": "coders/mpc.c",
+   "line": 332
+  },
+  "fix": {
+   "date": "2018-02-27",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6582",
+   "files": [
+    "coders/mpc.c"
+   ],
+   "funcs": [
+    "ReadMPCImage"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42532010,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "279e7b878d41",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 1674
+  },
+  "fix": {
+   "date": "2018-02-27",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6584",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42534433,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "262b6ecd39c2",
+  "crash": {
+   "func": "FxGetSymbol",
+   "file": "MagickCore/fx.c",
+   "line": 1389
+  },
+  "fix": {
+   "date": "2018-03-09",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6802",
+   "files": [
+    "MagickCore/fx.c"
+   ],
+   "funcs": [
+    "FxGetSymbol"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42534541,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "eb224a5545ba",
+  "crash": {
+   "func": "LocaleNCompare",
+   "file": "MagickCore/locale.c",
+   "line": 1548
+  },
+  "fix": {
+   "date": "2024-04-20",
+   "title": "initialize decompression before importing profiles",
+   "files": [
+    "coders/jpeg.c"
+   ],
+   "funcs": [
+    "ReadOneJPEGImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42534921,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "7a03766efc1f",
+  "crash": {
+   "func": "DrawDashPolygon",
+   "file": "MagickCore/draw.c",
+   "line": 1603
+  },
+  "fix": {
+   "date": "2018-03-11",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6846",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawDashPolygon"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42535005,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "2f106146a274",
+  "crash": {
+   "func": "ReadDNGImage",
+   "file": "coders/dng.c",
+   "line": 499
+  },
+  "fix": {
+   "date": "2024-03-31",
+   "title": "Updated daily build due to changes in the ImageMagick-Windows repository.",
+   "files": [],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42535088,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "3c96caf39133",
+  "crash": {
+   "func": "DrawDashPolygon",
+   "file": "MagickCore/draw.c",
+   "line": 1597
+  },
+  "fix": {
+   "date": "2018-03-14",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6861",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawDashPolygon"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42535171,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "7b5cf98a6289",
+  "crash": {
+   "func": "DestroyStringInfo",
+   "file": "MagickCore/string.c",
+   "line": 819
+  },
+  "fix": {
+   "date": "2024-05-04",
+   "title": "Removed call to DestroyStringInfo that should not be done when using SetImageProfilePrivate.",
+   "files": [
+    "coders/meta.c"
+   ],
+   "funcs": [
+    "ReadMETAImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42535173,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "bac413a26073",
+  "crash": {
+   "func": "PushShortPixel",
+   "file": "./MagickCore/quantum-private.h",
+   "line": 279
+  },
+  "fix": {
+   "date": "2025-02-08",
+   "title": "Update the image depth after this has been changed by SetQuantumFormat.",
+   "files": [
+    "coders/miff.c"
+   ],
+   "funcs": [
+    "ReadMIFFImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42535522,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "534e8fc78388",
+  "crash": {
+   "func": "SetPixelIndex",
+   "file": "./MagickCore/pixel-accessor.h",
+   "line": 766
+  },
+  "fix": {
+   "date": "2018-03-16",
+   "title": "Fixed issue where resource_semaphore was not allocated.",
+   "files": [
+    "MagickCore/resource.c"
+   ],
+   "funcs": [
+    "AcquireUniqueFileResource"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42535655,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "f075b2776b89",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 1714
+  },
+  "fix": {
+   "date": "2018-03-16",
+   "title": "https://oss-fuzz.com/v2/testcase-detail/4676100501274624?noredirect=1",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42535877,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "472bb6d76177",
+  "crash": {
+   "func": "DrawDashPolygon",
+   "file": "MagickCore/draw.c",
+   "line": 1605
+  },
+  "fix": {
+   "date": "2018-03-16",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6932",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawDashPolygon"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42536410,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "de73155c8412",
+  "crash": {
+   "func": "FxGetSymbol",
+   "file": "MagickCore/fx.c",
+   "line": 1410
+  },
+  "fix": {
+   "date": "2018-03-17",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=6980",
+   "files": [
+    "MagickCore/fx.c"
+   ],
+   "funcs": [
+    "FxGetSymbol"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42537011,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "8239e79ee4c8",
+  "crash": {
+   "func": "DrawDashPolygon",
+   "file": "MagickCore/draw.c",
+   "line": 1597
+  },
+  "fix": {
+   "date": "2018-03-20",
+   "title": "https://mail.google.com/mail/#inbox/162426a98e65ed90",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawDashPolygon"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42537499,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "4e68394eb43b",
+  "crash": {
+   "func": "DrawDashPolygon",
+   "file": "MagickCore/draw.c",
+   "line": 1603
+  },
+  "fix": {
+   "date": "2018-03-23",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7078",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawDashPolygon"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42537543,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "c301208f2921",
+  "crash": {
+   "func": "RenderFreetype",
+   "file": "MagickCore/annotate.c",
+   "line": 1650
+  },
+  "fix": {
+   "date": "2024-07-31",
+   "title": "Ignore multiple exif and xmp profiles for the same jxl frame and fix reading those profiles per frame.",
+   "files": [
+    "coders/jxl.c"
+   ],
+   "funcs": [
+    "JXLAddProfilesToImage",
+    "JXLPatchExifProfile",
+    "ReadJXLImage"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42538000,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "fd00146bfc98",
+  "crash": {
+   "func": "ReadTIFFImage",
+   "file": "coders/tiff.c",
+   "line": 2012
+  },
+  "fix": {
+   "date": "2018-03-25",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7111",
+   "files": [
+    "coders/tiff.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42538122,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "4e68394eb43b",
+  "crash": {
+   "func": "DrawDashPolygon",
+   "file": "MagickCore/draw.c",
+   "line": 1597
+  },
+  "fix": {
+   "date": "2018-03-23",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7078",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawDashPolygon"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42538455,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "e94f50e3d668",
+  "crash": {
+   "func": "SetPixelMagenta",
+   "file": "./MagickCore/pixel-accessor.h",
+   "line": 802
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42538714,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "0401a0a36ff6",
+  "crash": {
+   "func": "ReadWebPLSBWord",
+   "file": "coders/webp.c",
+   "line": 158
+  },
+  "fix": {
+   "date": "2018-04-01",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7263",
+   "files": [
+    "coders/webp.c"
+   ],
+   "funcs": [
+    "ReadWEBPImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42538757,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "287da0ac0970",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 1758
+  },
+  "fix": {
+   "date": "2018-04-01",
+   "title": "...",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42538770,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "44100bd645d5",
+  "crash": {
+   "func": "ParseHvcCAtom",
+   "file": "coders/heic.c",
+   "line": 372
+  },
+  "fix": {
+   "date": "2018-04-02",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7313",
+   "files": [
+    "coders/heic.c"
+   ],
+   "funcs": [
+    "ParseIpcoAtom"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42538781,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "c10d97ba7b3b",
+  "crash": {
+   "func": "SetPixelIndex",
+   "file": "./MagickCore/pixel-accessor.h",
+   "line": 766
+  },
+  "fix": {
+   "date": "2018-04-28",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7308",
+   "files": [
+    "coders/wpg.c"
+   ],
+   "funcs": [
+    "ReadWPGImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42538787,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "79ee4b96b5db",
+  "crash": {
+   "func": "ParseIpcoAtom",
+   "file": "coders/heic.c",
+   "line": 419
+  },
+  "fix": {
+   "date": "2018-04-03",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7329",
+   "files": [
+    "coders/heic.c"
+   ],
+   "funcs": [
+    "ParseIpcoAtom"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42538906,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "e94f50e3d668",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 1750
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42538984,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "4179457e9532",
+  "crash": {
+   "func": "readInt",
+   "file": "coders/heic.c",
+   "line": 197
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42538985,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "4b59bf5c8277",
+  "crash": {
+   "func": "ReadBlob",
+   "file": "MagickCore/blob.c",
+   "line": 3650
+  },
+  "fix": {
+   "date": "2018-04-09",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7507",
+   "files": [
+    "coders/heic.c"
+   ],
+   "funcs": [
+    "ReadHEICImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42539004,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "23144676a129",
+  "crash": {
+   "func": "decodeH265Image",
+   "file": "coders/heic.c",
+   "line": 928
+  },
+  "fix": {
+   "date": "2018-04-01",
+   "title": "Some refactoring",
+   "files": [
+    "coders/xcf.c"
+   ],
+   "funcs": [
+    "ReadOneLayer",
+    "load_hierarchy",
+    "load_tile_rle"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42539015,
+  "type": "Heap-use-after-free WRITE 1",
+  "sha": "7e662c07c762",
+  "crash": {
+   "func": "read_user_chunk_callback",
+   "file": "coders/png.c",
+   "line": 1974
+  },
+  "fix": {
+   "date": "2018-04-10",
+   "title": "Fixed refactor mistake (https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7534)",
+   "files": [
+    "coders/png.c"
+   ],
+   "funcs": [
+    "read_user_chunk_callback"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42539016,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "1d69ad385f5b",
+  "crash": {
+   "func": "DrawDashPolygon",
+   "file": "MagickCore/draw.c",
+   "line": 1597
+  },
+  "fix": {
+   "date": "2018-04-10",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7535",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawDashPolygon"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42539142,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "23144676a129",
+  "crash": {
+   "func": "decodeH265Image",
+   "file": "coders/heic.c",
+   "line": 928
+  },
+  "fix": {
+   "date": "2018-04-01",
+   "title": "Some refactoring",
+   "files": [
+    "coders/xcf.c"
+   ],
+   "funcs": [
+    "ReadOneLayer",
+    "load_hierarchy",
+    "load_tile_rle"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42539206,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "23144676a129",
+  "crash": {
+   "func": "decodeH265Image",
+   "file": "coders/heic.c",
+   "line": 928
+  },
+  "fix": {
+   "date": "2018-04-01",
+   "title": "Some refactoring",
+   "files": [
+    "coders/xcf.c"
+   ],
+   "funcs": [
+    "ReadOneLayer",
+    "load_hierarchy",
+    "load_tile_rle"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42539208,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "01acd32f8d40",
+  "crash": {
+   "func": "DrawDashPolygon",
+   "file": "MagickCore/draw.c",
+   "line": 1590
+  },
+  "fix": {
+   "date": "2018-04-21",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7901",
+   "files": [
+    "MagickCore/color.c",
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "ConvertHCLToRGB",
+    "ConvertHSBToRGB",
+    "ConvertHSLToRGB",
+    "ConvertHWBToRGB",
+    "DrawImage",
+    "QueryColorCompliance"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42539391,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "23144676a129",
+  "crash": {
+   "func": "decodeH265Image",
+   "file": "coders/heic.c",
+   "line": 928
+  },
+  "fix": {
+   "date": "2018-04-01",
+   "title": "Some refactoring",
+   "files": [
+    "coders/xcf.c"
+   ],
+   "funcs": [
+    "ReadOneLayer",
+    "load_hierarchy",
+    "load_tile_rle"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42539423,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "4179457e9532",
+  "crash": {
+   "func": "decodeH265Image",
+   "file": "coders/heic.c",
+   "line": 928
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42539437,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "4a9f1e7fb3ea",
+  "crash": {
+   "func": "ConvertPrimitiveToPath",
+   "file": "MagickCore/draw.c",
+   "line": 801
+  },
+  "fix": {
+   "date": "2018-04-21",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7915",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "ConvertPrimitiveToPath"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42539440,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "4179457e9532",
+  "crash": {
+   "func": "decodeH265Image",
+   "file": "coders/heic.c",
+   "line": 928
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42539491,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "0ccf947aab17",
+  "crash": {
+   "func": "DrawDashPolygon",
+   "file": "MagickCore/draw.c",
+   "line": 1590
+  },
+  "fix": {
+   "date": "2018-04-25",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=7964",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawDashPolygon",
+    "DrawImage"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42539500,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "3b2ed44d6a5d",
+  "crash": {
+   "func": "ConvertPrimitiveToPath",
+   "file": "MagickCore/draw.c",
+   "line": 797
+  },
+  "fix": {
+   "date": "2018-05-03",
+   "title": "Remove artifact when drawing certain paths",
+   "files": [
+    "MagickCore/draw.c",
+    "MagickCore/draw.h"
+   ],
+   "funcs": [
+    "ConvertPrimitiveToPath",
+    "DrawAffineImage",
+    "DrawBoundingRectangles",
+    "DrawImage",
+    "DrawPolygonPrimitive",
+    "DrawPrimitive",
+    "DrawStrokePolygon",
+    "GetFillAlpha",
+    "LogPathInfo",
+    "MagickMax",
+    "ReckonEllipseCoordinates",
+    "SaneStrokeWidth",
+    "TraceArcPath",
+    "TraceBezier",
+    "TraceEllipse",
+    "TraceLine",
+    "TracePath",
+    "TracePoint",
+    "TraceRectangle",
+    "TraceRoundRectangle",
+    "TraceSquareLinecap",
+    "TraceStrokePolygon"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42539523,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "730f1d1d3ebe",
+  "crash": {
+   "func": "TIFFGetProperties",
+   "file": "coders/tiff.c",
+   "line": 796
+  },
+  "fix": {
+   "date": "2018-05-01",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=8109",
+   "files": [
+    "coders/tiff.c"
+   ],
+   "funcs": [
+    "DisableMSCWarning"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42539553,
+  "type": "Heap-buffer-overflow READ 16",
+  "sha": "cd4a399351d6",
+  "crash": {
+   "func": "decodeH265Image",
+   "file": "coders/heic.c",
+   "line": 933
+  },
+  "fix": {
+   "date": "2018-04-19",
+   "title": "...",
+   "files": [
+    "coders/gif.c"
+   ],
+   "funcs": [
+    "EncodeImage"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42539849,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "b67f17367ac8",
+  "crash": {
+   "func": "CloseBlob",
+   "file": "MagickCore/blob.c",
+   "line": 605
+  },
+  "fix": {
+   "date": "2018-07-14",
+   "title": "https://github.com/ImageMagick/ImageMagick/issues/1211",
+   "files": [
+    "MagickCore/blob.c",
+    "coders/mat.c"
+   ],
+   "funcs": [
+    "CloseBlob",
+    "ReadMATImage"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42539955,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "1541e955d940",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 2351
+  },
+  "fix": {
+   "date": "2018-05-19",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=8383",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42539967,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "1541e955d940",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 2351
+  },
+  "fix": {
+   "date": "2018-05-19",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=8383",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42539983,
+  "type": "Heap-use-after-free WRITE 8",
+  "sha": "2254b1d53897",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 2332
+  },
+  "fix": {
+   "date": "2018-06-02",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=8682",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "DrawImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42540038,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "fb140d7d7344",
+  "crash": {
+   "func": "TracePath",
+   "file": "MagickCore/draw.c",
+   "line": 6538
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42540328,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "9fad1d41f8f2",
+  "crash": {
+   "func": "MngInfoDiscardObject",
+   "file": "coders/png.c",
+   "line": 1565
+  },
+  "fix": {
+   "date": "2018-06-03",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=8726",
+   "files": [
+    "coders/png.c"
+   ],
+   "funcs": [
+    "ReadOneMNGImage"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 42540398,
+  "type": "Heap-use-after-free WRITE 8",
+  "sha": "f6ffc2105937",
+  "crash": {
+   "func": "TracePoint",
+   "file": "MagickCore/draw.c",
+   "line": 2332
+  },
+  "fix": {
+   "date": "2018-06-09",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=8782",
+   "files": [
+    "MagickCore/blob.c",
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "CheckPrimitiveExtent",
+    "DrawDashPolygon",
+    "DrawImage",
+    "EOFBlob",
+    "TraceBezier",
+    "TraceEllipse",
+    "TracePath"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42540400,
+  "type": "Heap-use-after-free WRITE 8",
+  "sha": "1f9b981cf179",
+  "crash": {
+   "func": "TracePath",
+   "file": "MagickCore/draw.c",
+   "line": 6515
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42540443,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "9db0506ffeb8",
+  "crash": {
+   "func": "CheckPrimitiveExtent",
+   "file": "MagickCore/draw.c",
+   "line": 2228
+  },
+  "fix": {
+   "date": "2018-06-10",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=8817",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "CheckPrimitiveExtent",
+    "DrawGradientImage",
+    "DrawImage",
+    "TraceRoundRectangle"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42541041,
+  "type": "Heap-buffer-overflow WRITE 1",
+  "sha": "9e53a942c9c9",
+  "crash": {
+   "func": "GetMVGMacros",
+   "file": "MagickCore/draw.c",
+   "line": 2329
+  },
+  "fix": {
+   "date": "2018-07-11",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=9360",
+   "files": [
+    "MagickCore/draw.c"
+   ],
+   "funcs": [
+    "GetMVGMacros"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42541047,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "1adc53a3ec46",
+  "crash": {
+   "func": "DrawDashPolygon",
+   "file": "MagickCore/draw.c",
+   "line": 1781
+  },
+  "fix": {
+   "date": "2018-07-13",
+   "title": "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=9366",
+   "files": [
+    "MagickCore/draw.c",
+    "coders/miff.c"
+   ],
+   "funcs": [
+    "AcquireQuantumMemory",
+    "CloneDrawInfo",
+    "DrawImage",
+    "ReadMIFFImage"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 371683518,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "e96022d5f377",
+  "crash": {
+   "func": "ReadTIFFImage",
+   "file": "coders/tiff.c",
+   "line": 2133
+  },
+  "fix": {
+   "date": "2024-10-07",
+   "title": "don't process TIFF image if there is an exception",
+   "files": [
+    "coders/tiff.c"
+   ],
+   "funcs": [
+    "ReadTIFFImage",
+    "SetPixelAlpha",
+    "SetPixelBlue",
+    "SetPixelCyan",
+    "SetPixelGreen",
+    "SetPixelMagenta",
+    "SetPixelRed",
+    "SetPixelYellow"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 377748129,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6034f9dcc31b",
+  "crash": {
+   "func": "RenderFreetype",
+   "file": "MagickCore/annotate.c",
+   "line": 1784
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 432058932,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "1ced14553645",
+  "crash": {
+   "func": "WriteJXLImage",
+   "file": "coders/jxl.c",
+   "line": 1243
+  },
+  "fix": {
+   "date": "2025-07-15",
+   "title": "check for EOF",
+   "files": [
+    "coders/sf3.c"
+   ],
+   "funcs": [
+    "ReadSF3Image",
+    "ThrowFileException"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 432091963,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "1ced14553645",
+  "crash": {
+   "func": "WriteJXLImage",
+   "file": "coders/jxl.c",
+   "line": 1243
+  },
+  "fix": {
+   "date": "2025-07-15",
+   "title": "check for EOF",
+   "files": [
+    "coders/sf3.c"
+   ],
+   "funcs": [
+    "ReadSF3Image",
+    "ThrowFileException"
+   ]
+  },
+  "verdict": "not on crash stack"
+ }
+]

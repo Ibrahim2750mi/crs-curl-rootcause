@@ -1,0 +1,1371 @@
+[
+ {
+  "id": 42481819,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "6fc5cbc5bc57",
+  "crash": null,
+  "fix": null,
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42492999,
+  "type": "Heap-use-after-free WRITE 4",
+  "sha": "7861fcad13c4",
+  "crash": {
+   "func": "sampled_data_sample",
+   "file": "./psi/zfsample.c",
+   "line": 464
+  },
+  "fix": {
+   "date": "2021-02-12",
+   "title": "oss-fuzz 30715: Check stack limits after function evaluation.",
+   "files": [
+    "psi/zfsample.c"
+   ],
+   "funcs": [
+    "sampled_data_continue"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42505844,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "115663a52dca",
+  "crash": {
+   "func": "stell",
+   "file": "./base/stream.c",
+   "line": 415
+  },
+  "fix": {
+   "date": "2021-12-14",
+   "title": "oss-fuzz 42280: Don't try to use a pdfi context with no stream",
+   "files": [
+    "psi/zpdfops.c"
+   ],
+   "funcs": [
+    "zPDFdrawpage",
+    "zPDFinfo",
+    "zPDFpageinfo"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42505891,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "436cb8a19586",
+  "crash": {
+   "func": "pdfi_fapi_get_word",
+   "file": "./pdf/pdf_fapi.c",
+   "line": 212
+  },
+  "fix": {
+   "date": "2021-12-14",
+   "title": "oss-fuzz 42322: CFF: validate the number of the various blue values",
+   "files": [
+    "pdf/pdf_font1C.c"
+   ],
+   "funcs": [
+    "pdfi_read_cff_dict"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42505893,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "7fe54b1dbf22",
+  "crash": {
+   "func": "chunk_free_object",
+   "file": "./base/gsmchunk.c",
+   "line": 1092
+  },
+  "fix": {
+   "date": "2021-12-14",
+   "title": "oss-fuzz 42285: don't free an already freed buffer",
+   "files": [
+    "pdf/pdf_file.c"
+   ],
+   "funcs": [
+    "pdfi_open_memory_stream_from_filtered_stream"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42505894,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "1ae55674f6d6",
+  "crash": {
+   "func": "pdfi_repair_file",
+   "file": "./pdf/pdf_repair.c",
+   "line": 439
+  },
+  "fix": {
+   "date": "2021-12-14",
+   "title": "OSS-fuzz #42282",
+   "files": [
+    "pdf/pdf_repair.c"
+   ],
+   "funcs": [
+    "pdfi_repair_file"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42505896,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "632230836e6a",
+  "crash": {
+   "func": "pdfi_deref_compressed",
+   "file": "./pdf/pdf_deref.c",
+   "line": 560
+  },
+  "fix": {
+   "date": "2021-12-14",
+   "title": "oss-fuzz 42283: Bounds check xref index before using...",
+   "files": [
+    "pdf/pdf_deref.c"
+   ],
+   "funcs": [
+    "pdfi_deref_compressed"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42505928,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "afdf3d044674",
+  "crash": {
+   "func": "chunk_obj_alloc",
+   "file": "./base/gsmchunk.c",
+   "line": 857
+  },
+  "fix": {
+   "date": "2021-12-14",
+   "title": "oss-fuzz 42281: Tweak condition on when to extend xref during repair",
+   "files": [
+    "pdf/pdf_repair.c"
+   ],
+   "funcs": [
+    "pdfi_repair_file"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42506155,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "4107288ebb23",
+  "crash": {
+   "func": "insert_free",
+   "file": "./base/gsmchunk.c",
+   "line": 654
+  },
+  "fix": {
+   "date": "2021-12-17",
+   "title": "OSS-fuzz #42309",
+   "files": [
+    "pdf/pdf_file.c"
+   ],
+   "funcs": [
+    "pdfi_Flate_filter"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42506527,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "067d47b5efa3",
+  "crash": {
+   "func": "s_hex_process",
+   "file": "./base/sstring.c",
+   "line": 416
+  },
+  "fix": {
+   "date": "2022-01-05",
+   "title": "Remove debug flag",
+   "files": [
+    "pdf/ghostpdf.h"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42506694,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "b0855fa22cd6",
+  "crash": {
+   "func": "read_xref_section",
+   "file": "./pdf/pdf_xref.c",
+   "line": 762
+  },
+  "fix": {
+   "date": "2021-12-27",
+   "title": "OSS-fuzz #32927 and #42980 - limit section values to sane numbers",
+   "files": [
+    "pdf/pdf_xref.c"
+   ],
+   "funcs": [
+    "pdfi_process_xref_stream",
+    "read_xref_section"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42506941,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "3f5a2b75b291",
+  "crash": {
+   "func": "pdfi_dereference",
+   "file": "./pdf/pdf_deref.c",
+   "line": 923
+  },
+  "fix": {
+   "date": "2022-01-11",
+   "title": "OSS-fuzz #43268.pdf - beware of repair rebuilding xref",
+   "files": [
+    "pdf/pdf_deref.c"
+   ],
+   "funcs": [
+    "pdfi_dereference"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42507334,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "fd267e86e809",
+  "crash": {
+   "func": "mem_mono_copy_mono",
+   "file": "./base/gdevm1.c",
+   "line": 683
+  },
+  "fix": {
+   "date": "2022-01-18",
+   "title": "OSS-fuzz #43621 - prevent overflow in pattern step scaling",
+   "files": [
+    "base/gsptype1.c",
+    "pdf/pdf_pattern.c"
+   ],
+   "funcs": [
+    "compute_inst_matrix",
+    "pdfi_setpattern_type1"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42507407,
+  "type": "Heap-buffer-overflow WRITE 4",
+  "sha": "0c036b19d498",
+  "crash": {
+   "func": "mem_true24_fill_rectangle",
+   "file": "./base/gdevm24.c",
+   "line": 281
+  },
+  "fix": {
+   "date": "2022-01-16",
+   "title": "Revert part of b98c81c",
+   "files": [
+    "pdf/pdf_page.c"
+   ],
+   "funcs": [
+    "pdfi_page_render"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42507648,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "9584d5caa7b3",
+  "crash": {
+   "func": "pdfi_cspace_free_callback",
+   "file": "./pdf/pdf_colour.c",
+   "line": 315
+  },
+  "fix": {
+   "date": "2022-01-21",
+   "title": "Cleanup local pattern reference on error",
+   "files": [
+    "pdf/pdf_colour.c"
+   ],
+   "funcs": [
+    "pdfi_setcolorN"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42507673,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "78c16de9a299",
+  "crash": {
+   "func": "pdfi_cff_build_encoding",
+   "file": "./pdf/pdf_font1C.c",
+   "line": 1290
+  },
+  "fix": {
+   "date": "2022-01-21",
+   "title": "oss-fuzz 43927: Bounds check CFF buffer, before reading encoding",
+   "files": [
+    "pdf/pdf_font1C.c"
+   ],
+   "funcs": [
+    "pdfi_cff_build_encoding"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42507890,
+  "type": "Heap-buffer-overflow WRITE 16",
+  "sha": "2c3bee693aca",
+  "crash": {
+   "func": "interp",
+   "file": "./psi/interp.c",
+   "line": 1515
+  },
+  "fix": {
+   "date": "2022-01-27",
+   "title": "oss-fuzz 44123: zsetcolor() - check we have enough operands",
+   "files": [
+    "psi/zcolor.c"
+   ],
+   "funcs": [
+    "zsetcolor"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42508039,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "706664b9e9bd",
+  "crash": {
+   "func": "read_xref_stream_entries",
+   "file": "./pdf/pdf_xref.c",
+   "line": 114
+  },
+  "fix": {
+   "date": "2022-02-01",
+   "title": "OSS-fuzz #44258 - treat /Prev XRefStm with increased /Size as an error",
+   "files": [
+    "pdf/pdf_xref.c"
+   ],
+   "funcs": [
+    "pdfi_process_xref_stream"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42508046,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "3c75a977879b",
+  "crash": {
+   "func": "pdfi_pscript_interpret",
+   "file": "./pdf/pdf_fontps.c",
+   "line": 181
+  },
+  "fix": {
+   "date": "2022-02-01",
+   "title": "oss-fuzz 44264: pdfi_pscript_interpret() check input buffer limit",
+   "files": [
+    "pdf/pdf_fontps.c"
+   ],
+   "funcs": [
+    "pdfi_pscript_interpret"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42508204,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "a07b2982ac60",
+  "crash": {
+   "func": "s_hex_process",
+   "file": "./base/sstring.c",
+   "line": 416
+  },
+  "fix": {
+   "date": "2022-02-07",
+   "title": "oss-fuzz 44406: Extra bounds check for eexec decoding",
+   "files": [
+    "pdf/pdf_fontps.c"
+   ],
+   "funcs": [
+    "ps_font_eexec_func"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42508431,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "30770fce40f0",
+  "crash": {
+   "func": "read_xref_stream_entries",
+   "file": "./pdf/pdf_xref.c",
+   "line": 114
+  },
+  "fix": {
+   "date": "2022-02-14",
+   "title": "OSS-fuzz #44610 - don't process 'empty' Xref streams",
+   "files": [
+    "pdf/pdf_xref.c"
+   ],
+   "funcs": [
+    "pdfi_process_xref_stream"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42508905,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "08c198c4043b",
+  "crash": null,
+  "fix": {
+   "date": "2022-02-28",
+   "title": "Bug 705015: Improve handling of device references from Postscript",
+   "files": [
+    "psi/idebug.c",
+    "psi/iref.h",
+    "psi/iutil.c",
+    "psi/zdevice.c"
+   ],
+   "funcs": [
+    "debug_print_full_ref",
+    "int",
+    "invalidate_stack_devices",
+    "make_tav",
+    "obj_eq",
+    "zcurrentdevice",
+    "zcurrentoutputdevice",
+    "zdevicename",
+    "zget_device_params",
+    "zgetbitsrect",
+    "zgetdefaultdevice",
+    "zgetdevice",
+    "zmakewordimagedevice",
+    "zputdeviceparams",
+    "zsetdevice",
+    "zsetdevice_no_safer"
+   ]
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42508918,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "a424f166ee9c",
+  "crash": {
+   "func": "stream_compact",
+   "file": "./base/stream.c",
+   "line": 1012
+  },
+  "fix": {
+   "date": "2022-03-08",
+   "title": "oss-fuzz 45049: ASCII85Decode, avoid running off the end of the buffer",
+   "files": [
+    "base/sa85d.c"
+   ],
+   "funcs": [
+    "s_A85D_process"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42510315,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "1a18793a02e1",
+  "crash": {
+   "func": "template_compose_group",
+   "file": "./base/gxblend.c",
+   "line": 2984
+  },
+  "fix": {
+   "date": "2022-04-13",
+   "title": "Bug 705197  OSS 46307",
+   "files": [
+    "base/gdevp14.c",
+    "base/gsptype1.c",
+    "base/gxpcmap.c"
+   ],
+   "funcs": [
+    "gx_dc_pattern_read",
+    "gx_dc_pattern_write",
+    "gx_pattern_cache_add_entry",
+    "gx_pattern_cache_free_entry",
+    "gx_pattern_load",
+    "pdf14_pop_transparency_group",
+    "pdf14_tile_pattern_fill"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42510720,
+  "type": "Heap-use-after-free READ 2",
+  "sha": "4fae247b37ae",
+  "crash": {
+   "func": "gc_trace",
+   "file": "./psi/igc.c",
+   "line": 915
+  },
+  "fix": {
+   "date": "2022-04-14",
+   "title": "oss-fuzz 46672: Avoid PS stack extensions from pdfi error",
+   "files": [
+    "base/gserrors.h",
+    "pdf/ghostpdf.c",
+    "pdf/pdf_check.c",
+    "pdf/pdf_fontps.c",
+    "pdf/pdf_fontps.h",
+    "pdf/pdf_page.c",
+    "pdf/pdf_stack.c",
+    "psi/ierrors.h",
+    "psi/iinit.c"
+   ],
+   "funcs": [
+    "obj_init",
+    "pdf_ps_stack_pop",
+    "pdf_ps_stack_push",
+    "pdfi_check_page_inner",
+    "pdfi_page_render",
+    "pdfi_push",
+    "pdfi_read_ps_font"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42511259,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "12532548a94c",
+  "crash": {
+   "func": "s_PFBD_process",
+   "file": "./base/sfilter1.c",
+   "line": 105
+  },
+  "fix": {
+   "date": "2022-05-03",
+   "title": "oss-fuzz 47157: Fix buffer limit for decoding pfb font streams",
+   "files": [
+    "pdf/pdf_font1.c"
+   ],
+   "funcs": [
+    "pdfi_t1_decode_pfb"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42511642,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "7ab96e83d851",
+  "crash": {
+   "func": "read_xref_section",
+   "file": "./pdf/pdf_xref.c",
+   "line": 739
+  },
+  "fix": {
+   "date": "2022-05-19",
+   "title": "oss-fuzz 47499: reading xref, check starting object num is positive",
+   "files": [
+    "pdf/pdf_xref.c"
+   ],
+   "funcs": [
+    "read_xref_section"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42511753,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "f1aaa03f2e91",
+  "crash": {
+   "func": "pdfi_dict_find_key",
+   "file": "./pdf/pdf_dict.c",
+   "line": 300
+  },
+  "fix": {
+   "date": "2022-05-24",
+   "title": "OSS-fuzz #47601",
+   "files": [
+    "pdf/pdf_image.c"
+   ],
+   "funcs": [
+    "pdfi_Do"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42512535,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "b609c25f7f88",
+  "crash": {
+   "func": "psi_device_ref_finalize",
+   "file": "./psi/zdevice.c",
+   "line": 74
+  },
+  "fix": {
+   "date": "2022-06-28",
+   "title": "oss-fuzz 48305: Use ref counting for subclass child device",
+   "files": [
+    "base/gdevdflt.c",
+    "base/gdevsclass.c",
+    "psi/zdevice.c"
+   ],
+   "funcs": [
+    "ENUM_PTRS_WITH",
+    "default_subclass_finalize",
+    "gx_device_subclass",
+    "gx_device_unsubclass",
+    "psi_device_ref_finalize",
+    "zmakewordimagedevice"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42512803,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "e950d1fa30cd",
+  "crash": {
+   "func": "Ins_JROF",
+   "file": "./base/ttinterp.c",
+   "line": 1832
+  },
+  "fix": {
+   "date": "2022-07-04",
+   "title": "oss-fuzz 48547/48528/48526: Various TTF hinter fixes",
+   "files": [
+    "base/ttinterp.c",
+    "base/ttobjs.c"
+   ],
+   "funcs": [
+    "Interp",
+    "free_aux"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42513023,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "6fd0c14775db",
+  "crash": {
+   "func": "FT_Stream_ReadULong",
+   "file": "./freetype/src/base/ftstream.c",
+   "line": 655
+  },
+  "fix": {
+   "date": "2022-07-05",
+   "title": "oss-fuzz 48745: Don't free font data unless FAPI owns it.",
+   "files": [
+    "base/fapi_ft.c"
+   ],
+   "funcs": [
+    "gs_fapi_ft_get_scaled_font"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42513893,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "cca48284c537",
+  "crash": {
+   "func": "gp_fseek",
+   "file": "./base/gp.h",
+   "line": 238
+  },
+  "fix": {
+   "date": "2022-07-27",
+   "title": "oss-fuzz 49528: Free tiff context and related data correctly",
+   "files": [
+    "base/gstiffio.c",
+    "base/gstiffio.h",
+    "devices/gdevtsep.c"
+   ],
+   "funcs": [
+    "tiff_filename_from_tiff",
+    "tiff_free_private_tiff",
+    "tiffsep1_prn_close",
+    "tiffsep_prn_close"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42514033,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "8958762daf5c",
+  "crash": {
+   "func": "pdfi_fonttype_picker",
+   "file": "./pdf/pdf_font.c",
+   "line": 546
+  },
+  "fix": {
+   "date": "2022-08-01",
+   "title": "oss-fuzz 49641/49654: Add missing error code assignment",
+   "files": [
+    "pdf/pdf_font.c"
+   ],
+   "funcs": [
+    "pdfi_open_CIDFont_substitute_file"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42514528,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "2b3b754fe125",
+  "crash": {
+   "func": "pdfi_read_cff_dict",
+   "file": "./pdf/pdf_font1C.c",
+   "line": 822
+  },
+  "fix": {
+   "date": "2022-08-15",
+   "title": "oss-fuzz 50099: Fix mistake in setting CFF data buffer limit",
+   "files": [
+    "pdf/pdf_font1C.c"
+   ],
+   "funcs": [
+    "pdfi_read_cff",
+    "pdfi_read_cff_dict"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42514760,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "27152931e783",
+  "crash": {
+   "func": "gx_device_forward_finalize",
+   "file": "./base/gdevnfwd.c",
+   "line": 33
+  },
+  "fix": {
+   "date": "2022-08-17",
+   "title": "oss-fuzz 50307: free temporary forwarding device on error",
+   "files": [
+    "devices/vector/gdevpdfi.c"
+   ],
+   "funcs": [
+    "pdf_image3x_make_mcde"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42514830,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "c43a98a5ad48",
+  "crash": {
+   "func": "gp_fflush",
+   "file": "./base/gp.h",
+   "line": 296
+  },
+  "fix": {
+   "date": "2022-08-22",
+   "title": "oss-fuzz 50370: Always fully tidy up a filter pipeline",
+   "files": [
+    "base/stream.c"
+   ],
+   "funcs": [
+    "s_add_filter",
+    "s_close_filters"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42515146,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "ed51807f5c7d",
+  "crash": {
+   "func": "Ins_NPUSHB",
+   "file": "./base/ttinterp.c",
+   "line": 2329
+  },
+  "fix": {
+   "date": "2022-08-30",
+   "title": "oss-fuzz 50656: Bounds check instruction buffer in Ins_NPUSHB()",
+   "files": [
+    "base/ttinterp.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42515344,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "00897ae3a48a",
+  "crash": {
+   "func": "GetShortIns",
+   "file": "./base/ttinterp.c",
+   "line": 735
+  },
+  "fix": {
+   "date": "2022-09-01",
+   "title": "oss-fuzz 50834: Add code buffer bounds check in Ins_NPUSHW()",
+   "files": [
+    "base/ttinterp.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42515358,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "361febcf961b",
+  "crash": {
+   "func": "ttfOutliner__BuildGlyphOutlineAux",
+   "file": "./base/ttfmain.c",
+   "line": 653
+  },
+  "fix": {
+   "date": "2022-09-01",
+   "title": "oss-fuzz 50847: Bounds check points indices in ttfOutliner__BuildGlyphOutlineAux()",
+   "files": [
+    "base/ttfmain.c"
+   ],
+   "funcs": [
+    "ttfOutliner__BuildGlyphOutlineAux"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42515409,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "81c55ab199af",
+  "crash": {
+   "func": "xps_tifsSeekProc",
+   "file": "./devices/vector/gdevxps.c",
+   "line": 2411
+  },
+  "fix": {
+   "date": "2022-09-02",
+   "title": "oss-fuzz 50893: xpswrite: Fix order of operations freeing TIFF object",
+   "files": [
+    "devices/vector/gdevxps.c"
+   ],
+   "funcs": [
+    "gs_free_object",
+    "tiff_from_name",
+    "xps_image_end_image",
+    "xps_image_enum_finalize",
+    "xps_tiff_cleanup"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42515993,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "e3615c77c860",
+  "crash": {
+   "func": "Ins_PUSHB",
+   "file": "./base/ttinterp.c",
+   "line": 2386
+  },
+  "fix": {
+   "date": "2022-09-16",
+   "title": "oss-fuzz 51418: Ins_PUSHB: bounds check byte code buffer",
+   "files": [
+    "base/ttinterp.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42516215,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "a34f2ae16115",
+  "crash": {
+   "func": "GetShortIns",
+   "file": "./base/ttinterp.c",
+   "line": 736
+  },
+  "fix": {
+   "date": "2022-09-21",
+   "title": "OSS_fuzz 51618 - Ins_PUSHW: bounds check byte code buffer",
+   "files": [
+    "base/ttinterp.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42516356,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "ebfb46da46e3",
+  "crash": {
+   "func": "gp_fflush",
+   "file": "./base/gp.h",
+   "line": 296
+  },
+  "fix": {
+   "date": "2022-09-26",
+   "title": "pdfwrite - clean up proerly after errors writing TrueType fonts",
+   "files": [
+    "devices/vector/gdevpdtb.c"
+   ],
+   "funcs": [
+    "pdf_write_embedded_font"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42517733,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "272580021ad1",
+  "crash": {
+   "func": "gs_font_finalize",
+   "file": "./base/gsfont.c",
+   "line": 190
+  },
+  "fix": {
+   "date": "2022-11-11",
+   "title": "oss-fuzz 52986: pdfwrite - free copied font on error",
+   "files": [
+    "devices/vector/gdevpdtb.c"
+   ],
+   "funcs": [
+    "pdf_base_font_alloc"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42518256,
+  "type": "Heap-buffer-overflow WRITE 7",
+  "sha": "db34d54064ae",
+  "crash": {
+   "func": "bytes_copy_rectangle_zero_padding",
+   "file": "./base/gsbitops.c",
+   "line": 722
+  },
+  "fix": {
+   "date": "2022-11-24",
+   "title": "Bug 706086: Fix OSS Fuzz clist buffer overrun.",
+   "files": [
+    "base/gsbitops.c",
+    "base/gsbitops.h",
+    "base/gxclbits.c"
+   ],
+   "funcs": [
+    "bytes_copy_rectangle_zero_padding",
+    "bytes_copy_rectangle_zero_padding_last_short",
+    "bytes_rectangle_is_const",
+    "cmd_put_bits"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42518437,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "c745108a1b72",
+  "crash": {
+   "func": "sputs",
+   "file": "./base/stream.c",
+   "line": 604
+  },
+  "fix": {
+   "date": "2022-11-22",
+   "title": "GhostPDF - cgeck base space for Indexed colour spaces",
+   "files": [
+    "pdf/pdf_colour.c"
+   ],
+   "funcs": [
+    "pdfi_create_indexed"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42518690,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "01c7ca7efc7c",
+  "crash": {
+   "func": "gs_font_finalize",
+   "file": "./base/gsfont.c",
+   "line": 190
+  },
+  "fix": {
+   "date": "2022-11-29",
+   "title": "oss-fuzz 53847: ps2write: cleanup incomplete copied font...",
+   "files": [
+    "devices/vector/gdevpdtb.c"
+   ],
+   "funcs": [
+    "pdf_base_font_alloc"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42520464,
+  "type": "Heap-use-after-free READ 2",
+  "sha": "e8da62c6ab89",
+  "crash": {
+   "func": "gc_trace",
+   "file": "./psi/igc.c",
+   "line": 915
+  },
+  "fix": {
+   "date": "2023-02-09",
+   "title": "oss-fuzz 55443: Dangling reference in extreme out-of-memory condition",
+   "files": [
+    "psi/imain.c"
+   ],
+   "funcs": [
+    "gs_main_finit",
+    "gs_main_run_string"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42521685,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "f62a3f606db3",
+  "crash": {
+   "func": "copy_plane_part",
+   "file": "./base/gxblend1.c",
+   "line": 193
+  },
+  "fix": {
+   "date": "2023-04-28",
+   "title": "Ensure that we catch errors from gs_update_trans_marking_params",
+   "files": [
+    "base/gdevp14.c",
+    "base/gspaint.c"
+   ],
+   "funcs": [
+    "alpha_buffer_init",
+    "pdf14_dev_spec_op",
+    "pdf14_fill_stroke_path",
+    "pdf14_fill_stroke_poststroke",
+    "pdf14_fill_stroke_prestroke"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42523772,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "1e2dc072cd7c",
+  "crash": {
+   "func": "pdfi_cspace_free_callback",
+   "file": "./pdf/pdf_colour.c",
+   "line": 329
+  },
+  "fix": {
+   "date": "2023-05-03",
+   "title": "Graphics library - cleanup properly on failure to push pdf14 device",
+   "files": [
+    "base/gxpcmap.c",
+    "pdf/pdf_colour.c"
+   ],
+   "funcs": [
+    "gx_pattern_load",
+    "pdfi_create_DeviceRGB"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42525587,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "cd3143c71173",
+  "crash": {
+   "func": "u16",
+   "file": "./pdf/pdf_font1C.c",
+   "line": 542
+  },
+  "fix": {
+   "date": "2023-06-22",
+   "title": "Bug 706793: Allow reusing underlying font objects",
+   "files": [
+    "pdf/pdf_font.c",
+    "pdf/pdf_font1.c",
+    "pdf/pdf_font1C.c",
+    "pdf/pdf_fontTT.c"
+   ],
+   "funcs": [
+    "pdfi_copy_cff_font",
+    "pdfi_copy_truetype_font",
+    "pdfi_copy_type1_font",
+    "pdfi_load_font"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42528871,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "6a3097e2262b",
+  "crash": {
+   "func": "gx_device_forward_finalize",
+   "file": "./base/gdevnfwd.c",
+   "line": 33
+  },
+  "fix": {
+   "date": "2023-10-09",
+   "title": "oss-fuzz 63013: pdfwrite clean up on type 3 image error",
+   "files": [
+    "base/stream.c",
+    "devices/vector/gdevpdfi.c"
+   ],
+   "funcs": [
+    "pdf_image3_make_mcde",
+    "s_add_filter"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42529061,
+  "type": "Heap-use-after-free WRITE 8",
+  "sha": "d778b932be40",
+  "crash": {
+   "func": "gx_image_enum_begin",
+   "file": "./base/gxipixel.c",
+   "line": 1082
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42529575,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "74bfcfea5faa",
+  "crash": {
+   "func": "Ins_JROT",
+   "file": "./base/ttinterp.c",
+   "line": 1788
+  },
+  "fix": {
+   "date": "2023-10-31",
+   "title": "pdfwrite device - prevent buffer underrun with corrupt TT font",
+   "files": [
+    "base/ttinterp.c"
+   ],
+   "funcs": []
+  },
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42534335,
+  "type": "Heap-use-after-free READ 8",
+  "sha": "5fb7114f8146",
+  "crash": {
+   "func": "gx_device_forward_finalize",
+   "file": "./base/gdevnfwd.c",
+   "line": 33
+  },
+  "fix": {
+   "date": "2024-04-10",
+   "title": "graphics library - clean up tile clipper device on initialisation error",
+   "files": [
+    "base/gxp1fill.c"
+   ],
+   "funcs": [
+    "gx_dc_binary_masked_fill_rect",
+    "gx_dc_colored_masked_fill_rect",
+    "gx_dc_devn_masked_fill_rect",
+    "gx_dc_pure_masked_fill_rect",
+    "gx_trans_pattern_fill_rect"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42535628,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "2422afa72801",
+  "crash": {
+   "func": "text_to_stream",
+   "file": "./devices/vector/gdevpdfu.c",
+   "line": 1210
+  },
+  "fix": {
+   "date": "2024-05-20",
+   "title": "Coverity ID #69096 Heap-buffer overflow in text_to_stream",
+   "files": [
+    "devices/vector/gdevpdfb.h",
+    "devices/vector/gdevpdfg.c",
+    "devices/vector/gdevpdfi.c",
+    "devices/vector/gdevpdfu.c",
+    "devices/vector/gdevpdfx.h"
+   ],
+   "funcs": [
+    "gdev_pdf_dev_spec_op",
+    "pdf_save_viewer_state",
+    "stream_to_text",
+    "text_to_stream"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42535696,
+  "type": "Heap-buffer-overflow WRITE 8",
+  "sha": "6342496773e5",
+  "crash": {
+   "func": "pdf_save_viewer_state",
+   "file": "./devices/vector/gdevpdfg.c",
+   "line": 75
+  },
+  "fix": {
+   "date": "2024-05-22",
+   "title": "OSS-fuzz #69157 - check viewer depth before restoring",
+   "files": [
+    "devices/vector/gdevpdfi.c"
+   ],
+   "funcs": [
+    "gdev_pdf_dev_spec_op"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42536402,
+  "type": "Heap-use-after-free READ {*}",
+  "sha": "0ea1093b875e",
+  "crash": {
+   "func": "sputs",
+   "file": "./base/stream.c",
+   "line": 607
+  },
+  "fix": {
+   "date": "2024-06-20",
+   "title": "OSS-fuzz issue #69757 followup: Remove over-zealous frees.",
+   "files": [
+    "base/gsicc_create.c"
+   ],
+   "funcs": [
+    "gsicc_create_v2displaygray",
+    "gsicc_create_v2displayrgb",
+    "gsicc_create_v2input"
+   ]
+  },
+  "verdict": "at free site"
+ },
+ {
+  "id": 384972943,
+  "type": "Heap-buffer-overflow READ 12",
+  "sha": "da32171815f6",
+  "crash": {
+   "func": "get_mediawp",
+   "file": "./base/gsicc_create.c",
+   "line": 3272
+  },
+  "fix": {
+   "date": "2025-01-02",
+   "title": "Colour management - sanity check White Point reading of ICC profiles",
+   "files": [
+    "base/gsicc_create.c"
+   ],
+   "funcs": [
+    "get_mediawp"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 399388654,
+  "type": "Heap-use-after-free READ 4",
+  "sha": "4c4dcc85ce4f",
+  "crash": {
+   "func": "ptr_struct_mark",
+   "file": "./psi/igc.c",
+   "line": 1091
+  },
+  "fix": {
+   "date": "2025-02-27",
+   "title": "PDF interpreter - fix CFF font XUID parsing with an empty XUID",
+   "files": [
+    "pdf/pdf_font1C.c"
+   ],
+   "funcs": [
+    "pdfi_read_cff_dict"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 401846983,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "fdb12a8b24de",
+  "crash": {
+   "func": "gx_device_forward_finalize",
+   "file": "./base/gdevnfwd.c",
+   "line": 33
+  },
+  "fix": {
+   "date": "2025-03-21",
+   "title": "Improve clipper device reference counting",
+   "files": [
+    "base/gxclip.c",
+    "base/gxfill.c"
+   ],
+   "funcs": [
+    "gx_default_fill_path_shading_or_pattern",
+    "gx_fill_rectangle_device_rop",
+    "gx_general_fill_path",
+    "gx_make_clip_device_on_stack"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 414383025,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "52e638cef835",
+  "crash": {
+   "func": "ycc_to_rgb_8",
+   "file": "./base/sjpx_openjpeg.c",
+   "line": 324
+  },
+  "fix": {
+   "date": "2025-04-30",
+   "title": "OpenJPEG stream code - prevent buffer overrun",
+   "files": [
+    "base/sjpx_openjpeg.c"
+   ],
+   "funcs": [
+    "process_one_trunk",
+    "ycc_to_rgb_16",
+    "ycc_to_rgb_8"
+   ]
+  },
+  "verdict": "at crash site"
+ }
+]

@@ -1,0 +1,2346 @@
+[
+ {
+  "id": 42479685,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "fc82cdfa4ac1",
+  "crash": {
+   "func": "ndpi_search_mail_smtp_tcp",
+   "file": "src/lib/protocols/mail_smtp.c",
+   "line": 177
+  },
+  "fix": {
+   "date": "2019-11-21",
+   "title": "Implemented telnet password export",
+   "files": [
+    "example/ndpiReader.c",
+    "example/reader_util.c",
+    "example/reader_util.h",
+    "src/include/ndpi_typedefs.h",
+    "src/lib/ndpi_main.c",
+    "src/lib/protocols/telnet.c"
+   ],
+   "funcs": [
+    "Copyright",
+    "ndpi_extra_dissection_possible",
+    "printFlow",
+    "process_ndpi_collected_info",
+    "search_telnet_again"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42479687,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "226a9abf2235",
+  "crash": {
+   "func": "getSSCertificateFingerprint",
+   "file": "src/lib/protocols/tls.c",
+   "line": 875
+  },
+  "fix": {
+   "date": "2019-12-04",
+   "title": "Additional memory bounds checks",
+   "files": [
+    "src/lib/ndpi_main.c",
+    "src/lib/protocols/irc.c",
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "getSSCertificateFingerprint",
+    "ndpi_detection_giveup",
+    "ndpi_parse_packet_line_info",
+    "ndpi_search_irc_tcp"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42479691,
+  "type": "Heap-buffer-overflow READ 16",
+  "sha": "6d7f3976f33b",
+  "crash": {
+   "func": "ndpi_int_check_stun",
+   "file": "src/lib/protocols/stun.c",
+   "line": 354
+  },
+  "fix": {
+   "date": "2019-12-09",
+   "title": "Code cleanup",
+   "files": [
+    "src/lib/protocols/dns.c",
+    "src/lib/protocols/stun.c",
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "getTLScertificate",
+    "ndpi_int_check_stun",
+    "ndpi_search_dns",
+    "snprintf"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42479695,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "8181d63a95cd",
+  "crash": {
+   "func": "SHA1Update",
+   "file": "src/lib/third_party/src/ndpi_sha1.c",
+   "line": 192
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42479697,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "8181d63a95cd",
+  "crash": {
+   "func": "SHA1Transform",
+   "file": "src/lib/third_party/src/ndpi_sha1.c",
+   "line": 115
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42480096,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "c7efd0892f1f",
+  "crash": {
+   "func": "ndpi_check_amazon_video",
+   "file": "src/lib/protocols/amazon_video.c",
+   "line": 39
+  },
+  "fix": {
+   "date": "2019-11-26",
+   "title": "Fixed buffer overflow in amazon video dissector",
+   "files": [
+    "src/lib/protocols/amazon_video.c"
+   ],
+   "funcs": [
+    "Copyright",
+    "init_amazon_video_dissector",
+    "ndpi_search_amazon_video"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42480282,
+  "type": "Heap-buffer-overflow READ 6",
+  "sha": "6d7f3976f33b",
+  "crash": {
+   "func": "getTLScertificate",
+   "file": "src/lib/protocols/tls.c",
+   "line": 584
+  },
+  "fix": {
+   "date": "2019-12-09",
+   "title": "Code cleanup",
+   "files": [
+    "src/lib/protocols/dns.c",
+    "src/lib/protocols/stun.c",
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "getTLScertificate",
+    "ndpi_int_check_stun",
+    "ndpi_search_dns",
+    "snprintf"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42480344,
+  "type": "Heap-buffer-overflow READ 13",
+  "sha": "579dd7dff9bc",
+  "crash": {
+   "func": "ndpi_search_memcached",
+   "file": "src/lib/protocols/memcached.c",
+   "line": 162
+  },
+  "fix": {
+   "date": "2020-01-31",
+   "title": "Fix memcached read overflow",
+   "files": [
+    "src/lib/protocols/memcached.c"
+   ],
+   "funcs": [
+    "ndpi_search_memcached"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42480353,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "843204299c79",
+  "crash": {
+   "func": "ndpi_int_check_stun",
+   "file": "src/lib/protocols/stun.c",
+   "line": 319
+  },
+  "fix": {
+   "date": "2019-12-18",
+   "title": "Fix read buffer overflow in stun",
+   "files": [
+    "src/lib/protocols/stun.c"
+   ],
+   "funcs": [
+    "ndpi_int_check_stun"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42480500,
+  "type": "Heap-buffer-overflow READ 6",
+  "sha": "ea001b439a13",
+  "crash": {
+   "func": "getTLScertificate",
+   "file": "src/lib/protocols/tls.c",
+   "line": 423
+  },
+  "fix": {
+   "date": "2019-12-14",
+   "title": "TLS decoding improvements",
+   "files": [
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "getTLScertificate"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42481193,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "812505b56bb4",
+  "crash": {
+   "func": "ndpi_workflow_process_packet",
+   "file": "example/reader_util.c",
+   "line": 1457
+  },
+  "fix": {
+   "date": "2020-01-16",
+   "title": "Added sanity check",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "NDPI_LOG",
+    "ndpi_workflow_process_packet"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42481196,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "812505b56bb4",
+  "crash": {
+   "func": "get_ndpi_flow_info6",
+   "file": "example/reader_util.c",
+   "line": 915
+  },
+  "fix": {
+   "date": "2020-01-16",
+   "title": "Added sanity check",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "NDPI_LOG",
+    "ndpi_workflow_process_packet"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42481216,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "b287dccecfec",
+  "crash": {
+   "func": "get_ndpi_flow_info",
+   "file": "example/reader_util.c",
+   "line": 703
+  },
+  "fix": {
+   "date": "2020-02-14",
+   "title": "Checks l4 size against l3 size",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "get_ndpi_flow_info"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42481275,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "b287dccecfec",
+  "crash": {
+   "func": "get_ndpi_flow_info",
+   "file": "example/reader_util.c",
+   "line": 703
+  },
+  "fix": {
+   "date": "2020-02-14",
+   "title": "Checks l4 size against l3 size",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "get_ndpi_flow_info"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42481277,
+  "type": "Heap-use-after-free READ 2",
+  "sha": "83bbb4cb694d",
+  "crash": {
+   "func": "ndpi_workflow_process_packet",
+   "file": "example/reader_util.c",
+   "line": 1497
+  },
+  "fix": {
+   "date": "2020-02-08",
+   "title": "Compliation warning fixes",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "ndpi_workflow_process_packet"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42481695,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "3eb9907dd7bf",
+  "crash": {
+   "func": "ndpi_search_oscar_tcp_connect",
+   "file": "src/lib/protocols/oscar.c",
+   "line": 145
+  },
+  "fix": {
+   "date": "2020-02-18",
+   "title": "Fix various buffer over reads",
+   "files": [
+    "example/reader_util.c",
+    "src/lib/protocols/dns.c",
+    "src/lib/protocols/oscar.c"
+   ],
+   "funcs": [
+    "ndpi_search_oscar_tcp_connect",
+    "ndpi_workflow_process_packet",
+    "search_valid_dns"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42481720,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "d4ae8a5f1641",
+  "crash": {
+   "func": "ndpi_search_mail_smtp_tcp",
+   "file": "src/lib/protocols/mail_smtp.c",
+   "line": 177
+  },
+  "fix": {
+   "date": "2020-02-13",
+   "title": "Fix memory invalid access in SMTP and leaks in TLS",
+   "files": [
+    "src/lib/protocols/mail_smtp.c",
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "ndpi_search_mail_smtp_tcp",
+    "ndpi_user_pwd_payload_copy",
+    "processTLSBlock",
+    "snprintf"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42481810,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "bf7dcd63c3a6",
+  "crash": {
+   "func": "ndpi_workflow_process_packet",
+   "file": "example/reader_util.c",
+   "line": 1600
+  },
+  "fix": {
+   "date": "2020-02-14",
+   "title": "Checks length for next ip header",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "ndpi_workflow_process_packet"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42481886,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "3eb9907dd7bf",
+  "crash": {
+   "func": "get16",
+   "file": "src/lib/protocols/dns.c",
+   "line": 40
+  },
+  "fix": {
+   "date": "2020-02-18",
+   "title": "Fix various buffer over reads",
+   "files": [
+    "example/reader_util.c",
+    "src/lib/protocols/dns.c",
+    "src/lib/protocols/oscar.c"
+   ],
+   "funcs": [
+    "ndpi_search_oscar_tcp_connect",
+    "ndpi_workflow_process_packet",
+    "search_valid_dns"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42481945,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "e9195589d29d",
+  "crash": {
+   "func": "ndpi_workflow_process_packet",
+   "file": "example/reader_util.c",
+   "line": 1646
+  },
+  "fix": {
+   "date": "2020-03-19",
+   "title": "Checks enough data for UDP header",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "ndpi_workflow_process_packet"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42481957,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "6fe953588123",
+  "crash": {
+   "func": "ndpi_add_connection_as_bittorrent",
+   "file": "src/lib/protocols/bittorrent.c",
+   "line": 75
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42482009,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "7a2bcd9c395f",
+  "crash": {
+   "func": "ndpi_netbios_name_interpret",
+   "file": "src/lib/protocols/netbios.c",
+   "line": 50
+  },
+  "fix": {
+   "date": "2020-03-12",
+   "title": "Fix buffer overread in netbios",
+   "files": [
+    "src/include/ndpi_main.h",
+    "src/lib/protocols/netbios.c"
+   ],
+   "funcs": [
+    "ndpi_int_netbios_add_connection",
+    "ndpi_netbios_name_interpret"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42482019,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "fe513014a8f5",
+  "crash": {
+   "func": "get16",
+   "file": "src/lib/protocols/dns.c",
+   "line": 40
+  },
+  "fix": {
+   "date": "2020-03-12",
+   "title": "Fix buffer over read in dns",
+   "files": [
+    "src/lib/protocols/dns.c"
+   ],
+   "funcs": [
+    "search_valid_dns"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42482045,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "c6acf97bfbe5",
+  "crash": {
+   "func": "check_ymsg",
+   "file": "src/lib/protocols/yahoo.c",
+   "line": 78
+  },
+  "fix": {
+   "date": "2020-03-19",
+   "title": "Adds different checks against overflows",
+   "files": [
+    "src/lib/protocols/dns.c",
+    "src/lib/protocols/fix.c",
+    "src/lib/protocols/ssh.c",
+    "src/lib/protocols/yahoo.c"
+   ],
+   "funcs": [
+    "check_ymsg",
+    "ndpi_int_ssh_add_connection",
+    "ndpi_search_fix",
+    "search_valid_dns"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42482207,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "4976d93d4e7c",
+  "crash": {
+   "func": "ndpi_search_setup_capwap",
+   "file": "src/lib/protocols/capwap.c",
+   "line": 69
+  },
+  "fix": {
+   "date": "2020-03-12",
+   "title": "Fix buffer overread in ndpi_search_setup_capwap",
+   "files": [
+    "src/lib/protocols/capwap.c"
+   ],
+   "funcs": [
+    "ndpi_search_setup_capwap"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42482491,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "c6acf97bfbe5",
+  "crash": {
+   "func": "concat_hash_string",
+   "file": "src/lib/protocols/ssh.c",
+   "line": 99
+  },
+  "fix": {
+   "date": "2020-03-19",
+   "title": "Adds different checks against overflows",
+   "files": [
+    "src/lib/protocols/dns.c",
+    "src/lib/protocols/fix.c",
+    "src/lib/protocols/ssh.c",
+    "src/lib/protocols/yahoo.c"
+   ],
+   "funcs": [
+    "check_ymsg",
+    "ndpi_int_ssh_add_connection",
+    "ndpi_search_fix",
+    "search_valid_dns"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42482498,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "c6acf97bfbe5",
+  "crash": {
+   "func": "search_valid_dns",
+   "file": "src/lib/protocols/dns.c",
+   "line": 144
+  },
+  "fix": {
+   "date": "2020-03-19",
+   "title": "Adds different checks against overflows",
+   "files": [
+    "src/lib/protocols/dns.c",
+    "src/lib/protocols/fix.c",
+    "src/lib/protocols/ssh.c",
+    "src/lib/protocols/yahoo.c"
+   ],
+   "funcs": [
+    "check_ymsg",
+    "ndpi_int_ssh_add_connection",
+    "ndpi_search_fix",
+    "search_valid_dns"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42482526,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "c6acf97bfbe5",
+  "crash": {
+   "func": "ndpi_search_fix",
+   "file": "src/lib/protocols/fix.c",
+   "line": 38
+  },
+  "fix": {
+   "date": "2020-03-19",
+   "title": "Adds different checks against overflows",
+   "files": [
+    "src/lib/protocols/dns.c",
+    "src/lib/protocols/fix.c",
+    "src/lib/protocols/ssh.c",
+    "src/lib/protocols/yahoo.c"
+   ],
+   "funcs": [
+    "check_ymsg",
+    "ndpi_int_ssh_add_connection",
+    "ndpi_search_fix",
+    "search_valid_dns"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42482590,
+  "type": "Heap-buffer-overflow READ 7",
+  "sha": "98f2d3a73c0d",
+  "crash": {
+   "func": "ndpi_search_irc_tcp",
+   "file": "src/lib/protocols/irc.c",
+   "line": 680
+  },
+  "fix": {
+   "date": "2020-04-15",
+   "title": "Adds bound check for IRC",
+   "files": [
+    "src/lib/protocols/irc.c"
+   ],
+   "funcs": [
+    "ndpi_search_irc_tcp"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42482592,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "c1baf1516de5",
+  "crash": {
+   "func": "ndpi_workflow_process_packet",
+   "file": "example/reader_util.c",
+   "line": 1430
+  },
+  "fix": {
+   "date": "2020-04-15",
+   "title": "Adds bound check for TZSP",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "ndpi_workflow_process_packet"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42482611,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "4f370fe7c49c",
+  "crash": {
+   "func": "ndpi_netbios_name_interpret",
+   "file": "src/lib/protocols/netbios.c",
+   "line": 42
+  },
+  "fix": {
+   "date": "2020-04-15",
+   "title": "Adds netbios bound check",
+   "files": [
+    "src/lib/protocols/netbios.c"
+   ],
+   "funcs": [
+    "ndpi_int_netbios_add_connection",
+    "ndpi_netbios_name_interpret"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42483004,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "25cd2a23a6b7",
+  "crash": {
+   "func": "ndpi_handle_ipv6_extension_headers",
+   "file": "src/lib/ndpi_main.c",
+   "line": 3672
+  },
+  "fix": {
+   "date": "2020-04-20",
+   "title": "Compilation fixes",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "ethernet_crc32",
+    "get_ndpi_flow_info",
+    "is_ndpi_proto",
+    "ndpi_clear_entropy_stats",
+    "ndpi_workflow_process_packet",
+    "packet_processing",
+    "process_ndpi_collected_info",
+    "snprintf"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42483072,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "17235d234eb6",
+  "crash": {
+   "func": "ndpi_search_oracle",
+   "file": "src/lib/protocols/oracle.c",
+   "line": 46
+  },
+  "fix": {
+   "date": "2020-05-12",
+   "title": "Merge pull request #897 from catenacyber/fuzzoracle",
+   "files": [
+    "src/lib/protocols/oracle.c"
+   ],
+   "funcs": [
+    "ndpi_search_oracle"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42483104,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "50f4049b58b9",
+  "crash": {
+   "func": "ndpi_netbios_name_interpret",
+   "file": "src/lib/protocols/netbios.c",
+   "line": 50
+  },
+  "fix": {
+   "date": "2021-01-29",
+   "title": "Improved wireguard dissection",
+   "files": [
+    "src/lib/protocols/wireguard.c"
+   ],
+   "funcs": [
+    "ndpi_search_wireguard"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42483342,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "f8503da9e92e",
+  "crash": {
+   "func": "ndpi_strnstr",
+   "file": "src/lib/ndpi_main.c",
+   "line": 6016
+  },
+  "fix": {
+   "date": "2020-05-09",
+   "title": "Fix NATS dissector",
+   "files": [
+    "src/lib/protocols/nats.c"
+   ],
+   "funcs": [
+    "ndpi_search_nats_tcp"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42483502,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "61066fb106ef",
+  "crash": {
+   "func": "ndpi_parse_packet_line_info",
+   "file": "src/lib/ndpi_main.c",
+   "line": 4812
+  },
+  "fix": {
+   "date": "2020-05-29",
+   "title": "Added check for heap buffer overflow read",
+   "files": [
+    "src/lib/ndpi_main.c"
+   ],
+   "funcs": [
+    "ndpi_bytestream_to_ipv4",
+    "ndpi_parse_packet_line_info"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42483504,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "bbbc5fdbae79",
+  "crash": {
+   "func": "ndpi_parse_packet_line_info",
+   "file": "src/lib/ndpi_main.c",
+   "line": 4804
+  },
+  "fix": {
+   "date": "2020-05-22",
+   "title": "Added memory boundary checks",
+   "files": [
+    "src/lib/ndpi_main.c"
+   ],
+   "funcs": [
+    "ndpi_parse_packet_line_info"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42483588,
+  "type": "Heap-buffer-overflow READ 8",
+  "sha": "8e7b1ea7a136",
+  "crash": {
+   "func": "ndpi_search_openvpn",
+   "file": "src/lib/protocols/openvpn.c",
+   "line": 125
+  },
+  "fix": {
+   "date": "2020-05-15",
+   "title": "Fix for potential heap-buffer-overflow in ndpi_search_openvpn",
+   "files": [
+    "src/lib/protocols/openvpn.c"
+   ],
+   "funcs": [
+    "NDPI_LOG_DBG2",
+    "ndpi_search_openvpn"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42483697,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "b7e666e465f1",
+  "crash": {
+   "func": "ndpi_search_h323",
+   "file": "src/lib/protocols/h323.c",
+   "line": 81
+  },
+  "fix": {
+   "date": "2020-05-19",
+   "title": "Added fix to avoid potential heap buffer overflow in H.323 dissector",
+   "files": [
+    "example/ndpiReader.c",
+    "src/lib/protocols/h323.c"
+   ],
+   "funcs": [
+    "Copyright",
+    "RDP",
+    "fprintf",
+    "ndpi_search_h323",
+    "printFlow"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42483782,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "b0bf66c436b8",
+  "crash": {
+   "func": "ndpi_search_kerberos",
+   "file": "src/lib/protocols/kerberos.c",
+   "line": 246
+  },
+  "fix": {
+   "date": "2020-05-31",
+   "title": "Added offset check in kerberos dissector",
+   "files": [
+    "src/lib/protocols/kerberos.c"
+   ],
+   "funcs": [
+    "ndpi_search_kerberos",
+    "printf"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42483869,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "d318285caec1",
+  "crash": {
+   "func": "ndpi_parse_packet_line_info",
+   "file": "src/lib/ndpi_main.c",
+   "line": 4804
+  },
+  "fix": {
+   "date": "2020-06-07",
+   "title": "Added HTTP check",
+   "files": [
+    "src/lib/ndpi_main.c"
+   ],
+   "funcs": [
+    "ndpi_bytestream_to_ipv4",
+    "ndpi_parse_packet_line_info"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42484155,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "17c26911fbba",
+  "crash": {
+   "func": "ndpi_workflow_process_packet",
+   "file": "example/reader_util.c",
+   "line": 1509
+  },
+  "fix": {
+   "date": "2020-06-24",
+   "title": "ndpiSimpleIntegration: added another integration example",
+   "files": [
+    "example/ndpiSimpleIntegration.c"
+   ],
+   "funcs": [
+    "break_pcap_loop",
+    "check_for_idle_flows",
+    "fprintf",
+    "free_workflow",
+    "inet_ntop",
+    "init_workflow",
+    "ip_tuple_to_string",
+    "ip_tuples_compare",
+    "ip_tuples_equal",
+    "main",
+    "ndpi_detection_giveup",
+    "ndpi_detection_process_packet",
+    "ndpi_flow_info_freer",
+    "ndpi_get_proto_name",
+    "ndpi_idle_scan_walker",
+    "ndpi_process_packet",
+    "ndpi_ssl_version2str",
+    "ndpi_tdelete",
+    "ndpi_workflow_node_cmp",
+    "print_packet_info",
+    "printf",
+    "processing_thread",
+    "processing_threads_error_or_eof",
+    "run_pcap_loop",
+    "setup_reader_threads",
+    "sighandler",
+    "start_reader_threads",
+    "stop_reader_threads"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42484314,
+  "type": "Heap-use-after-free READ 1",
+  "sha": "29d9c2d2c802",
+  "crash": {
+   "func": "ndpi_http_check_content",
+   "file": "src/lib/protocols/http.c",
+   "line": 144
+  },
+  "fix": {
+   "date": "2020-06-01",
+   "title": "Reworked HTTP header processing workflow",
+   "files": [
+    "src/lib/protocols/http.c"
+   ],
+   "funcs": [
+    "check_content_type_and_change_protocol",
+    "ndpi_http_check_content",
+    "ndpi_int_http_add_connection"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42484330,
+  "type": "Heap-buffer-overflow READ 7",
+  "sha": "241af016e9e2",
+  "crash": {
+   "func": "ndpi_check_spotify",
+   "file": "src/lib/protocols/spotify.c",
+   "line": 51
+  },
+  "fix": {
+   "date": "2020-06-01",
+   "title": "Added check for spotify payload lenght",
+   "files": [
+    "src/lib/protocols/spotify.c"
+   ],
+   "funcs": [
+    "ndpi_check_spotify"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42484452,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "7051acc0b5b8",
+  "crash": {
+   "func": "ndpi_search_kerberos",
+   "file": "src/lib/protocols/kerberos.c",
+   "line": 291
+  },
+  "fix": {
+   "date": "2020-09-02",
+   "title": "Fixed off-by-one error in Kerberos protocol.",
+   "files": [
+    "src/lib/protocols/kerberos.c"
+   ],
+   "funcs": [
+    "ndpi_search_kerberos"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42484479,
+  "type": "Heap-use-after-free READ 3",
+  "sha": "6a9f5e4f7c3f",
+  "crash": {
+   "func": "ndpi_http_check_content",
+   "file": "src/lib/protocols/http.c",
+   "line": 144
+  },
+  "fix": {
+   "date": "2020-06-21",
+   "title": "Fixed use after free caused by dangling pointer",
+   "files": [
+    "src/lib/ndpi_main.c"
+   ],
+   "funcs": [
+    "ndpi_reset_packet_line_info"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42484867,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "38e4910636bd",
+  "crash": {
+   "func": "ndpi_parse_packet_line_info",
+   "file": "src/lib/ndpi_main.c",
+   "line": 4804
+  },
+  "fix": {
+   "date": "2020-06-14",
+   "title": "Added improved boundary check",
+   "files": [
+    "src/lib/ndpi_main.c"
+   ],
+   "funcs": [
+    "ndpi_parse_packet_line_info"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42485194,
+  "type": "Heap-use-after-free READ 2",
+  "sha": "d6a97219ea14",
+  "crash": {
+   "func": "check_content_type_and_change_protocol",
+   "file": "src/lib/protocols/http.c",
+   "line": 342
+  },
+  "fix": {
+   "date": "2020-06-23",
+   "title": "Fix use-after-free in http content parsing",
+   "files": [
+    "src/lib/ndpi_main.c"
+   ],
+   "funcs": [
+    "ndpi_reset_packet_line_info"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42485350,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "e6d206fd15a8",
+  "crash": {
+   "func": "ndpi_search_setup_iax",
+   "file": "src/lib/protocols/iax.c",
+   "line": 70
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42485353,
+  "type": "Heap-use-after-free READ 2",
+  "sha": "17c26911fbba",
+  "crash": {
+   "func": "check_content_type_and_change_protocol",
+   "file": "src/lib/protocols/http.c",
+   "line": 342
+  },
+  "fix": {
+   "date": "2020-06-24",
+   "title": "ndpiSimpleIntegration: added another integration example",
+   "files": [
+    "example/ndpiSimpleIntegration.c"
+   ],
+   "funcs": [
+    "break_pcap_loop",
+    "check_for_idle_flows",
+    "fprintf",
+    "free_workflow",
+    "inet_ntop",
+    "init_workflow",
+    "ip_tuple_to_string",
+    "ip_tuples_compare",
+    "ip_tuples_equal",
+    "main",
+    "ndpi_detection_giveup",
+    "ndpi_detection_process_packet",
+    "ndpi_flow_info_freer",
+    "ndpi_get_proto_name",
+    "ndpi_idle_scan_walker",
+    "ndpi_process_packet",
+    "ndpi_ssl_version2str",
+    "ndpi_tdelete",
+    "ndpi_workflow_node_cmp",
+    "print_packet_info",
+    "printf",
+    "processing_thread",
+    "processing_threads_error_or_eof",
+    "run_pcap_loop",
+    "setup_reader_threads",
+    "sighandler",
+    "start_reader_threads",
+    "stop_reader_threads"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42486177,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "6027a7c7995e",
+  "crash": {
+   "func": "ndpi_workflow_process_packet",
+   "file": "example/reader_util.c",
+   "line": 1531
+  },
+  "fix": {
+   "date": "2020-10-21",
+   "title": "Fix parsing of DLT_PPP datalink type (#1042)",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "ndpi_workflow_process_packet"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42487587,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "b70ad0e2f19a",
+  "crash": {
+   "func": "http_process_user_agent",
+   "file": "src/lib/protocols/http.c",
+   "line": 350
+  },
+  "fix": {
+   "date": "2021-02-03",
+   "title": "fragments management added (#1122)",
+   "files": [
+    "src/include/ndpi_typedefs.h",
+    "src/include/ndpi_utils.h",
+    "src/lib/ndpi_main.c",
+    "src/lib/ndpi_utils.c"
+   ],
+   "funcs": [
+    "DBGINFO",
+    "DBGPOINTER",
+    "DBGTRACER",
+    "add_segment_to_buffer",
+    "check_for_sequence",
+    "fprintf",
+    "free_fragment",
+    "ins_sort_array",
+    "ndpi_connection_tracking",
+    "ndpi_detection_get_l4_internal",
+    "ndpi_detection_process_packet",
+    "ndpi_handle_ipv6_extension_headers",
+    "ndpi_http_str2method",
+    "ndpi_init_packet_header",
+    "ndpi_iph_is_valid_and_not_fragmented",
+    "ndpi_process_extra_packet",
+    "printRawData",
+    "reassembly_fragment",
+    "shell_sort_array",
+    "void"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42488737,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "9f050fa0a65f",
+  "crash": {
+   "func": "ndpi_workflow_process_packet",
+   "file": "example/reader_util.c",
+   "line": 1539
+  },
+  "fix": {
+   "date": "2022-01-18",
+   "title": "TLS, H323, examples: fix some memory errors (#1414)",
+   "files": [
+    "example/reader_util.c",
+    "src/lib/protocols/h323.c",
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "get_ndpi_flow_info6",
+    "ndpi_search_h323",
+    "ndpi_workflow_process_packet",
+    "processClientServerHello"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42492636,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "550e6fe6fcd9",
+  "crash": {
+   "func": "http_process_user_agent",
+   "file": "src/lib/protocols/http.c",
+   "line": 350
+  },
+  "fix": {
+   "date": "2021-10-11",
+   "title": "QUIC: fix an integer overflow (#1337)",
+   "files": [
+    "src/lib/protocols/quic.c"
+   ],
+   "funcs": [
+    "printf",
+    "process_chlo"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42497205,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "ed51987e3a48",
+  "crash": {
+   "func": "processClientServerHello",
+   "file": "src/lib/protocols/tls.c",
+   "line": 1180
+  },
+  "fix": {
+   "date": "2021-10-18",
+   "title": "Fix broken fuzz_process_packet fuzzer by adding a call to ndpi_finalize_initialization(). (#1334)",
+   "files": [
+    "example/reader_util.c",
+    "src/include/ndpi_main.h",
+    "src/lib/ndpi_main.c",
+    "src/lib/protocols/bittorrent.c",
+    "src/lib/protocols/http.c",
+    "src/lib/protocols/irc.c",
+    "src/lib/protocols/kerberos.c",
+    "src/lib/protocols/ntp.c",
+    "src/lib/protocols/ppstream.c",
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "get_ndpi_flow_info6",
+    "http_process_user_agent",
+    "isprint",
+    "memcmp",
+    "ndpi_check_dga_name",
+    "ndpi_detection_get_l4_internal",
+    "ndpi_handle_ipv6_extension_headers",
+    "ndpi_match_hostname_protocol",
+    "ndpi_search_bittorrent",
+    "ndpi_search_irc_tcp",
+    "ndpi_search_kerberos",
+    "ndpi_search_ntp_udp",
+    "ndpi_search_ppstream",
+    "ndpi_search_tls_udp",
+    "ndpi_set_protocol_detection_bitmask2",
+    "ndpi_workflow_process_packet",
+    "printf",
+    "processCertificate",
+    "processCertificateElements",
+    "processClientServerHello"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42503489,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "c3d1c69722f3",
+  "crash": {
+   "func": "processClientServerHello",
+   "file": "src/lib/protocols/tls.c",
+   "line": 1216
+  },
+  "fix": {
+   "date": "2021-10-20",
+   "title": "Fixed heap-buffer-overflow in TLS dissector",
+   "files": [
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "processClientServerHello"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42507381,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "eb5d7b07afae",
+  "crash": {
+   "func": "processClientServerHello",
+   "file": "src/lib/protocols/tls.c",
+   "line": 1258
+  },
+  "fix": {
+   "date": "2022-01-15",
+   "title": "TLS: fix heap-buffer-overflow error (#1408)",
+   "files": [
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "processClientServerHello"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42507512,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "9f050fa0a65f",
+  "crash": {
+   "func": "ndpi_search_h323",
+   "file": "src/lib/protocols/h323.c",
+   "line": 63
+  },
+  "fix": {
+   "date": "2022-01-18",
+   "title": "TLS, H323, examples: fix some memory errors (#1414)",
+   "files": [
+    "example/reader_util.c",
+    "src/lib/protocols/h323.c",
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "get_ndpi_flow_info6",
+    "ndpi_search_h323",
+    "ndpi_workflow_process_packet",
+    "processClientServerHello"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42507667,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "9dcc4a2334fa",
+  "crash": {
+   "func": "packet_processing",
+   "file": "example/reader_util.c",
+   "line": 1330
+  },
+  "fix": {
+   "date": "2022-01-27",
+   "title": "Kerberos, TLS, example: fix some memory errors (#1419)",
+   "files": [
+    "example/reader_util.c",
+    "src/lib/protocols/kerberos.c",
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "ndpi_search_kerberos",
+    "ndpi_workflow_process_packet",
+    "processClientServerHello"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42507671,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "9dcc4a2334fa",
+  "crash": {
+   "func": "ndpi_search_kerberos",
+   "file": "src/lib/protocols/kerberos.c",
+   "line": 232
+  },
+  "fix": {
+   "date": "2022-01-27",
+   "title": "Kerberos, TLS, example: fix some memory errors (#1419)",
+   "files": [
+    "example/reader_util.c",
+    "src/lib/protocols/kerberos.c",
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "ndpi_search_kerberos",
+    "ndpi_workflow_process_packet",
+    "processClientServerHello"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42508203,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "79968f3245ae",
+  "crash": {
+   "func": "ndpi_strncasestr",
+   "file": "src/lib/ndpi_main.c",
+   "line": 7112
+  },
+  "fix": {
+   "date": "2022-02-04",
+   "title": "Sync utests (#1433)",
+   "files": [
+    "src/lib/ndpi_main.c"
+   ],
+   "funcs": [
+    "ndpi_parse_packet_line_info"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42508799,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "96f8942f75f6",
+  "crash": {
+   "func": "ndpi_handle_ipv6_extension_headers",
+   "file": "src/lib/ndpi_main.c",
+   "line": 4151
+  },
+  "fix": {
+   "date": "2022-02-22",
+   "title": "reader_util: fix parsing of IPv6 extension headers (#1453)",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "get_ndpi_flow_info6"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42508904,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "6f431057c5e1",
+  "crash": {
+   "func": "ndpi_workflow_process_packet",
+   "file": "example/reader_util.c",
+   "line": 1837
+  },
+  "fix": {
+   "date": "2022-03-02",
+   "title": "reader_util: fix parsing of MPLS packets (#1467)",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "ndpi_workflow_process_packet"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42510527,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "06a0abb6fdf8",
+  "crash": {
+   "func": "ndpi_check_tinc",
+   "file": "src/lib/protocols/tinc.c",
+   "line": 105
+  },
+  "fix": {
+   "date": "2022-04-10",
+   "title": "TINC: fix invalid memory read (#1512)",
+   "files": [
+    "src/lib/protocols/tinc.c"
+   ],
+   "funcs": [
+    "ndpi_check_tinc"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42510718,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "4775be3d8543",
+  "crash": {
+   "func": "strncpy_lower",
+   "file": "src/lib/protocols/kerberos.c",
+   "line": 208
+  },
+  "fix": {
+   "date": "2022-04-13",
+   "title": "Kerberos: fix some memory access errors (#1514)",
+   "files": [
+    "src/lib/protocols/kerberos.c"
+   ],
+   "funcs": [
+    "krb_decode_asn1_length",
+    "krb_parse"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42511086,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "d5005f584c4b",
+  "crash": {
+   "func": "ndpi_search_raknet",
+   "file": "src/lib/protocols/raknet.c",
+   "line": 152
+  },
+  "fix": {
+   "date": "2022-04-25",
+   "title": "Raknet: fix heap-buffer-overflow (#1531)",
+   "files": [
+    "src/lib/protocols/raknet.c"
+   ],
+   "funcs": [
+    "ndpi_search_raknet"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42511889,
+  "type": "Heap-buffer-overflow READ 12",
+  "sha": "c4f50b2cdac9",
+  "crash": {
+   "func": "ndpi_check_http_header",
+   "file": "src/lib/protocols/http.c",
+   "line": 982
+  },
+  "fix": {
+   "date": "2022-05-30",
+   "title": "HTTP: fix heap-buffer-overflow error (#1564)",
+   "files": [
+    "src/lib/protocols/http.c"
+   ],
+   "funcs": [
+    "ndpi_check_http_header"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42511900,
+  "type": "Heap-buffer-overflow READ 11",
+  "sha": "c4f50b2cdac9",
+  "crash": {
+   "func": "ndpi_check_http_header",
+   "file": "src/lib/protocols/http.c",
+   "line": 1018
+  },
+  "fix": {
+   "date": "2022-05-30",
+   "title": "HTTP: fix heap-buffer-overflow error (#1564)",
+   "files": [
+    "src/lib/protocols/http.c"
+   ],
+   "funcs": [
+    "ndpi_check_http_header"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42512234,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "8dcaa5c0e11a",
+  "crash": {
+   "func": "search_valid_dns",
+   "file": "src/lib/protocols/dns.c",
+   "line": 311
+  },
+  "fix": {
+   "date": "2022-06-14",
+   "title": "DNS: fix TTL check and sync unit test results (#1594)",
+   "files": [
+    "src/lib/protocols/dns.c"
+   ],
+   "funcs": [
+    "search_valid_dns"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42514015,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "8b6a00f84bff",
+  "crash": {
+   "func": "dissect_softether_ip_port",
+   "file": "src/lib/protocols/softether.c",
+   "line": 301
+  },
+  "fix": {
+   "date": "2022-07-30",
+   "title": "SoftEther: fix heap-buffer-overflow (#1691)",
+   "files": [
+    "src/lib/protocols/softether.c"
+   ],
+   "funcs": [
+    "NDPI_STATICSTRING_LEN",
+    "dissect_softether_ip_port"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42514124,
+  "type": "Heap-buffer-overflow READ 4",
+  "sha": "346e274a1b1d",
+  "crash": {
+   "func": "dissect_softether_ip_port",
+   "file": "src/lib/protocols/softether.c",
+   "line": 301
+  },
+  "fix": {
+   "date": "2022-08-05",
+   "title": "SoftEther: fix two heap-buffer-overflows (#1695)",
+   "files": [
+    "src/lib/protocols/softether.c"
+   ],
+   "funcs": [
+    "NDPI_STATICSTRING_LEN",
+    "dissect_softether_ip_port",
+    "dissect_softether_type",
+    "strncpy"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42514308,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "59a9bdeb55fb",
+  "crash": {
+   "func": "dissect_softether_host_fqdn",
+   "file": "src/lib/protocols/softether.c",
+   "line": 231
+  },
+  "fix": null,
+  "verdict": "unclear (no C function in fix)"
+ },
+ {
+  "id": 42514536,
+  "type": "Heap-buffer-overflow READ 10",
+  "sha": "ac0d7ccb7e6e",
+  "crash": {
+   "func": "dissect_softether_host_fqdn",
+   "file": "src/lib/protocols/softether.c",
+   "line": 242
+  },
+  "fix": {
+   "date": "2022-08-22",
+   "title": "HTTP, SoftEther, Florensia: fix some memory corruptions",
+   "files": [
+    "src/lib/protocols/florensia.c",
+    "src/lib/protocols/http.c",
+    "src/lib/protocols/softether.c"
+   ],
+   "funcs": [
+    "check_content_type_and_change_protocol",
+    "dissect_softether_type",
+    "get_l16",
+    "ndpi_search_florensia",
+    "strncmp"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42514542,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "ac0d7ccb7e6e",
+  "crash": {
+   "func": "ndpi_search_florensia",
+   "file": "src/lib/protocols/florensia.c",
+   "line": 93
+  },
+  "fix": {
+   "date": "2022-08-22",
+   "title": "HTTP, SoftEther, Florensia: fix some memory corruptions",
+   "files": [
+    "src/lib/protocols/florensia.c",
+    "src/lib/protocols/http.c",
+    "src/lib/protocols/softether.c"
+   ],
+   "funcs": [
+    "check_content_type_and_change_protocol",
+    "dissect_softether_type",
+    "get_l16",
+    "ndpi_search_florensia",
+    "strncmp"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42516833,
+  "type": "Heap-buffer-overflow READ 9",
+  "sha": "c4fb2a590e26",
+  "crash": {
+   "func": "ndpi_search_irc_tcp",
+   "file": "src/lib/protocols/irc.c",
+   "line": 411
+  },
+  "fix": {
+   "date": "2022-10-06",
+   "title": "irc: fix heap-buffer-overflow (#1765)",
+   "files": [
+    "src/lib/protocols/irc.c"
+   ],
+   "funcs": [
+    "ndpi_search_irc_tcp"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42519752,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "5a5e01a9e2b6",
+  "crash": {
+   "func": "ndpi_search_ppstream",
+   "file": "src/lib/protocols/ppstream.c",
+   "line": 181
+  },
+  "fix": {
+   "date": "2023-01-05",
+   "title": "PPSTREAM: fix some heap-buffer overflows (#1846)",
+   "files": [
+    "src/lib/protocols/ppstream.c"
+   ],
+   "funcs": [
+    "ndpi_search_ppstream"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42520214,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "f95bdaf625a5",
+  "crash": {
+   "func": "ndpi_search_bittorrent",
+   "file": "src/lib/protocols/bittorrent.c",
+   "line": 498
+  },
+  "fix": {
+   "date": "2023-01-19",
+   "title": "Bittorrent: fix heap-buffer-overflow (#1863)",
+   "files": [
+    "src/lib/protocols/bittorrent.c"
+   ],
+   "funcs": [
+    "ndpi_search_bittorrent"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42522601,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "04a426feef33",
+  "crash": null,
+  "fix": {
+   "date": "2023-03-25",
+   "title": "ndpiReader: fix VXLAN de-tunneling (#1913)",
+   "files": [
+    "example/reader_util.c"
+   ],
+   "funcs": [
+    "ndpi_is_datalink_supported"
+   ]
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 42524849,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "82fa3a098632",
+  "crash": {
+   "func": "ndpi_check_punycode_string",
+   "file": "src/lib/ndpi_utils.c",
+   "line": 98
+  },
+  "fix": {
+   "date": "2023-05-29",
+   "title": "Fix an heap-buffer-overflow (#1994)",
+   "files": [
+    "src/lib/ndpi_utils.c"
+   ],
+   "funcs": [
+    "_Static_assert"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42525529,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "46aab35a296b",
+  "crash": {
+   "func": "ndpi_search_line",
+   "file": "src/lib/protocols/line.c",
+   "line": 67
+  },
+  "fix": {
+   "date": "2023-06-21",
+   "title": "Line: fix heap-buffer-overflow error (#2015)",
+   "files": [
+    "src/lib/protocols/line.c"
+   ],
+   "funcs": [
+    "ndpi_search_line"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42525603,
+  "type": "Heap-buffer-overflow WRITE {*}",
+  "sha": "3a1600ff26d0",
+  "crash": {
+   "func": "thrift_set_method",
+   "file": "src/lib/protocols/thrift.c",
+   "line": 123
+  },
+  "fix": {
+   "date": "2023-06-26",
+   "title": "Thrift: fix heap-buffer-overflow (#2024)",
+   "files": [
+    "src/lib/protocols/thrift.c"
+   ],
+   "funcs": [
+    "thrift_set_method"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42526143,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "bd0fcb2e62e5",
+  "crash": {
+   "func": "check_content_type_and_change_protocol",
+   "file": "src/lib/protocols/http.c",
+   "line": 900
+  },
+  "fix": {
+   "date": "2023-07-13",
+   "title": "HTTP: fix heap-buffer-overflow (#2044)",
+   "files": [
+    "src/lib/protocols/http.c"
+   ],
+   "funcs": [
+    "ndpi_http_check_content"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 42527613,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "19381f330ae7",
+  "crash": {
+   "func": "ndpi_domain_classify_contains",
+   "file": "src/lib/ndpi_domain_classify.c",
+   "line": 394
+  },
+  "fix": {
+   "date": "2023-08-31",
+   "title": "Fixed heap-buffer-overflow issue",
+   "files": [
+    "src/lib/ndpi_main.c"
+   ],
+   "funcs": [
+    "ndpi_enable_loaded_categories",
+    "ndpi_exit_detection_module",
+    "ndpi_handle_rule",
+    "ndpi_init_detection_module",
+    "ndpi_load_categories_dir",
+    "ndpi_load_category_file",
+    "ndpi_match_custom_category",
+    "ndpi_reconcile_protocols"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42529054,
+  "type": "Heap-buffer-overflow WRITE 11",
+  "sha": "30fc89e556e5",
+  "crash": {
+   "func": "ndpi_vsnprintf",
+   "file": "src/lib/ndpi_utils.c",
+   "line": 2801
+  },
+  "fix": {
+   "date": "2023-10-11",
+   "title": "Fix for buffer overflow in serialization",
+   "files": [
+    "src/lib/ndpi_serializer.c"
+   ],
+   "funcs": [
+    "ndpi_serialize_string_int32"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 42531416,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "5c7200f2bb76",
+  "crash": {
+   "func": "processClientServerHello",
+   "file": "src/lib/protocols/tls.c",
+   "line": 2391
+  },
+  "fix": {
+   "date": "2023-12-23",
+   "title": "Buffer overflow fix",
+   "files": [
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "processClientServerHello"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42531419,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "5c7200f2bb76",
+  "crash": {
+   "func": "processClientServerHello",
+   "file": "src/lib/protocols/tls.c",
+   "line": 2391
+  },
+  "fix": {
+   "date": "2023-12-23",
+   "title": "Buffer overflow fix",
+   "files": [
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "processClientServerHello"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42531480,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "308f71a6e807",
+  "crash": {
+   "func": "processClientServerHello",
+   "file": "src/lib/protocols/tls.c",
+   "line": 2391
+  },
+  "fix": {
+   "date": "2024-01-02",
+   "title": "TLS: fix heap-buffer-overflow (#2235)",
+   "files": [
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "processClientServerHello"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 42535446,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "a064261e8543",
+  "crash": {
+   "func": "ndpi_http_parse_subprotocol",
+   "file": "src/lib/protocols/http.c",
+   "line": 536
+  },
+  "fix": {
+   "date": "2024-05-11",
+   "title": "Revert `ndpi_strnstr()` optimization introduced in a813121e0 (#2439)",
+   "files": [
+    "example/ndpiReader.c",
+    "src/lib/ndpi_main.c"
+   ],
+   "funcs": [
+    "ndpi_dump_risks_score",
+    "strnstrUnitTest"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 369652814,
+  "type": "Heap-buffer-overflow READ 9",
+  "sha": "726bb6704ccd",
+  "crash": {
+   "func": "check_content_type_and_change_protocol",
+   "file": "src/lib/protocols/http.c",
+   "line": 971
+  },
+  "fix": {
+   "date": "2024-09-28",
+   "title": "Added check for avoiding heap buffer overflows",
+   "files": [
+    "src/lib/protocols/http.c"
+   ],
+   "funcs": [
+    "check_content_type_and_change_protocol",
+    "memcmp"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 376786402,
+  "type": "Heap-buffer-overflow READ {*}",
+  "sha": "a903932155a2",
+  "crash": {
+   "func": "check_content_type_and_change_protocol",
+   "file": "src/lib/protocols/http.c",
+   "line": 1040
+  },
+  "fix": {
+   "date": "2024-11-01",
+   "title": "HTTP: fix leak and out-of-bound error on credential extraction (#2611)",
+   "files": [
+    "src/lib/ndpi_utils.c",
+    "src/lib/protocols/http.c"
+   ],
+   "funcs": [
+    "check_content_type_and_change_protocol",
+    "ndpi_base64_decode",
+    "ndpi_set_risk"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 376786829,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "4e18a56d61e2",
+  "crash": {
+   "func": "ndpi_base64_decode",
+   "file": "src/lib/ndpi_utils.c",
+   "line": 950
+  },
+  "fix": {
+   "date": "2024-11-04",
+   "title": "Heap-buffer-overflow fix",
+   "files": [
+    "src/lib/protocols/http.c"
+   ],
+   "funcs": [
+    "check_content_type_and_change_protocol",
+    "ndpi_set_risk"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 379072455,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "2e2f08cd8726",
+  "crash": {
+   "func": "is_sfu_5",
+   "file": "src/lib/protocols/zoom.c",
+   "line": 79
+  },
+  "fix": {
+   "date": "2024-11-18",
+   "title": "Zoom: fix heap-buffer-overflow (#2621)",
+   "files": [
+    "src/lib/protocols/zoom.c"
+   ],
+   "funcs": [
+    "zoom_search_again"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 379180960,
+  "type": "Heap-buffer-overflow READ 16",
+  "sha": "35f37c38d983",
+  "crash": {
+   "func": "check_ndpi_detection_func",
+   "file": "src/lib/ndpi_main.c",
+   "line": 7527
+  },
+  "fix": {
+   "date": "2024-11-16",
+   "title": "Heap overflow fix",
+   "files": [
+    "src/lib/protocols/mikrotik.c"
+   ],
+   "funcs": [
+    "ndpi_search_mikrotik"
+   ]
+  },
+  "verdict": "not on crash stack"
+ },
+ {
+  "id": 388326072,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "47569042224b",
+  "crash": {
+   "func": "quic_len",
+   "file": "src/lib/protocols/quic.c",
+   "line": 253
+  },
+  "fix": {
+   "date": "2025-01-07",
+   "title": "QUIC: remove extraction of user-agent (#2650)",
+   "files": [
+    "src/include/ndpi_private.h",
+    "src/lib/protocols/http.c",
+    "src/lib/protocols/quic.c",
+    "src/lib/protocols/tls.c"
+   ],
+   "funcs": [
+    "http_process_user_agent",
+    "ndpi_check_user_agent",
+    "processClientServerHello",
+    "process_chlo",
+    "quic_len_buffer_still_required",
+    "switch_extra_dissection_to_tls"
+   ]
+  },
+  "verdict": "caller on crash stack"
+ },
+ {
+  "id": 397731139,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "30c3613f2fae",
+  "crash": null,
+  "fix": {
+   "date": "2025-02-20",
+   "title": "Improved RTP dissection with EVS and other mobile voice codecs",
+   "files": [
+    "example/ndpiReader.c",
+    "example/reader_util.c",
+    "example/reader_util.h",
+    "src/include/ndpi_api.h",
+    "src/include/ndpi_private.h",
+    "src/include/ndpi_typedefs.h",
+    "src/lib/ndpi_main.c",
+    "src/lib/ndpi_utils.c",
+    "src/lib/protocols/rtp.c",
+    "src/lib/protocols/stun.c"
+   ],
+   "funcs": [
+    "fprintf",
+    "is_rtp_or_rtcp",
+    "is_valid_rtp_payload_type",
+    "longer",
+    "ndpi_find_protocol_qoe",
+    "ndpi_int_rtp_add_connection",
+    "ndpi_rtp_payload_type2str",
+    "ndpi_rtp_search",
+    "ndpi_search_rtp",
+    "ndpi_search_rtp_tcp",
+    "printFlow",
+    "process_ndpi_collected_info",
+    "rtp_get_stream_type",
+    "rtp_search_again",
+    "serialize_monitoring_metadata",
+    "stun_search_again"
+   ]
+  },
+  "verdict": "no project frame"
+ },
+ {
+  "id": 422832557,
+  "type": "Heap-buffer-overflow READ 11",
+  "sha": "5e895f91ea94",
+  "crash": {
+   "func": "ndpi_check_http_server",
+   "file": "src/lib/protocols/http.c",
+   "line": 981
+  },
+  "fix": {
+   "date": "2025-06-08",
+   "title": "Sync unit tests results and fix `NDPI_HTTP_SUSPICIOUS_HEADER` (#2874)",
+   "files": [
+    "src/lib/protocols/http.c"
+   ],
+   "funcs": [
+    "ndpi_check_http_server"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 426164365,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "183b3be8be63",
+  "crash": {
+   "func": "ndpi_handle_rule",
+   "file": "src/lib/ndpi_main.c",
+   "line": 5513
+  },
+  "fix": {
+   "date": "2025-06-22",
+   "title": "Fix heap-buffer-overflow (#2896)",
+   "files": [
+    "src/lib/ndpi_main.c"
+   ],
+   "funcs": [
+    "load_default_ports",
+    "ndpi_build_default_ports",
+    "ndpi_handle_rule",
+    "ndpi_set_proto_defaults"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 429489010,
+  "type": "Heap-buffer-overflow WRITE 2",
+  "sha": "759910ffe524",
+  "crash": {
+   "func": "ndpi_add_user_proto_id_mapping",
+   "file": "src/lib/ndpi_main.c",
+   "line": 394
+  },
+  "fix": {
+   "date": "2025-07-23",
+   "title": "Fix corner cases for custom protocols and TCP fingerprint (#2919)",
+   "files": [
+    "src/lib/ndpi_main.c"
+   ],
+   "funcs": [
+    "ndpi_add_user_proto_id_mapping",
+    "ndpi_init_packet",
+    "ndpi_set_proto_defaults"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 432880859,
+  "type": "Heap-buffer-overflow READ 2",
+  "sha": "6c581e1a6308",
+  "crash": {
+   "func": "ndpi_match_host_subprotocol",
+   "file": "src/lib/ndpi_main.c",
+   "line": 11450
+  },
+  "fix": {
+   "date": "2025-07-19",
+   "title": "Fix heap-buffer-overflow",
+   "files": [
+    "src/lib/ndpi_main.c"
+   ],
+   "funcs": [
+    "ndpi_match_host_subprotocol"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 437060541,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "9af8e52ca56d",
+  "crash": {
+   "func": "ndpi_is_valid_hostname",
+   "file": "src/lib/ndpi_utils.c",
+   "line": 3249
+  },
+  "fix": {
+   "date": "2025-08-07",
+   "title": "Fix heap-buffer-overflow",
+   "files": [
+    "src/lib/ndpi_utils.c"
+   ],
+   "funcs": [
+    "ndpi_is_valid_hostname"
+   ]
+  },
+  "verdict": "at crash site"
+ },
+ {
+  "id": 437162338,
+  "type": "Heap-buffer-overflow READ 1",
+  "sha": "9af8e52ca56d",
+  "crash": {
+   "func": "ndpi_is_valid_hostname",
+   "file": "src/lib/ndpi_utils.c",
+   "line": 3249
+  },
+  "fix": {
+   "date": "2025-08-07",
+   "title": "Fix heap-buffer-overflow",
+   "files": [
+    "src/lib/ndpi_utils.c"
+   ],
+   "funcs": [
+    "ndpi_is_valid_hostname"
+   ]
+  },
+  "verdict": "at crash site"
+ }
+]
